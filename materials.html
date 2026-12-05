@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-type="service">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <title>متریال و روکش‌ها | دکوراسیون چوبی مهدی</title>
+    <meta
+      name="description"
+      content="راهنمای تخصصی شناخت مغزی و روکش چوب: مقایسه ملامینه، MDF، هایگلاس و ممبران با برش ۳بعدی و انتخابگر هوشمند متریال."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/materials.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="دکوراسیون چوبی مهدی">
+          <span class="brand-mark" aria-hidden="true">م</span>
+          <span>
+            دکوراسیون چوبی مهدی
+            <span class="brand-sub">کابینت، کمد و کلوزت سفارشی</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="منوی اصلی">
+          <a href="index.html" class="nav-link">صفحه اصلی</a>
+          <a href="portfolio.html" class="nav-link">نمونه‌کارها</a>
+          <a href="materials.html" class="nav-link is-active" aria-current="page">متریال و روکش‌ها</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="index.html#consultation" class="btn btn--primary header-cta">درخواست مشاوره رایگان</a>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="menu-toggle"
+            aria-label="باز کردن منو"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="منوی موبایل">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="portfolio.html">نمونه‌کارها</a>
+        <a href="materials.html">متریال و روکش‌ها</a>
+        <a href="index.html#consultation">مشاوره و تماس</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="مسیر صفحه">
+            <a href="index.html">صفحه اصلی</a>
+            <span aria-hidden="true">›</span>
+            <span>متریال و روکش‌ها</span>
+          </nav>
+
+          <div class="section-header" style="margin-bottom: 0">
+            <span class="eyebrow">دانشنامه فنی چوب و ورق</span>
+            <h1 class="section-title">تفاوت مغزی (Core) و روکش (Finish) را دقیق بشناسید</h1>
+            <p class="section-desc">
+              بررسی ساختار داخلی ملامینه، ام‌دی‌اف، هایگلاس و ممبران به همراه کالیته رنگ‌ها و
+              انتخابگر هوشمند برای بازار ایران.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- کالیته رنگ و روکش -->
+      <section id="finishes" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">کالیته رنگ و بافت</span>
+            <h2 class="section-title">روکش‌ها و رنگ‌های منتخب استودیو</h2>
+            <p class="section-desc">
+              هر روکش را لمس کنید تا ترکیب پیشنهادی مغزی زیر کار و بهترین کاربرد آن را ببینید.
+            </p>
+          </div>
+
+          <div class="finishes-layout">
+            <div id="swatch-grid" class="swatch-grid" role="group" aria-label="انتخاب رنگ و روکش"></div>
+
+            <aside class="swatch-preview-panel" aria-live="polite">
+              <div id="preview-swatch-color" class="swatch-preview-color"></div>
+              <div>
+                <h3 id="preview-swatch-name" class="project-title">گردوی رگه‌عمودی</h3>
+                <p id="preview-swatch-type" class="swatch-type"></p>
+              </div>
+              <p id="preview-swatch-desc" class="wizard-reason"></p>
+              <div class="swatch-meta-list">
+                <div>
+                  <span class="swatch-meta-label">مغزی پیشنهادی زیر کار</span>
+                  <span id="preview-swatch-core" class="swatch-meta-value"></span>
+                </div>
+                <div>
+                  <span class="swatch-meta-label">بهترین کاربری</span>
+                  <span id="preview-swatch-best" class="swatch-meta-value"></span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- تفکیک مغزی و روکش + برش ۳بعدی ۴ تبه + جدول مقایسه -->
+      <section id="materials" class="section section--surface">
+        <div class="container">
+          <div class="anatomy-grid">
+            <article class="anatomy-card">
+              <span class="anatomy-badge">لایه اول: مغزی داخلی (Core)</span>
+              <h2 class="project-title">ستون فقرات سازه و نگهدارنده پیچ</h2>
+              <ul class="anatomy-list">
+                <li><strong>نئوپان سه‌لایه:</strong> سبک و اقتصادی برای باکس‌های خشک و کم‌عرض کمد دیواری.</li>
+                <li><strong>MDF خام:</strong> الیاف همگن و متراکم؛ بهترین بستر برای هایگلاس، ممبران و رنگ.</li>
+                <li><strong>MDF سبز / PVC:</strong> مغزی ضد رطوبت؛ ضروری برای یونیت زیر سینک و کنار ظرفشویی.</li>
+              </ul>
+            </article>
+
+            <article class="anatomy-card">
+              <span class="anatomy-badge">لایه دوم: روکش و نوار لبه (Finish)</span>
+              <h2 class="project-title">نمای بیرونی، مقاومت سطح و آب‌بندی</h2>
+              <ul class="anatomy-list">
+                <li><strong>ملامینه (MFC):</strong> کاغذ رزین‌دار پرس‌شده؛ ضدخش و به‌صرفه برای درب‌های تخت.</li>
+                <li><strong>هایگلاس:</strong> سطح براق و آینه‌ای روی MDF برای انعکاس نور و تمیزکاری سریع.</li>
+                <li><strong>ممبران (وکیوم PVC):</strong> روکش یکپارچه روی MDF ابزارخورده بدون درز نوار لبه.</li>
+                <li><strong>رنگ پلی‌اورتان / روکش چوب:</strong> بالاترین سطح ظرافت معماری با دوام طولانی.</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- نمایشگر ۴ تبه برش ۳بعدی -->
+          <div class="cutaway-showcase">
+            <div class="cutaway-tabs" role="tablist" aria-label="برش ورق‌های متریال">
+              <button type="button" class="cutaway-tab is-active" role="tab" aria-selected="true" data-board="melamine">
+                ملامینه (MFC)
+              </button>
+              <button type="button" class="cutaway-tab" role="tab" aria-selected="false" data-board="mdf">
+                ام‌دی‌اف (MDF)
+              </button>
+              <button type="button" class="cutaway-tab" role="tab" aria-selected="false" data-board="highgloss">
+                هایگلاس (High-Gloss)
+              </button>
+              <button type="button" class="cutaway-tab" role="tab" aria-selected="false" data-board="membrane">
+                ممبران / وکیوم (Membrane)
+              </button>
+            </div>
+
+            <div class="cutaway-stage">
+              <div id="cutaway-visual-wrap" class="cutaway-visual-wrap"></div>
+
+              <div class="cutaway-info">
+                <div>
+                  <h3 id="cutaway-title" class="project-title"></h3>
+                  <p id="cutaway-subtitle" class="section-desc"></p>
+                </div>
+
+                <div class="cutaway-layer-detail" aria-live="polite">
+                  <strong id="cutaway-detail-title"></strong>
+                  <p id="cutaway-detail-text"></p>
+                </div>
+
+                <div class="cutaway-metrics">
+                  <div class="metric-box">
+                    <span>دهانه مجاز طبقه</span>
+                    <strong id="cutaway-span"></strong>
+                  </div>
+                  <div class="metric-box">
+                    <span>مقاومت رطوبت</span>
+                    <strong id="cutaway-moisture"></strong>
+                  </div>
+                  <div class="metric-box">
+                    <span>گیرایی پیچ و لولا</span>
+                    <strong id="cutaway-screw"></strong>
+                  </div>
+                  <div class="metric-box">
+                    <span>کاربری ایده‌آل</span>
+                    <strong id="cutaway-ideal"></strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- جدول مقایسه متریال‌های بازار ایران -->
+          <div class="matrix-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>متریال و لایه‌بندی</th>
+                  <th>مقاومت رطوبت</th>
+                  <th>دهانه مجاز طبقه</th>
+                  <th>قابلیت ابزار / CNC</th>
+                  <th>رده بودجه</th>
+                  <th>کجا انتخاب اشتباهی است؟</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-tbody"></tbody>
+            </table>
+          </div>
+          <p class="wizard-warning" style="margin-top: -1.5rem; margin-bottom: 3rem">
+            <strong>نکته استاندارد کارگاه برای زیر سینک:</strong> در تمام پروژه‌های آشپزخانه، بدون توجه به نوع
+            درب، یونیت زیر سینک و بخش مجاور ماشین ظرفشویی با <strong>ورق PVC فومیزه یا MDF سبز ضدآب</strong>
+            اجرا می‌شود تا در صورت نشتی آب هیچ آسیبی به بدنه نرسد.
+          </p>
+
+          <!-- ویزارد ۴ مرحله‌ای انتخابگر هوشمند متریال -->
+          <div id="wizard" class="wizard-box">
+            <div class="section-header" style="margin-bottom: 1.75rem">
+              <span class="eyebrow">راهنمای انتخاب سریع</span>
+              <h2 class="section-title" style="font-size: clamp(1.4rem, 2.4vw, 1.95rem)">
+                انتخابگر هوشمند متریال برای بازار ایران
+              </h2>
+              <p class="section-desc">
+                چهار ویژگی پروژه خود را انتخاب کنید تا بهترین ترکیب مغزی و روکش پیشنهاد شود و
+                خلاصه آن را مستقیم به واتساپ، تلگرام، بله یا روبیکا بفرستید.
+              </p>
+            </div>
+
+            <div id="material-wizard" class="wizard-grid">
+              <div class="wizard-questions">
+                <div>
+                  <span class="wizard-step-label">۱. فضای پروژه شما چیست؟</span>
+                  <div class="wizard-options">
+                    <button type="button" class="wizard-opt is-selected" data-group="space" data-value="kitchen">
+                      کابینت آشپزخانه
+                    </button>
+                    <button type="button" class="wizard-opt" data-group="space" data-value="wardrobe">
+                      کمد دیواری
+                    </button>
+                    <button type="button" class="wizard-opt" data-group="space" data-value="closet">
+                      کلوزت روم
+                    </button>
+                    <button type="button" class="wizard-opt" data-group="space" data-value="tvwall">
+                      تی‌وی وال
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="wizard-step-label">۲. ظاهر و سبک دلخواه شما چیست؟</span>
+                  <div class="wizard-options">
+                    <button type="button" class="wizard-opt is-selected" data-group="style" data-value="glossy">
+                      براق و پرنور (هایگلاس)
+                    </button>
+                    <button type="button" class="wizard-opt" data-group="style" data-value="matte">
+                      مات و مدرن
+                    </button>
+                    <button type="button" class="wizard-opt" data-group="style" data-value="wood">
+                      طرح چوب گرم
+                    </button>
+                    <button type="button" class="wizard-opt" data-group="style" data-value="classic">
+                      ابزارخورده / نئوکلاسیک و ممبران
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="wizard-step-label">۳. اولویت اصلی شما در این پروژه چیست؟</span>
+                  <div class="wizard-options">
+                    <button type="button" class="wizard-opt" data-group="priority" data-value="economy">
+                      اقتصادی و به‌صرفه
+                    </button>
+                    <button type="button" class="wizard-opt is-selected" data-group="priority" data-value="scratch">
+                      ضدخش و نظافت آسان
+                    </button>
+                    <button type="button" class="wizard-opt" data-group="priority" data-value="moisture">
+                      مقاومت بالا در برابر رطوبت و بخار
+                    </button>
+                    <button type="button" class="wizard-opt" data-group="priority" data-value="luxury">
+                      ظاهر لوکس و خاص
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="wizard-step-label">۴. رده بودجه مدنظر چقدر است؟</span>
+                  <div class="wizard-options">
+                    <button type="button" class="wizard-opt" data-group="budget" data-value="economy">
+                      اقتصادی
+                    </button>
+                    <button type="button" class="wizard-opt is-selected" data-group="budget" data-value="mid">
+                      میان‌رده پرفروش
+                    </button>
+                    <button type="button" class="wizard-opt" data-group="budget" data-value="luxury">
+                      لوکس
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="wizard-result" aria-live="polite">
+                <h3 class="project-title">ترکیب پیشنهادی کارگاه</h3>
+                <div class="wizard-combo-cards">
+                  <div class="combo-mini">
+                    <span>مغزی بدنه (Core)</span>
+                    <strong id="wiz-core"></strong>
+                  </div>
+                  <div class="combo-mini">
+                    <span>روکش نما (Finish)</span>
+                    <strong id="wiz-finish"></strong>
+                  </div>
+                </div>
+                <div class="combo-mini">
+                  <span>نوار لبه و آب‌بندی</span>
+                  <strong id="wiz-edge"></strong>
+                </div>
+                <p id="wiz-reason" class="wizard-reason"></p>
+                <p id="wiz-warning" class="wizard-warning"></p>
+
+                <div id="wiz-channel-picker" class="channel-picker">
+                  <div class="channel-picker-header">
+                    <span class="channel-picker-label">ارسال از طریق:</span>
+                    <div class="segmented-control" role="group" aria-label="انتخاب پیام‌رسان">
+                      <button type="button" class="segmented-btn is-active" data-channel="whatsapp" aria-pressed="true">
+                        واتساپ
+                      </button>
+                      <button type="button" class="segmented-btn" data-channel="telegram" aria-pressed="false">
+                        تلگرام
+                      </button>
+                      <button type="button" class="segmented-btn" data-channel="bale" aria-pressed="false">
+                        بله
+                      </button>
+                      <button type="button" class="segmented-btn" data-channel="rubika" aria-pressed="false">
+                        روبیکا
+                      </button>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn--primary channel-submit-btn">
+                    ارسال درخواست در واتساپ
+                  </button>
+                </div>
+                <p id="wiz-copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© ۱۴۰۵ دکوراسیون چوبی مهدی (Mehdi Decoration Wood)</span>
+        <div style="display: flex; gap: 1.25rem; flex-wrap: wrap">
+          <a href="index.html">صفحه اصلی</a>
+          <a href="portfolio.html">نمونه‌کارها</a>
+          <a href="materials.html">متریال و روکش‌ها</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ویجت شناور تماس سریع -->
+    <div id="quick-contact" class="quick-contact">
+      <div class="quick-contact-popover" role="region" aria-label="ارتباط سریع با کارگاه">
+        <span class="quick-contact-title">گفتگو و مشاوره مستقیم</span>
+        <a id="qc-wa" href="#" target="_blank" rel="noopener noreferrer" class="quick-contact-link">
+          <span>واتساپ</span><span aria-hidden="true">←</span>
+        </a>
+        <a id="qc-tg" href="#" target="_blank" rel="noopener noreferrer" class="quick-contact-link">
+          <span>تلگرام</span><span aria-hidden="true">←</span>
+        </a>
+        <a id="qc-bale" href="#" target="_blank" rel="noopener noreferrer" class="quick-contact-link">
+          <span>بله</span><span aria-hidden="true">←</span>
+        </a>
+        <a id="qc-rubika" href="#" target="_blank" rel="noopener noreferrer" class="quick-contact-link">
+          <span>روبیکا</span><span aria-hidden="true">←</span>
+        </a>
+        <a id="qc-call" href="#" class="quick-contact-link">
+          <span>تماس مستقیم</span><span aria-hidden="true">←</span>
+        </a>
+      </div>
+      <button
+        type="button"
+        id="quick-contact-toggle"
+        class="quick-contact-toggle"
+        aria-expanded="false"
+        aria-label="باز کردن منوی تماس سریع"
+      >
+        تماس و مشاوره سریع
+      </button>
+    </div>
+
+    <script defer src="js/data.js"></script>
+    <script defer src="js/portfolio.js"></script>
+    <script defer src="js/materials-wizard.js"></script>
+    <script defer src="js/main.js"></script>
+  </body>
+</html>

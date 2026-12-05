@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-type="service">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <title>نمونه‌کارها | دکوراسیون چوبی مهدی</title>
+    <meta
+      name="description"
+      content="آرشیو کامل نمونه‌کارهای کابینت آشپزخانه، کمد دیواری، کلوزت روم و تی‌وی وال دکوراسیون چوبی مهدی با فیلتر بر اساس فضا و متریال."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/materials.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="دکوراسیون چوبی مهدی">
+          <span class="brand-mark" aria-hidden="true">م</span>
+          <span>
+            دکوراسیون چوبی مهدی
+            <span class="brand-sub">کابینت، کمد و کلوزت سفارشی</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="منوی اصلی">
+          <a href="index.html" class="nav-link">صفحه اصلی</a>
+          <a href="portfolio.html" class="nav-link is-active" aria-current="page">نمونه‌کارها</a>
+          <a href="materials.html" class="nav-link">متریال و روکش‌ها</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="index.html#consultation" class="btn btn--primary header-cta">درخواست مشاوره رایگان</a>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="menu-toggle"
+            aria-label="باز کردن منو"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="منوی موبایل">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="portfolio.html">نمونه‌کارها</a>
+        <a href="materials.html">متریال و روکش‌ها</a>
+        <a href="index.html#consultation">مشاوره و تماس</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- سرصفحه آرشیو نمونه‌کارها (الهام از پارسا کابین) -->
+      <section class="page-header">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="مسیر صفحه">
+            <a href="index.html">صفحه اصلی</a>
+            <span aria-hidden="true">›</span>
+            <span>نمونه‌کارها</span>
+          </nav>
+
+          <div class="page-header-meta">
+            <div class="section-header" style="margin-bottom: 0">
+              <span class="eyebrow">آرشیو پروژه‌های اجراشده · مرتب‌شده بر اساس تاریخ اجرا</span>
+              <h1 class="section-title">نمونه‌کارهای کمد، کابینت و دکوراسیون چوبی</h1>
+              <p class="section-desc">
+                پروژه‌ها را بر اساس فضای مورد نظر یا جنس روکش و سبک کار فیلتر کنید. روی هر کارت
+                کلیک کنید تا آلبوم کامل تصاویر و مشخصات فنی باز شود.
+              </p>
+            </div>
+            <span id="portfolio-count" class="count-pill">۶ پروژه</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- فیلتر دوگانه (فضا + متریال/سبک) و گرید گالری -->
+      <section class="section">
+        <div class="container">
+          <h2 class="sr-only">فهرست پروژه‌های اجراشده</h2>
+          <div class="filter-group" aria-label="فیلترهای گالری">
+            <div class="filter-row">
+              <span class="filter-row-label">بر اساس فضا:</span>
+              <button type="button" class="filter-btn is-active" data-filter-type="space" data-filter="all">
+                همه فضاها
+              </button>
+              <button type="button" class="filter-btn" data-filter-type="space" data-filter="kitchen">
+                آشپزخانه
+              </button>
+              <button type="button" class="filter-btn" data-filter-type="space" data-filter="closet">
+                کلوزت روم
+              </button>
+              <button type="button" class="filter-btn" data-filter-type="space" data-filter="wardrobe">
+                کمد دیواری
+              </button>
+              <button type="button" class="filter-btn" data-filter-type="space" data-filter="tvwall">
+                تی‌وی وال
+              </button>
+            </div>
+
+            <div class="filter-row">
+              <span class="filter-row-label">متریال و سبک:</span>
+              <button type="button" class="filter-btn is-active" data-filter-type="material" data-filter="all">
+                همه متریال‌ها
+              </button>
+              <button type="button" class="filter-btn" data-filter-type="material" data-filter="melamine">
+                ملامینه (MFC)
+              </button>
+              <button type="button" class="filter-btn" data-filter-type="material" data-filter="mdf">
+                MDF و رنگ
+              </button>
+              <button type="button" class="filter-btn" data-filter-type="material" data-filter="highgloss">
+                هایگلاس
+              </button>
+              <button type="button" class="filter-btn" data-filter-type="material" data-filter="membrane">
+                ممبران / نئوکلاسیک
+              </button>
+              <button type="button" class="filter-btn" data-filter-type="material" data-filter="wood">
+                روکش چوب
+              </button>
+            </div>
+          </div>
+
+          <div id="portfolio-grid" class="timeline-groups"></div>
+
+          <div id="load-more-wrap" class="load-more-wrap">
+            <button type="button" id="load-more-btn" class="btn btn--secondary">
+              نمایش پروژه‌های بیشتر
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© ۱۴۰۵ دکوراسیون چوبی مهدی (Mehdi Decoration Wood)</span>
+        <div style="display: flex; gap: 1.25rem; flex-wrap: wrap">
+          <a href="index.html">صفحه اصلی</a>
+          <a href="portfolio.html">نمونه‌کارها</a>
+          <a href="materials.html">متریال و روکش‌ها</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- مودال جزئیات پروژه -->
+    <div id="project-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-dialog">
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="بستن پنجره">×</button>
+        <div class="modal-grid">
+          <div class="modal-gallery">
+            <div class="modal-stage">
+              <img id="modal-img" src="assets/images/portfolio/kitchen-walnut.jpg" alt="نمای پروژه دکوراسیون چوبی مهدی" />
+              <button type="button" id="modal-prev-btn" class="modal-nav-btn modal-nav-btn--prev" aria-label="تصویر قبلی">›</button>
+              <button type="button" id="modal-next-btn" class="modal-nav-btn modal-nav-btn--next" aria-label="تصویر بعدی">‹</button>
+              <span id="modal-photo-counter" class="modal-photo-counter">۱ از ۴</span>
+            </div>
+            <p id="modal-caption" class="modal-caption"></p>
+            <div id="modal-thumbs" class="modal-thumbs" role="group" aria-label="تصاویر پروژه"></div>
+          </div>
+          <div class="modal-body">
+            <span id="modal-tag" class="eyebrow"></span>
+            <h3 id="modal-title" class="project-title"></h3>
+            <p id="modal-summary" class="wizard-reason"></p>
+
+            <div class="modal-spec-table">
+              <div class="modal-spec-row">
+                <span>مغزی بدنه:</span>
+                <strong id="modal-core"></strong>
+              </div>
+              <div class="modal-spec-row">
+                <span>روکش نما:</span>
+                <strong id="modal-finish"></strong>
+              </div>
+              <div class="modal-spec-row">
+                <span>نوار لبه:</span>
+                <strong id="modal-edge"></strong>
+              </div>
+              <div class="modal-spec-row">
+                <span>یراق‌آلات:</span>
+                <strong id="modal-hardware"></strong>
+              </div>
+              <div class="modal-spec-row">
+                <span>نورپردازی:</span>
+                <strong id="modal-lighting"></strong>
+              </div>
+            </div>
+
+            <div id="modal-channel-picker" class="channel-picker">
+              <div class="channel-picker-header">
+                <span class="channel-picker-label">ارسال از طریق:</span>
+                <div class="segmented-control" role="group" aria-label="انتخاب پیام‌رسان">
+                  <button type="button" class="segmented-btn is-active" data-channel="whatsapp" aria-pressed="true">
+                    واتساپ
+                  </button>
+                  <button type="button" class="segmented-btn" data-channel="telegram" aria-pressed="false">
+                    تلگرام
+                  </button>
+                  <button type="button" class="segmented-btn" data-channel="bale" aria-pressed="false">
+                    بله
+                  </button>
+                  <button type="button" class="segmented-btn" data-channel="rubika" aria-pressed="false">
+                    روبیکا
+                  </button>
+                </div>
+              </div>
+              <button type="button" class="btn btn--primary channel-submit-btn">
+                ارسال درخواست در واتساپ
+              </button>
+            </div>
+            <p id="modal-copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ویجت شناور تماس سریع -->
+    <div id="quick-contact" class="quick-contact">
+      <div class="quick-contact-popover" role="region" aria-label="ارتباط سریع با کارگاه">
+        <span class="quick-contact-title">گفتگو و مشاوره مستقیم</span>
+        <a id="qc-wa" href="#" target="_blank" rel="noopener noreferrer" class="quick-contact-link">
+          <span>واتساپ</span><span aria-hidden="true">←</span>
+        </a>
+        <a id="qc-tg" href="#" target="_blank" rel="noopener noreferrer" class="quick-contact-link">
+          <span>تلگرام</span><span aria-hidden="true">←</span>
+        </a>
+        <a id="qc-bale" href="#" target="_blank" rel="noopener noreferrer" class="quick-contact-link">
+          <span>بله</span><span aria-hidden="true">←</span>
+        </a>
+        <a id="qc-rubika" href="#" target="_blank" rel="noopener noreferrer" class="quick-contact-link">
+          <span>روبیکا</span><span aria-hidden="true">←</span>
+        </a>
+        <a id="qc-call" href="#" class="quick-contact-link">
+          <span>تماس مستقیم</span><span aria-hidden="true">←</span>
+        </a>
+      </div>
+      <button
+        type="button"
+        id="quick-contact-toggle"
+        class="quick-contact-toggle"
+        aria-expanded="false"
+        aria-label="باز کردن منوی تماس سریع"
+      >
+        تماس و مشاوره سریع
+      </button>
+    </div>
+
+    <script defer src="js/data.js"></script>
+    <script defer src="js/portfolio.js"></script>
+    <script defer src="js/materials-wizard.js"></script>
+    <script defer src="js/main.js"></script>
+  </body>
+</html>

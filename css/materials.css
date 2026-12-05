@@ -1,0 +1,414 @@
+/* ==========================================================================
+   Materials Guide, Interactive Cutaways, Comparison Matrix & Selector Wizard
+   Inspired by Double Building Materials Guide
+   ========================================================================== */
+
+/* Core vs Finish Architecture Cards */
+.anatomy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+@media (max-width: 768px) {
+  .anatomy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.anatomy-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.anatomy-badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: var(--accent-sage-soft);
+  color: var(--accent-sage);
+}
+
+.anatomy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.anatomy-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.925rem;
+  color: var(--text-secondary);
+}
+
+.anatomy-list strong {
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+/* Interactive Cutaway Viewer */
+.cutaway-showcase {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 3rem;
+}
+
+.cutaway-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.cutaway-tab {
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-canvas);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.cutaway-tab.is-active {
+  background-color: var(--accent-walnut);
+  color: var(--text-on-dark);
+  border-color: var(--accent-walnut);
+}
+
+.cutaway-stage {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .cutaway-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cutaway-visual-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: #f7f4ef;
+  border: 1px solid var(--border-subtle);
+}
+
+.cutaway-visual-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Interactive HTML/CSS Hotspots overlaid cleanly on text-free cutaway images */
+.cutaway-hotspot {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(31, 29, 26, 0.88);
+  color: var(--text-on-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid rgba(250, 248, 244, 0.35);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.cutaway-hotspot::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-oak);
+  flex-shrink: 0;
+}
+
+.cutaway-hotspot:hover,
+.cutaway-hotspot.is-active {
+  background-color: var(--accent-walnut);
+  transform: scale(1.04);
+}
+
+/* On mobile, stack hotspot pills cleanly below the cutaway image so they never overlap or clip */
+@media (max-width: 640px) {
+  .cutaway-visual-wrap {
+    aspect-ratio: auto;
+    overflow: visible;
+    background-color: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .cutaway-visual-wrap img {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .cutaway-hotspot {
+    position: static;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+.cutaway-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cutaway-layer-detail {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  font-size: 0.9rem;
+}
+
+.cutaway-layer-detail strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+}
+
+.cutaway-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.metric-box {
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+}
+
+.metric-box span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.metric-box strong {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+/* Comparison Matrix Table */
+.matrix-wrap {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin-bottom: 3rem;
+}
+
+.matrix-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: 0.9rem;
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.matrix-table thead th {
+  background-color: var(--bg-surface);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+.matrix-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rating-pill {
+  display: inline-block;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.rating-pill--high {
+  background-color: rgba(30, 126, 72, 0.12);
+  color: #17663a;
+}
+
+.rating-pill--mid {
+  background-color: rgba(184, 147, 106, 0.18);
+  color: #7a5438;
+}
+
+.rating-pill--low {
+  background-color: rgba(168, 62, 52, 0.12);
+  color: #932e26;
+}
+
+/* Interactive 4-Step Material Selector Wizard */
+.wizard-box {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  box-shadow: var(--shadow-md);
+}
+
+.wizard-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .wizard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wizard-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.wizard-step-label {
+  display: block;
+  font-size: 0.925rem;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+  color: var(--text-primary);
+}
+
+.wizard-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wizard-opt {
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-canvas);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.wizard-opt:hover {
+  border-color: var(--accent-walnut);
+}
+
+.wizard-opt.is-selected {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  border-color: var(--bg-dark);
+}
+
+.wizard-result {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wizard-combo-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .wizard-combo-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.combo-mini {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem;
+}
+
+.combo-mini span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.combo-mini strong {
+  font-size: 0.95rem;
+  color: var(--accent-walnut);
+}
+
+.wizard-reason {
+  font-size: 0.885rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.wizard-warning {
+  font-size: 0.825rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(184, 147, 106, 0.16);
+  color: var(--text-primary);
+}
+
+.wizard-cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
