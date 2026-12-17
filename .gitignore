@@ -27,6 +27,7 @@ Desktop.ini
 # Environment / local secrets
 .env
 .env.*
+MCP/
 
 # Unused raw folders & large videos (already on host)
 assets/Cabinets/
