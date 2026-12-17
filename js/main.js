@@ -30,7 +30,24 @@
     initConsultationForm();
     initQuickContactWidget();
     initScrollReveals();
+    initServiceWorker();
   });
+
+  function initServiceWorker() {
+    if (
+      !('serviceWorker' in navigator) ||
+      (window.location.protocol !== 'https:' &&
+        window.location.hostname !== 'localhost' &&
+        window.location.hostname !== '127.0.0.1')
+    ) {
+      return;
+    }
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
+        // ثبت سرویس‌ورکر در صورت نبود پشتیبانی یا محدودیت نادیده گرفته می‌شود
+      });
+    });
+  }
 
   function initHomePortfolioFilter() {
     const countEl = document.getElementById('home-archive-count');
