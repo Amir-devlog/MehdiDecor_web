@@ -1,15 +1,34 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fa" dir="rtl" data-type="service" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#171513" />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
-    <title>نمونه‌کارها | دکوراسیون چوبی مهدی</title>
+    <title>نمونه‌کارهای کابینت و کمد سفارشی در رشت | دکوراسیون چوبی مهدی</title>
     <meta
       name="description"
-      content="آرشیو کامل نمونه‌کارهای کابینت آشپزخانه، کمد دیواری، کلوزت روم و تی‌وی وال دکوراسیون چوبی مهدی با فیلتر بر اساس فضا و متریال."
+      content="گالری پروژه‌های اجراشده کابینت آشپزخانه، کمد، میز و دکوراسیون چوبی در رشت و گیلان؛ همراه با مشخصات کامل مغزی، روکش و یراق‌آلات هر پروژه."
     />
+    <link rel="canonical" href="https://mehdidecor.ir/portfolio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="دکوراسیون چوبی مهدی" />
+    <meta property="og:title" content="نمونه‌کارهای کابینت و کمد سفارشی در رشت | دکوراسیون چوبی مهدی" />
+    <meta
+      property="og:description"
+      content="آرشیو پروژه‌های اجراشده کابینت آشپزخانه، کمد و میز در رشت و گیلان با جزئیات مغزی، روکش و یراق‌آلات."
+    />
+    <meta property="og:url" content="https://mehdidecor.ir/portfolio.html" />
+    <meta property="og:image" content="https://mehdidecor.ir/assets/portfolio/kitchen-white-oak-island/01.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="نمونه‌کارهای کابینت و کمد سفارشی در رشت | دکوراسیون چوبی مهدی" />
+    <meta
+      name="twitter:description"
+      content="آرشیو پروژه‌های اجراشده کابینت آشپزخانه، کمد و میز در رشت و گیلان."
+    />
+    <meta name="twitter:image" content="https://mehdidecor.ir/assets/portfolio/kitchen-white-oak-island/01.webp" />
 
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png" />
     <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png" />
@@ -21,16 +40,28 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/tokens.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/materials.css" />
+    <link rel="stylesheet" href="css/tokens.css?v=20261218" />
+    <link rel="stylesheet" href="css/base.css?v=20261218" />
+    <link rel="stylesheet" href="css/components.css?v=20261218c" />
     <script>
       try {
         var t = localStorage.getItem('mehdi-theme');
-        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+        var theme = t === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', theme === 'dark' ? '#171513' : '#ffffff');
       } catch (e) {
         document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "صفحه اصلی", "item": "https://mehdidecor.ir/" },
+          { "@type": "ListItem", "position": 2, "name": "نمونه‌کارها", "item": "https://mehdidecor.ir/portfolio.html" }
+        ]
       }
     </script>
   </head>
@@ -94,7 +125,7 @@
 
       <nav id="mobile-nav" class="mobile-nav" aria-label="منوی موبایل">
         <a href="index.html">صفحه اصلی</a>
-        <a href="portfolio.html">نمونه‌کارها</a>
+        <a href="portfolio.html" class="is-active" aria-current="page">نمونه‌کارها</a>
         <a href="materials.html">متریال و روکش‌ها</a>
         <a href="hardware.html">یراق‌آلات و اکسسوری</a>
         <a href="index.html#consultation">مشاوره و تماس</a>
@@ -129,61 +160,124 @@
       <section class="section">
         <div class="container">
           <h2 class="sr-only">فهرست پروژه‌های اجراشده</h2>
-          <div class="filter-group" aria-label="فیلترهای گالری">
-            <div class="filter-row">
-              <span class="filter-row-label">بر اساس فضا:</span>
-              <button type="button" class="filter-btn is-active" data-filter-type="space" data-filter="all">
-                همه فضاها
-              </button>
-              <button type="button" class="filter-btn" data-filter-type="space" data-filter="kitchen">
-                آشپزخانه
-              </button>
-              <button type="button" class="filter-btn" data-filter-type="space" data-filter="closet">
-                کلوزت روم
-              </button>
-              <button type="button" class="filter-btn" data-filter-type="space" data-filter="wardrobe">
-                کمد دیواری
-              </button>
-              <button type="button" class="filter-btn" data-filter-type="space" data-filter="tvwall">
-                تی‌وی وال
-              </button>
-              <button type="button" class="filter-btn filter-btn--remodel" data-filter-type="remodel" data-filter="beforeAfter" aria-pressed="false">
-                پروژه‌های قبل و بعد
-              </button>
-            </div>
 
-            <div class="filter-toolbar">
+          <div class="mobile-filter-topbar">
+            <button
+              type="button"
+              id="mobile-filter-toggle"
+              class="mobile-filter-toggle"
+              aria-expanded="false"
+              aria-controls="portfolio-filter-group"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+              </svg>
+              <span>فیلترها</span>
+              <span id="mobile-filter-badge" class="mobile-filter-badge" hidden>۰</span>
+            </button>
+
+            <span id="mobile-portfolio-count" class="mobile-portfolio-count">...</span>
+
+            <button
+              type="button"
+              id="mobile-view-toggle"
+              class="mobile-view-toggle"
+              aria-label="تغییر نمای نمایش پروژه‌ها"
+              title="تغییر نمای ادیتوریال / فشرده"
+            >
+              <svg class="icon-view-grid" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+              <svg class="icon-view-editorial" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="7" rx="1.5" />
+                <rect x="3" y="14" width="18" height="6" rx="1.5" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="filter-sheet-backdrop" class="sheet-backdrop sheet-backdrop--filter">
+            <div id="portfolio-filter-group" class="filter-group" aria-label="فیلترهای گالری">
+              <div class="bottom-sheet-handle-area" aria-hidden="true">
+                <span class="bottom-sheet-handle"></span>
+              </div>
+              <div class="bottom-sheet-header">
+                <h2 class="bottom-sheet-title">فیلتر پروژه‌ها</h2>
+                <button type="button" id="filter-sheet-close" class="bottom-sheet-close" aria-label="بستن فیلترها">×</button>
+              </div>
+              <div class="filter-group-inner">
               <div class="filter-row">
-                <span class="filter-row-label">متریال و سبک:</span>
-                <button type="button" class="filter-btn is-active" data-filter-type="material" data-filter="all">
-                  همه متریال‌ها
+                <span class="filter-row-label">بر اساس فضا:</span>
+                <button type="button" class="filter-btn is-active" data-filter-type="space" data-filter="all">
+                  همه فضاها
                 </button>
-                <button type="button" class="filter-btn" data-filter-type="material" data-filter="melamine">
-                  ملامینه
+                <button type="button" class="filter-btn" data-filter-type="space" data-filter="kitchen">
+                  آشپزخانه
                 </button>
-                <button type="button" class="filter-btn" data-filter-type="material" data-filter="mdf">
-                  MDF و رنگ
+                <button type="button" class="filter-btn" data-filter-type="space" data-filter="wardrobe">
+                  کمد
                 </button>
-                <button type="button" class="filter-btn" data-filter-type="material" data-filter="highgloss">
-                  هایگلاس
+                <button type="button" class="filter-btn" data-filter-type="space" data-filter="table">
+                  میز
                 </button>
-                <button type="button" class="filter-btn" data-filter-type="material" data-filter="membrane">
-                  ممبران / نئوکلاسیک
+                <button type="button" class="filter-btn" data-filter-type="space" data-filter="other">
+                  سایر
                 </button>
-                <button type="button" class="filter-btn" data-filter-type="material" data-filter="wood">
-                  روکش چوب
+                <button type="button" class="filter-btn filter-btn--remodel" data-filter-type="space" data-filter="beforeAfter">
+                  پروژه‌های قبل و بعد
                 </button>
               </div>
 
-              <div class="segmented-control" role="group" aria-label="نحوه نمایش پروژه‌ها">
-                <button type="button" class="segmented-btn is-active" data-view-mode="editorial" aria-pressed="true">
-                  نمای ادیتوریال
-                </button>
-                <button type="button" class="segmented-btn" data-view-mode="grid" aria-pressed="false">
-                  نمای فشرده
+              <div class="filter-toolbar">
+                <div class="filter-row">
+                  <span class="filter-row-label">متریال و سبک:</span>
+                  <button type="button" class="filter-btn is-active" data-filter-type="material" data-filter="all">
+                    همه متریال‌ها
+                  </button>
+                  <button type="button" class="filter-btn" data-filter-type="material" data-filter="melamine">
+                    ملامینه
+                  </button>
+                  <button type="button" class="filter-btn" data-filter-type="material" data-filter="mdf">
+                    MDF و رنگ
+                  </button>
+                  <button type="button" class="filter-btn" data-filter-type="material" data-filter="highgloss">
+                    هایگلاس
+                  </button>
+                  <button type="button" class="filter-btn" data-filter-type="material" data-filter="membrane">
+                    ممبران / نئوکلاسیک
+                  </button>
+                  <button type="button" class="filter-btn" data-filter-type="material" data-filter="wood">
+                    روکش چوب
+                  </button>
+                </div>
+
+                <div class="segmented-control" role="group" aria-label="نحوه نمایش پروژه‌ها">
+                  <button type="button" class="segmented-btn is-active" data-view-mode="editorial" aria-pressed="true">
+                    نمای ادیتوریال
+                  </button>
+                  <button type="button" class="segmented-btn" data-view-mode="grid" aria-pressed="false">
+                    نمای فشرده
+                  </button>
+                </div>
+              </div>
+
+              <div class="filter-clear-row">
+                <button type="button" id="clear-filters-btn" class="filter-clear-btn" hidden>
+                  پاک کردن فیلترها ×
                 </button>
               </div>
             </div>
+            <div class="bottom-sheet-footer">
+              <button type="button" id="filter-sheet-apply" class="btn btn--primary bottom-sheet-apply">
+                مشاهده ۳۲ پروژه
+              </button>
+              <button type="button" id="filter-sheet-reset" class="btn btn--secondary bottom-sheet-reset">
+                پاک کردن
+              </button>
+            </div>
+          </div>
           </div>
 
           <div id="portfolio-grid" class="timeline-groups"></div>
@@ -334,12 +428,12 @@
         <div class="modal-grid">
           <div class="modal-gallery">
             <div class="modal-stage">
-              <img id="modal-img" src="assets/portfolio/kitchen-white-oak-island/01.webp" alt="نمای پروژه دکوراسیون چوبی مهدی" />
+              <img id="modal-img" alt="نمای پروژه دکوراسیون چوبی مهدی" decoding="async" />
               <video id="modal-video" class="modal-stage-video" controls playsinline preload="metadata" hidden></video>
               <div id="modal-ba-stage" class="ba-slider ba-slider--modal" data-ba-slider hidden>
-                <img id="modal-ba-after" class="ba-img ba-img--after" src="assets/portfolio/kitchen-cashmere-wood-before/01.webp" alt="بعد از اجرا" />
+                <img id="modal-ba-after" class="ba-img ba-img--after" alt="بعد از اجرا" decoding="async" />
                 <div class="ba-before-layer">
-                  <img id="modal-ba-before" class="ba-img ba-img--before" src="assets/portfolio/kitchen-cashmere-wood-before/02.webp" alt="قبل از اجرا" />
+                  <img id="modal-ba-before" class="ba-img ba-img--before" alt="قبل از اجرا" decoding="async" />
                 </div>
                 <span class="ba-label ba-label--after">بعد از اجرا</span>
                 <span class="ba-label ba-label--before">قبل از اجرا</span>
@@ -366,8 +460,12 @@
               </div>
               <button type="button" id="modal-fullscreen-btn" class="modal-fullscreen-btn" aria-label="نمایش تمام‌صفحه" title="نمایش تمام‌صفحه">⛶</button>
               <span id="modal-photo-counter" class="modal-photo-counter">۱ از ۴</span>
-              <button type="button" id="modal-prev-btn" class="modal-nav-btn modal-nav-btn--prev" aria-label="تصویر قبلی">›</button>
-              <button type="button" id="modal-next-btn" class="modal-nav-btn modal-nav-btn--next" aria-label="تصویر بعدی">‹</button>
+              <button type="button" id="modal-prev-btn" class="modal-nav-btn modal-nav-btn--prev" aria-label="تصویر قبلی">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+              </button>
+              <button type="button" id="modal-next-btn" class="modal-nav-btn modal-nav-btn--next" aria-label="تصویر بعدی">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+              </button>
               <div class="modal-stage-overlay">
                 <p id="modal-caption" class="modal-caption"></p>
                 <div id="modal-thumbs" class="modal-thumbs" role="group" aria-label="تصاویر پروژه"></div>
@@ -430,11 +528,35 @@
     <!-- لایت‌باکس تمام‌صفحه -->
     <div id="modal-lightbox" class="lightbox-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="نمایش تمام‌صفحه تصویر">
       <button type="button" id="lightbox-close-btn" class="lightbox-close" aria-label="بستن تمام‌صفحه">×</button>
-      <button type="button" id="lightbox-prev-btn" class="lightbox-nav-btn lightbox-nav-btn--prev" aria-label="تصویر قبلی">›</button>
+      <button type="button" id="lightbox-prev-btn" class="lightbox-nav-btn lightbox-nav-btn--prev" aria-label="تصویر قبلی">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+      </button>
       <div class="lightbox-stage">
-        <img id="lightbox-img" src="assets/portfolio/kitchen-white-oak-island/01.webp" alt="نمای پروژه دکوراسیون چوبی مهدی" />
+        <img id="lightbox-img" alt="نمای تمام‌صفحه پروژه دکوراسیون چوبی مهدی" decoding="async" />
+        <div id="lightbox-ba-stage" class="ba-slider ba-slider--lightbox" data-ba-slider hidden>
+          <img id="lightbox-ba-after" class="ba-img ba-img--after" alt="بعد از اجرا" decoding="async" />
+          <div class="ba-before-layer">
+            <img id="lightbox-ba-before" class="ba-img ba-img--before" alt="قبل از اجرا" decoding="async" />
+          </div>
+          <span class="ba-label ba-label--after">بعد از اجرا</span>
+          <span class="ba-label ba-label--before">قبل از اجرا</span>
+          <div class="ba-divider" aria-hidden="true"></div>
+          <button
+            type="button"
+            class="ba-handle"
+            role="slider"
+            aria-label="اسلایدر تمام‌صفحه مقایسه قبل و بعد"
+            aria-valuemin="5"
+            aria-valuemax="95"
+            aria-valuenow="50"
+          >
+            <span aria-hidden="true">⇄</span>
+          </button>
+        </div>
       </div>
-      <button type="button" id="lightbox-next-btn" class="lightbox-nav-btn lightbox-nav-btn--next" aria-label="تصویر بعدی">‹</button>
+      <button type="button" id="lightbox-next-btn" class="lightbox-nav-btn lightbox-nav-btn--next" aria-label="تصویر بعدی">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+      </button>
       <div class="lightbox-footer">
         <p id="lightbox-caption" class="lightbox-caption"></p>
         <span id="lightbox-counter" class="lightbox-counter"></span>
@@ -472,9 +594,8 @@
       </button>
     </div>
 
-    <script defer src="js/data.js"></script>
-    <script defer src="js/portfolio.js"></script>
-    <script defer src="js/materials-wizard.js"></script>
-    <script defer src="js/main.js"></script>
+    <script defer src="js/data.js?v=20261218c"></script>
+    <script defer src="js/portfolio.js?v=20261218d"></script>
+    <script defer src="js/main.js?v=20261218b"></script>
   </body>
 </html>

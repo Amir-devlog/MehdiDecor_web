@@ -12,6 +12,150 @@
     return String(num).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
   }
 
+  function getFocusableElements(container) {
+    if (!container) return [];
+    return Array.from(
+      container.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => !el.hasAttribute('hidden') && el.offsetParent !== null);
+  }
+
+  function trapFocus(container, e) {
+    if (e.key !== 'Tab') return;
+    const focusables = getFocusableElements(container);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !container.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (document.activeElement === last || !container.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function setupBottomSheet({ backdropEl, sheetEl, closeBtnEl, onOpen, onClose }) {
+    if (!backdropEl || !sheetEl) return null;
+    let savedScrollY = 0;
+    let isOpen = false;
+    let lastTriggerEl = null;
+
+    function open() {
+      if (isOpen) return;
+      isOpen = true;
+      lastTriggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${savedScrollY}px`;
+      document.body.style.width = '100%';
+      backdropEl.classList.add('is-open');
+      backdropEl.setAttribute('aria-hidden', 'false');
+      onOpen?.();
+      (closeBtnEl || getFocusableElements(sheetEl)[0])?.focus({ preventScroll: true });
+    }
+
+    function close() {
+      if (!isOpen) return;
+      isOpen = false;
+      backdropEl.classList.remove('is-open');
+      backdropEl.setAttribute('aria-hidden', 'true');
+      sheetEl.style.transform = '';
+      backdropEl.style.opacity = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      window.scrollTo(0, savedScrollY);
+      onClose?.();
+      if (lastTriggerEl && document.contains(lastTriggerEl)) {
+        lastTriggerEl.focus({ preventScroll: true });
+      }
+      lastTriggerEl = null;
+    }
+
+    closeBtnEl?.addEventListener('click', close);
+    backdropEl.addEventListener('click', (e) => {
+      if (e.target === backdropEl) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!isOpen) return;
+      if (e.key === 'Escape') {
+        close();
+      } else {
+        trapFocus(sheetEl, e);
+      }
+    });
+
+    // Swipe-down-to-close with 1:1 tracking
+    let startY = 0;
+    let currentDy = 0;
+    let startTime = 0;
+    let dragging = false;
+
+    const scrollBody = sheetEl.querySelector('.bottom-sheet-body, .filter-group-inner');
+
+    sheetEl.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!isOpen || e.touches.length !== 1) return;
+        const fromHandle = e.target.closest('.bottom-sheet-handle-area, .bottom-sheet-header');
+        const atTopOfBody = !scrollBody || scrollBody.scrollTop <= 0;
+        if (!fromHandle && !atTopOfBody) return;
+        startY = e.touches[0].clientY;
+        currentDy = 0;
+        startTime = Date.now();
+        dragging = true;
+      },
+      { passive: true }
+    );
+
+    sheetEl.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!dragging || !e.touches.length) return;
+        const dy = e.touches[0].clientY - startY;
+        if (dy <= 0) {
+          currentDy = 0;
+          sheetEl.classList.remove('is-swiping');
+          sheetEl.style.transform = '';
+          backdropEl.style.opacity = '';
+          return;
+        }
+        currentDy = dy;
+        sheetEl.classList.add('is-swiping');
+        sheetEl.style.transform = `translateY(${dy}px)`;
+        const progress = Math.min(1, dy / 320);
+        backdropEl.style.opacity = String(Math.max(0.15, 1 - progress * 0.85));
+      },
+      { passive: true }
+    );
+
+    sheetEl.addEventListener(
+      'touchend',
+      () => {
+        if (!dragging) return;
+        dragging = false;
+        sheetEl.classList.remove('is-swiping');
+        const elapsed = Math.max(1, Date.now() - startTime);
+        const velocity = currentDy / elapsed;
+        if (currentDy > 90 || velocity > 0.45) {
+          close();
+        } else {
+          sheetEl.style.transform = '';
+          backdropEl.style.opacity = '';
+        }
+        currentDy = 0;
+      },
+      { passive: true }
+    );
+
+    return { open, close, isOpen: () => isOpen };
+  }
+
   function buildWhatsAppUrl(message) {
     const cleanPhone = SITE_CONFIG.whatsappPhone.replace(/\D/g, '');
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
@@ -103,16 +247,22 @@
       caption: project.title,
     };
     const photoCount = toPersianDigits(project.images.length);
+    const isPortrait = project.orientation === 'portrait';
+    const altText =
+      cover.caption && cover.caption !== project.title
+        ? `${project.title} — ${cover.caption}`
+        : project.title;
 
     return `
       <article class="project-card" data-project-id="${project.id}" tabindex="0" role="button" aria-label="مشاهده گالری ${project.title}">
-        <div class="project-media">
+        <div class="project-media ${isPortrait ? 'is-portrait' : ''}">
           <img
             src="${cover.src}"
-            alt="${cover.caption || project.title}"
+            alt="${altText}"
             loading="lazy"
+            decoding="async"
             width="800"
-            height="600"
+            height="${isPortrait ? 1000 : 600}"
           />
           <span class="project-space-tag">${project.spaceLabel} · ${project.materialLabel}</span>
           ${project.beforeAfter ? '<span class="ba-badge">قبل و بعد</span>' : ''}
@@ -143,12 +293,17 @@
     const mediaBadge = hasVideo ? `${photoCount} فایل (همراه با ویدیو)` : `${photoCount} تصویر`;
     const sideThumbs = project.images.slice(0, 3);
     const extraCount = project.images.length - 3;
+    const isPortrait = project.orientation === 'portrait';
+    const altText =
+      cover.caption && cover.caption !== project.title
+        ? `${project.title} — ${cover.caption}`
+        : project.title;
 
     return `
       <article class="editorial-project-row" data-project-id="${project.id}" data-active-slide="0">
         <div class="editorial-media-showcase">
           <div
-            class="editorial-main-media"
+            class="editorial-main-media ${isPortrait ? 'is-portrait' : ''}"
             role="button"
             tabindex="0"
             aria-label="باز کردن آلبوم کامل ${project.title}"
@@ -156,10 +311,11 @@
             <img
               class="editorial-main-img"
               src="${cover.src}"
-              alt="${cover.caption || project.title}"
+              alt="${altText}"
               loading="lazy"
+              decoding="async"
               width="800"
-              height="600"
+              height="${isPortrait ? 1000 : 600}"
             />
           </div>
 
@@ -178,7 +334,7 @@
                     data-open-modal="${openInModal ? 'true' : 'false'}"
                     aria-label="${isMoreTile ? `مشاهده ${toPersianDigits(extraCount)} مورد بیشتر` : isVideo ? 'پخش ویدیو پروژه' : `نمایش زاویه ${toPersianDigits(idx + 1)}`}"
                   >
-                    <img src="${thumbSrc}" alt="${img.caption || project.title}" loading="lazy" />
+                    <img src="${thumbSrc}" alt="${img.caption || project.title}" loading="lazy" decoding="async" width="120" height="90" />
                     ${isMoreTile ? `<span class="editorial-more-badge">+${toPersianDigits(extraCount)}</span>` : isVideo ? '<span class="modal-thumb-play" aria-hidden="true">▶</span>' : ''}
                   </button>
                 `;
@@ -217,11 +373,20 @@
   function initPortfolio() {
     const grid = document.getElementById('portfolio-grid');
     const countBadge = document.getElementById('portfolio-count');
+    const mobileCountBadge = document.getElementById('mobile-portfolio-count');
+    const filterGroup = document.getElementById('portfolio-filter-group');
+    const mobileFilterToggle = document.getElementById('mobile-filter-toggle');
+    const mobileFilterBadge = document.getElementById('mobile-filter-badge');
+    const mobileViewToggle = document.getElementById('mobile-view-toggle');
+    const clearFiltersBtn = document.getElementById('clear-filters-btn');
+    const filterSheetBackdrop = document.getElementById('filter-sheet-backdrop');
+    const filterSheetClose = document.getElementById('filter-sheet-close');
+    const filterSheetApply = document.getElementById('filter-sheet-apply');
+    const filterSheetReset = document.getElementById('filter-sheet-reset');
     const loadMoreWrap = document.getElementById('load-more-wrap');
     const loadMoreBtn = document.getElementById('load-more-btn');
     const spaceButtons = document.querySelectorAll('.filter-btn[data-filter-type="space"]');
     const materialButtons = document.querySelectorAll('.filter-btn[data-filter-type="material"]');
-    const remodelButton = document.querySelector('.filter-btn[data-filter-type="remodel"]');
     const viewButtons = document.querySelectorAll('.segmented-btn[data-view-mode]');
     const modalBackdrop = document.getElementById('project-modal');
     const modalCloseBtn = document.getElementById('modal-close-btn');
@@ -231,9 +396,32 @@
     const isFeaturedOnly = grid.dataset.featured === 'true';
     let activeSpace = 'all';
     let activeMaterial = 'all';
-    let onlyBeforeAfter = false;
     let activeView = 'editorial';
     let visibleLimit = PROJECTS_PER_PAGE;
+
+    function syncFilterControlsUI() {
+      const activeCount =
+        (activeSpace !== 'all' ? 1 : 0) +
+        (activeMaterial !== 'all' ? 1 : 0);
+      if (mobileFilterBadge) {
+        mobileFilterBadge.textContent = toPersianDigits(activeCount);
+        mobileFilterBadge.hidden = activeCount === 0;
+      }
+      if (clearFiltersBtn) {
+        clearFiltersBtn.hidden = activeCount === 0;
+      }
+    }
+
+    function syncViewToggleUI() {
+      viewButtons.forEach((b) => {
+        const isCurrent = (b.dataset.viewMode || 'editorial') === activeView;
+        b.classList.toggle('is-active', isCurrent);
+        b.setAttribute('aria-pressed', String(isCurrent));
+      });
+      if (mobileViewToggle) {
+        mobileViewToggle.dataset.view = activeView;
+      }
+    }
 
     // مرتب‌سازی از جدیدترین به قدیمی‌ترین بر اساس sortDate
     const sortedProjects = [...PORTFOLIO_PROJECTS].sort((a, b) =>
@@ -262,7 +450,9 @@
       });
     }
 
-    function renderProjects() {
+    let renderedCount = 0;
+
+    function renderProjects({ append = false } = {}) {
       if (isFeaturedOnly) {
         const featured = sortedProjects.filter((p) => p.featured);
         grid.innerHTML = featured.map(renderProjectCard).join('');
@@ -271,17 +461,28 @@
       }
 
       const filtered = sortedProjects.filter((p) => {
-        const matchSpace = activeSpace === 'all' || p.space === activeSpace;
+        const matchSpace =
+          activeSpace === 'all' ||
+          (activeSpace === 'beforeAfter' ? Boolean(p.beforeAfter) : p.space === activeSpace);
         const matchMaterial = activeMaterial === 'all' || p.materialTag === activeMaterial;
-        const matchRemodel = !onlyBeforeAfter || Boolean(p.beforeAfter);
-        return matchSpace && matchMaterial && matchRemodel;
+        return matchSpace && matchMaterial;
       });
 
+      const countText = `${toPersianDigits(filtered.length)} پروژه`;
       if (countBadge) {
-        countBadge.textContent = `${toPersianDigits(filtered.length)} پروژه`;
+        countBadge.textContent = countText;
       }
+      if (mobileCountBadge) {
+        mobileCountBadge.textContent = countText;
+      }
+      if (filterSheetApply) {
+        filterSheetApply.textContent = `مشاهده ${countText}`;
+      }
+      syncFilterControlsUI();
+      syncViewToggleUI();
 
       if (filtered.length === 0) {
+        renderedCount = 0;
         grid.innerHTML = `
           <div style="padding: 2.5rem; text-align: center; background: var(--bg-surface); border-radius: var(--radius-md);">
             <p class="section-desc">پروژه‌ای با این ترکیب فیلتر پیدا نشد. فیلترها را روی «همه» بگذارید.</p>
@@ -292,21 +493,33 @@
       }
 
       const visibleProjects = filtered.slice(0, visibleLimit);
+      const listSelector = activeView === 'grid' ? '.portfolio-grid--compact' : '.editorial-list';
+      const existingList = append ? grid.querySelector(listSelector) : null;
 
-      if (activeView === 'grid') {
-        grid.innerHTML = `
-          <div class="portfolio-grid--compact">
-            ${visibleProjects.map(renderProjectCard).join('')}
-          </div>
-        `;
+      if (append && existingList && renderedCount < visibleProjects.length) {
+        const newProjects = visibleProjects.slice(renderedCount);
+        const markup =
+          activeView === 'grid'
+            ? newProjects.map(renderProjectCard).join('')
+            : newProjects.map(renderEditorialProjectRow).join('');
+        existingList.insertAdjacentHTML('beforeend', markup);
       } else {
-        grid.innerHTML = `
-          <div class="editorial-list">
-            ${visibleProjects.map(renderEditorialProjectRow).join('')}
-          </div>
-        `;
+        if (activeView === 'grid') {
+          grid.innerHTML = `
+            <div class="portfolio-grid--compact">
+              ${visibleProjects.map(renderProjectCard).join('')}
+            </div>
+          `;
+        } else {
+          grid.innerHTML = `
+            <div class="editorial-list">
+              ${visibleProjects.map(renderEditorialProjectRow).join('')}
+            </div>
+          `;
+        }
       }
 
+      renderedCount = visibleProjects.length;
       bindOrientationListeners(grid);
 
       if (loadMoreWrap) {
@@ -347,7 +560,7 @@
           videoEl.pause();
           videoEl.hidden = true;
         }
-        if (fullscreenBtn) fullscreenBtn.hidden = true;
+        if (fullscreenBtn) fullscreenBtn.hidden = false;
         if (prevBtn) prevBtn.hidden = true;
         if (nextBtn) nextBtn.hidden = true;
         if (counterEl) counterEl.hidden = true;
@@ -365,6 +578,33 @@
         if (overlayEl) overlayEl.hidden = false;
         renderModalSlide();
       }
+    }
+
+    const preloadedUrls = new Set();
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function preloadAdjacentSlides(slides, index) {
+      if (!slides || slides.length <= 1) return;
+      const total = slides.length;
+      [ (index + 1) % total, (index - 1 + total) % total ].forEach((idx) => {
+        const item = slides[idx];
+        const url = item?.type === 'video' ? item.poster : item?.src;
+        if (url && !preloadedUrls.has(url)) {
+          preloadedUrls.add(url);
+          const pre = new Image();
+          pre.src = url;
+        }
+      });
+    }
+
+    function animateImageSwap(el) {
+      if (!el || prefersReducedMotion) return;
+      el.classList.add('is-switching');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          el.classList.remove('is-switching');
+        });
+      });
     }
 
     function renderModalSlide() {
@@ -395,10 +635,15 @@
         if (fullscreenBtn) fullscreenBtn.hidden = false;
         if (imgEl) {
           imgEl.hidden = false;
-          imgEl.src = slide.src;
+          if (imgEl.getAttribute('src') !== slide.src) {
+            animateImageSwap(imgEl);
+            imgEl.src = slide.src;
+          }
           imgEl.alt = slide.caption || activeProject.title;
         }
       }
+
+      preloadAdjacentSlides(slides, activeSlideIndex);
 
       if (counterEl) {
         counterEl.textContent = `${toPersianDigits(activeSlideIndex + 1)} از ${toPersianDigits(slides.length)}`;
@@ -422,13 +667,42 @@
     const lightboxCaption = document.getElementById('lightbox-caption');
     const lightboxCounter = document.getElementById('lightbox-counter');
 
+    const lightboxBaStage = document.getElementById('lightbox-ba-stage');
+    const lightboxBaAfter = document.getElementById('lightbox-ba-after');
+    const lightboxBaBefore = document.getElementById('lightbox-ba-before');
+    const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
+    const lightboxNextBtn = document.getElementById('lightbox-next-btn');
+
     function syncLightbox() {
       if (!lightboxBackdrop?.classList.contains('is-open') || !activeProject) return;
+      if (isBeforeAfterMode && activeProject.beforeAfter && lightboxBaStage) {
+        if (lightboxImg) lightboxImg.hidden = true;
+        if (lightboxPrevBtn) lightboxPrevBtn.hidden = true;
+        if (lightboxNextBtn) lightboxNextBtn.hidden = true;
+        lightboxBaStage.hidden = false;
+        if (lightboxBaAfter) lightboxBaAfter.src = activeProject.beforeAfter.after;
+        if (lightboxBaBefore) lightboxBaBefore.src = activeProject.beforeAfter.before;
+        initBeforeAfterSlider(lightboxBaStage);
+        lightboxBaStage.setSliderPosition?.(50);
+        if (lightboxCaption) lightboxCaption.textContent = 'مقایسه قبل و بعد از اجرا (دستگیره را بکشید)';
+        if (lightboxCounter) lightboxCounter.textContent = 'قبل و بعد';
+        return;
+      }
+
+      if (lightboxBaStage) lightboxBaStage.hidden = true;
+      if (lightboxImg) lightboxImg.hidden = false;
+      if (lightboxPrevBtn) lightboxPrevBtn.hidden = false;
+      if (lightboxNextBtn) lightboxNextBtn.hidden = false;
+
       const slides = activeProject.images;
       const slide = slides[activeSlideIndex] || slides[0];
       const imgSrc = slide.type === 'video' ? slide.poster || slides[0]?.src : slide.src;
       if (lightboxImg) {
-        lightboxImg.src = imgSrc || '';
+        const nextSrc = imgSrc || '';
+        if (lightboxImg.getAttribute('src') !== nextSrc) {
+          animateImageSwap(lightboxImg);
+          lightboxImg.src = nextSrc;
+        }
         lightboxImg.alt = slide.caption || activeProject.title;
       }
       if (lightboxCaption) lightboxCaption.textContent = slide.caption || '';
@@ -437,10 +711,14 @@
       }
     }
 
+    let lastLightboxTrigger = null;
+    let lastModalTrigger = null;
+
     function openLightbox() {
       if (!lightboxBackdrop || !activeProject) return;
       const slide = activeProject.images[activeSlideIndex];
-      if (slide?.type === 'video') return;
+      if (!isBeforeAfterMode && slide?.type === 'video') return;
+      lastLightboxTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       lightboxBackdrop.classList.add('is-open');
       lightboxBackdrop.setAttribute('aria-hidden', 'false');
       syncLightbox();
@@ -449,8 +727,13 @@
 
     function closeLightbox() {
       if (!lightboxBackdrop) return;
+      const wasOpen = lightboxBackdrop.classList.contains('is-open');
       lightboxBackdrop.classList.remove('is-open');
       lightboxBackdrop.setAttribute('aria-hidden', 'true');
+      if (wasOpen && lastLightboxTrigger && document.contains(lastLightboxTrigger)) {
+        lastLightboxTrigger.focus({ preventScroll: true });
+      }
+      lastLightboxTrigger = null;
     }
 
     function stepSlide(delta) {
@@ -464,6 +747,7 @@
       const project = PORTFOLIO_PROJECTS.find((p) => p.id === projectId);
       if (!project || !modalBackdrop) return;
 
+      lastModalTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       activeProject = project;
       activeSlideIndex = initialSlide >= 0 && initialSlide < project.images.length ? initialSlide : 0;
 
@@ -556,6 +840,10 @@
       modalBackdrop.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
       activeProject = null;
+      if (lastModalTrigger && document.contains(lastModalTrigger)) {
+        lastModalTrigger.focus({ preventScroll: true });
+      }
+      lastModalTrigger = null;
     }
 
     document.getElementById('modal-mode-ba')?.addEventListener('click', () => {
@@ -618,7 +906,7 @@
 
     loadMoreBtn?.addEventListener('click', () => {
       visibleLimit += PROJECTS_PER_PAGE;
-      renderProjects();
+      renderProjects({ append: true });
     });
 
     spaceButtons.forEach((btn) => {
@@ -641,25 +929,75 @@
       });
     });
 
-    remodelButton?.addEventListener('click', () => {
-      onlyBeforeAfter = !onlyBeforeAfter;
-      remodelButton.classList.toggle('is-active', onlyBeforeAfter);
-      remodelButton.setAttribute('aria-pressed', String(onlyBeforeAfter));
-      visibleLimit = PROJECTS_PER_PAGE;
-      renderProjects();
-    });
-
     viewButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeView = btn.dataset.viewMode || 'editorial';
-        viewButtons.forEach((b) => {
-          const isCurrent = b === btn;
-          b.classList.toggle('is-active', isCurrent);
-          b.setAttribute('aria-pressed', String(isCurrent));
-        });
+        syncViewToggleUI();
         renderProjects();
       });
     });
+
+    const filterSheet = setupBottomSheet({
+      backdropEl: filterSheetBackdrop,
+      sheetEl: filterGroup,
+      closeBtnEl: filterSheetClose,
+      onOpen: () => {
+        mobileFilterToggle?.classList.add('is-open');
+        mobileFilterToggle?.setAttribute('aria-expanded', 'true');
+      },
+      onClose: () => {
+        mobileFilterToggle?.classList.remove('is-open');
+        mobileFilterToggle?.setAttribute('aria-expanded', 'false');
+      },
+    });
+
+    function resetAllFilters() {
+      activeSpace = 'all';
+      activeMaterial = 'all';
+      visibleLimit = PROJECTS_PER_PAGE;
+      spaceButtons.forEach((b) => b.classList.toggle('is-active', b.dataset.filter === 'all'));
+      materialButtons.forEach((b) => b.classList.toggle('is-active', b.dataset.filter === 'all'));
+      renderProjects();
+    }
+
+    const mobileFilterTopbar = document.querySelector('.mobile-filter-topbar');
+    if (mobileFilterTopbar && 'IntersectionObserver' in window) {
+      const sentinel = document.createElement('div');
+      sentinel.setAttribute('aria-hidden', 'true');
+      sentinel.style.cssText = 'height: 1px; width: 100%; pointer-events: none; margin-bottom: -1px;';
+      mobileFilterTopbar.parentNode?.insertBefore(sentinel, mobileFilterTopbar);
+      const stickyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            mobileFilterTopbar.classList.toggle('is-stuck', !entry.isIntersecting && entry.boundingClientRect.top < 64);
+          });
+        },
+        { threshold: 0, rootMargin: '-64px 0px 0px 0px' }
+      );
+      stickyObserver.observe(sentinel);
+    }
+
+    mobileFilterToggle?.addEventListener('click', () => {
+      if (filterSheet?.isOpen()) {
+        filterSheet.close();
+      } else {
+        filterSheet?.open();
+      }
+    });
+
+    filterSheetApply?.addEventListener('click', () => {
+      filterSheet?.close();
+    });
+
+    filterSheetReset?.addEventListener('click', resetAllFilters);
+
+    mobileViewToggle?.addEventListener('click', () => {
+      activeView = activeView === 'editorial' ? 'grid' : 'editorial';
+      syncViewToggleUI();
+      renderProjects();
+    });
+
+    clearFiltersBtn?.addEventListener('click', resetAllFilters);
 
     grid.addEventListener('click', (e) => {
       // ۱. کلیک روی تامبنیل جانبی در ردیف ادیتوریال
@@ -739,6 +1077,8 @@
           stepSlide(-1);
         } else if (e.key === 'ArrowLeft') {
           stepSlide(1);
+        } else {
+          trapFocus(lightboxBackdrop, e);
         }
         return;
       }
@@ -749,6 +1089,8 @@
         stepSlide(-1);
       } else if (e.key === 'ArrowLeft') {
         stepSlide(1);
+      } else {
+        trapFocus(modalBackdrop, e);
       }
     });
 
@@ -760,23 +1102,58 @@
     if (!swatchGrid) return;
 
     const previewColor = document.getElementById('preview-swatch-color');
+    const swatchSheetBackdrop = document.getElementById('swatch-sheet-backdrop');
+    const swatchSheetEl = document.getElementById('swatch-sheet');
+    const swatchSheetClose = document.getElementById('swatch-sheet-close');
+    const sheetSwatchColor = document.getElementById('sheet-swatch-color');
+    const sheetSwatchImgWrap = document.getElementById('sheet-swatch-img-wrap');
+    const sheetPrevBtn = document.getElementById('sheet-swatch-prev');
+    const sheetNextBtn = document.getElementById('sheet-swatch-next');
+    const isMobileMedia = window.matchMedia('(max-width: 768px)');
+    let activeSwatchIndex = 0;
 
-    function selectSwatch(swatchId) {
-      const swatch = FINISH_SWATCHES.find((s) => s.id === swatchId) || FINISH_SWATCHES[0];
+    const swatchSheet = setupBottomSheet({
+      backdropEl: swatchSheetBackdrop,
+      sheetEl: swatchSheetEl,
+      closeBtnEl: swatchSheetClose,
+    });
+
+    function selectSwatch(swatchId, { openSheet = false } = {}) {
+      const idx = FINISH_SWATCHES.findIndex((s) => s.id === swatchId);
+      activeSwatchIndex = idx >= 0 ? idx : 0;
+      const swatch = FINISH_SWATCHES[activeSwatchIndex];
 
       swatchGrid.querySelectorAll('.swatch-card').forEach((btn) => {
         btn.classList.toggle('is-active', btn.dataset.swatchId === swatch.id);
       });
 
-      previewColor.style.background = swatch.previewStyle;
-      previewColor.innerHTML = swatch.image
-        ? `<img src="${swatch.image}" alt="${swatch.name}" loading="eager" />`
-        : '';
+      if (previewColor) {
+        previewColor.style.background = swatch.previewStyle;
+        previewColor.innerHTML = swatch.image
+          ? `<img src="${swatch.image}" alt="${swatch.name}" loading="eager" />`
+          : '';
+      }
       document.getElementById('preview-swatch-name').textContent = swatch.name;
       document.getElementById('preview-swatch-type').textContent = swatch.type;
       document.getElementById('preview-swatch-desc').textContent = swatch.description;
       document.getElementById('preview-swatch-core').textContent = swatch.corePair;
       document.getElementById('preview-swatch-best').textContent = swatch.bestFor;
+
+      if (sheetSwatchColor && sheetSwatchImgWrap) {
+        sheetSwatchColor.style.background = swatch.previewStyle;
+        sheetSwatchImgWrap.innerHTML = swatch.image
+          ? `<img src="${swatch.image}" alt="${swatch.name}" loading="eager" />`
+          : '';
+        document.getElementById('sheet-swatch-name').textContent = swatch.name;
+        document.getElementById('sheet-swatch-type').textContent = swatch.type;
+        document.getElementById('sheet-swatch-desc').textContent = swatch.description;
+        document.getElementById('sheet-swatch-core').textContent = swatch.corePair;
+        document.getElementById('sheet-swatch-best').textContent = swatch.bestFor;
+      }
+
+      if (openSheet && isMobileMedia.matches) {
+        swatchSheet?.open();
+      }
     }
 
     swatchGrid.innerHTML = FINISH_SWATCHES.map(
@@ -793,7 +1170,19 @@
 
     swatchGrid.addEventListener('click', (e) => {
       const btn = e.target.closest('.swatch-card');
-      if (btn) selectSwatch(btn.dataset.swatchId);
+      if (btn) selectSwatch(btn.dataset.swatchId, { openSheet: true });
+    });
+
+    sheetPrevBtn?.addEventListener('click', () => {
+      const total = FINISH_SWATCHES.length;
+      const nextIdx = (activeSwatchIndex - 1 + total) % total;
+      selectSwatch(FINISH_SWATCHES[nextIdx].id, { openSheet: false });
+    });
+
+    sheetNextBtn?.addEventListener('click', () => {
+      const total = FINISH_SWATCHES.length;
+      const nextIdx = (activeSwatchIndex + 1) % total;
+      selectSwatch(FINISH_SWATCHES[nextIdx].id, { openSheet: false });
     });
 
     if (previewColor && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -835,6 +1224,44 @@
     sliderEl.setSliderPosition = setPos;
     setPos(50);
 
+    let hintTimerId = null;
+    let hintCancelled = false;
+
+    function runOneTimeHint() {
+      if (hintCancelled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      sliderEl.classList.add('is-hinting');
+      const steps = [
+        { pos: 44, delay: 220 },
+        { pos: 56, delay: 560 },
+        { pos: 50, delay: 900 },
+      ];
+      steps.forEach((step) => {
+        hintTimerId = setTimeout(() => {
+          if (!hintCancelled && !dragging) {
+            setPos(step.pos);
+          }
+        }, step.delay);
+      });
+      setTimeout(() => {
+        sliderEl.classList.remove('is-hinting');
+      }, 1300);
+    }
+
+    if ('IntersectionObserver' in window) {
+      const hintObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              runOneTimeHint();
+              hintObserver.disconnect();
+            }
+          });
+        },
+        { threshold: 0.45 }
+      );
+      hintObserver.observe(sliderEl);
+    }
+
     function updateFromClientX(clientX) {
       const rect = sliderEl.getBoundingClientRect();
       if (!rect.width) return;
@@ -846,6 +1273,8 @@
 
     sliderEl.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
+      hintCancelled = true;
+      if (hintTimerId) clearTimeout(hintTimerId);
       e.stopPropagation();
       dragging = true;
       sliderEl.classList.add('is-dragging');

@@ -291,6 +291,10 @@
     function syncState(theme) {
       const isDark = theme === 'dark';
       document.documentElement.dataset.theme = theme;
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', isDark ? '#171513' : '#ffffff');
+      }
       toggleBtn.setAttribute('aria-pressed', String(isDark));
       toggleBtn.setAttribute(
         'aria-label',
@@ -450,18 +454,27 @@
       }
     });
 
-    // جلوگیری از همپوشانی ویجت شناور با دکمه ارسال فرم مشاوره در موبایل
-    const consultSubmit = document.querySelector('#consultation-form .channel-submit-btn');
-    if (consultSubmit && 'IntersectionObserver' in window) {
+    // جلوگیری از همپوشانی ویجت شناور با دکمه ارسال فرم مشاوره و فوتر
+    const targets = [
+      document.querySelector('#consultation-form .channel-submit-btn'),
+      document.querySelector('.site-footer'),
+    ].filter(Boolean);
+    if (targets.length && 'IntersectionObserver' in window) {
+      const visibleTargets = new Set();
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            widget.classList.toggle('is-hidden-near-form', entry.isIntersecting);
+            if (entry.isIntersecting) {
+              visibleTargets.add(entry.target);
+            } else {
+              visibleTargets.delete(entry.target);
+            }
           });
+          widget.classList.toggle('is-hidden-near-form', visibleTargets.size > 0);
         },
-        { threshold: 0.2 }
+        { threshold: 0.08 }
       );
-      observer.observe(consultSubmit);
+      targets.forEach((el) => observer.observe(el));
     }
   }
 })();

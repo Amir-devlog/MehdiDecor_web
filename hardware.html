@@ -1,15 +1,34 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fa" dir="rtl" data-type="service" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#171513" />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
-    <title>یراق‌آلات و اکسسوری | دکوراسیون چوبی مهدی</title>
+    <title>راهنمای یراق‌آلات کابینت و کمد (لولا، ریل و جک) | دکوراسیون چوبی مهدی رشت</title>
     <meta
       name="description"
-      content="آشنایی با انواع یراق‌آلات کابینت و کمد: بررسی لولا آرام‌بند، ریل ساچمه‌ای سه‌تکه، ریل تاچ فشاری، دستگیره‌ها، جک بالابازشو و اکسسوری‌های داخلی."
+      content="بررسی تخصصی یراق‌آلات کابینت و کمد در رشت: مقایسه لولا آرام‌بند کلیپسی، ریل ساچمه‌ای و تاندم، مگنت تاچ، جک بالابازشو و مقایسه ۳ رده یراق کارگاهی."
     />
+    <link rel="canonical" href="https://mehdidecor.ir/hardware.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="دکوراسیون چوبی مهدی" />
+    <meta property="og:title" content="راهنمای یراق‌آلات کابینت و کمد | دکوراسیون چوبی مهدی" />
+    <meta
+      property="og:description"
+      content="آشنایی با لولا آرام‌بند، ریل ساچمه‌ای و تاندم، جک بالابازشو و مقایسه ۳ رده یراق کارگاهی در دکوراسیون چوبی مهدی."
+    />
+    <meta property="og:url" content="https://mehdidecor.ir/hardware.html" />
+    <meta property="og:image" content="https://mehdidecor.ir/assets/portfolio/kitchen-white-oak-island/01.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="راهنمای یراق‌آلات کابینت و کمد | دکوراسیون چوبی مهدی" />
+    <meta
+      name="twitter:description"
+      content="مقایسه لولا آرام‌بند، ریل ساچمه‌ای و تاندم و ۳ رده یراق کارگاهی."
+    />
+    <meta name="twitter:image" content="https://mehdidecor.ir/assets/portfolio/kitchen-white-oak-island/01.webp" />
 
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png" />
     <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png" />
@@ -21,17 +40,29 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/tokens.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/materials.css" />
-    <link rel="stylesheet" href="css/hardware.css" />
+    <link rel="stylesheet" href="css/tokens.css?v=20261218" />
+    <link rel="stylesheet" href="css/base.css?v=20261218" />
+    <link rel="stylesheet" href="css/components.css?v=20261218c" />
+    <link rel="stylesheet" href="css/hardware.css?v=20261218" />
     <script>
       try {
         var t = localStorage.getItem('mehdi-theme');
-        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+        var theme = t === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', theme === 'dark' ? '#171513' : '#ffffff');
       } catch (e) {
         document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "صفحه اصلی", "item": "https://mehdidecor.ir/" },
+          { "@type": "ListItem", "position": 2, "name": "یراق‌آلات و اکسسوری", "item": "https://mehdidecor.ir/hardware.html" }
+        ]
       }
     </script>
   </head>
@@ -97,7 +128,7 @@
         <a href="index.html">صفحه اصلی</a>
         <a href="portfolio.html">نمونه‌کارها</a>
         <a href="materials.html">متریال و روکش‌ها</a>
-        <a href="hardware.html">یراق‌آلات و اکسسوری</a>
+        <a href="hardware.html" class="is-active" aria-current="page">یراق‌آلات و اکسسوری</a>
         <a href="index.html#consultation">مشاوره و تماس</a>
       </nav>
     </header>
@@ -370,10 +401,10 @@
       </button>
     </div>
 
-    <script defer src="js/data.js"></script>
-    <script defer src="js/hardware-data.js"></script>
-    <script defer src="js/portfolio.js"></script>
-    <script defer src="js/hardware.js"></script>
-    <script defer src="js/main.js"></script>
+    <script defer src="js/data.js?v=20261218c"></script>
+    <script defer src="js/hardware-data.js?v=20261218c"></script>
+    <script defer src="js/portfolio.js?v=20261218d"></script>
+    <script defer src="js/hardware.js?v=20261218"></script>
+    <script defer src="js/main.js?v=20261218b"></script>
   </body>
 </html>

@@ -11,6 +11,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);

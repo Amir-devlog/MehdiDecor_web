@@ -1,15 +1,34 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fa" dir="rtl" data-type="service" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#171513" />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
-    <title>متریال و روکش‌ها | دکوراسیون چوبی مهدی</title>
+    <title>راهنمای متریال، مغزی و کالیته رنگ کابینت | دکوراسیون چوبی مهدی رشت</title>
     <meta
       name="description"
-      content="راهنمای تخصصی شناخت مغزی و روکش چوب: مقایسه ملامینه، MDF، هایگلاس و ممبران با برش ۳بعدی و انتخابگر هوشمند متریال."
+      content="مقایسه تخصصی مغزی و روکش کابینت و کمد در آب‌وهوای رشت و گیلان: ملامینه، MDF، هایگلاس و ممبران همراه با کالیته ۲۴ رنگ و انتخابگر هوشمند متریال."
     />
+    <link rel="canonical" href="https://mehdidecor.ir/materials.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="دکوراسیون چوبی مهدی" />
+    <meta property="og:title" content="راهنمای متریال، مغزی و کالیته رنگ کابینت | دکوراسیون چوبی مهدی" />
+    <meta
+      property="og:description"
+      content="مقایسه تخصصی ملامینه، MDF، هایگلاس و ممبران برای رطوبت گیلان همراه با کالیته ۲۴ رنگ و انتخابگر هوشمند متریال."
+    />
+    <meta property="og:url" content="https://mehdidecor.ir/materials.html" />
+    <meta property="og:image" content="https://mehdidecor.ir/assets/portfolio/kitchen-white-oak-island/01.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="راهنمای متریال، مغزی و کالیته رنگ کابینت | دکوراسیون چوبی مهدی" />
+    <meta
+      name="twitter:description"
+      content="مقایسه تخصصی ملامینه، MDF، هایگلاس و ممبران همراه با کالیته رنگ و انتخابگر هوشمند متریال."
+    />
+    <meta name="twitter:image" content="https://mehdidecor.ir/assets/portfolio/kitchen-white-oak-island/01.webp" />
 
     <link rel="icon" type="image/png" href="assets/images/logo/favicon.png" />
     <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png" />
@@ -21,16 +40,29 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/tokens.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/materials.css" />
+    <link rel="stylesheet" href="css/tokens.css?v=20261218" />
+    <link rel="stylesheet" href="css/base.css?v=20261218" />
+    <link rel="stylesheet" href="css/components.css?v=20261218c" />
+    <link rel="stylesheet" href="css/materials.css?v=20261218" />
     <script>
       try {
         var t = localStorage.getItem('mehdi-theme');
-        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+        var theme = t === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', theme === 'dark' ? '#171513' : '#ffffff');
       } catch (e) {
         document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "صفحه اصلی", "item": "https://mehdidecor.ir/" },
+          { "@type": "ListItem", "position": 2, "name": "متریال و روکش‌ها", "item": "https://mehdidecor.ir/materials.html" }
+        ]
       }
     </script>
   </head>
@@ -95,7 +127,7 @@
       <nav id="mobile-nav" class="mobile-nav" aria-label="منوی موبایل">
         <a href="index.html">صفحه اصلی</a>
         <a href="portfolio.html">نمونه‌کارها</a>
-        <a href="materials.html">متریال و روکش‌ها</a>
+        <a href="materials.html" class="is-active" aria-current="page">متریال و روکش‌ها</a>
         <a href="hardware.html">یراق‌آلات و اکسسوری</a>
         <a href="index.html#consultation">مشاوره و تماس</a>
       </nav>
@@ -170,6 +202,45 @@
           </div>
         </div>
       </section>
+
+      <!-- پیش‌نمایش موبایل رنگ و روکش (Bottom Sheet) -->
+      <div id="swatch-sheet-backdrop" class="sheet-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheet-swatch-name">
+        <div id="swatch-sheet" class="bottom-sheet">
+          <div class="bottom-sheet-handle-area" aria-hidden="true">
+            <span class="bottom-sheet-handle"></span>
+          </div>
+          <div class="bottom-sheet-header">
+            <h2 class="bottom-sheet-title">مشخصات رنگ و روکش</h2>
+            <button type="button" id="swatch-sheet-close" class="bottom-sheet-close" aria-label="بستن پیش‌نمایش">×</button>
+          </div>
+          <div class="bottom-sheet-body">
+            <div id="sheet-swatch-color" class="swatch-sheet-media">
+              <button type="button" id="sheet-swatch-prev" class="swatch-sheet-nav swatch-sheet-nav--prev" aria-label="رنگ قبلی">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+              </button>
+              <button type="button" id="sheet-swatch-next" class="swatch-sheet-nav swatch-sheet-nav--next" aria-label="رنگ بعدی">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+              </button>
+              <div id="sheet-swatch-img-wrap" style="width: 100%; height: 100%;"></div>
+            </div>
+            <div class="swatch-sheet-meta">
+              <h3 id="sheet-swatch-name" class="project-title" style="margin-bottom: 0.25rem;"></h3>
+              <p id="sheet-swatch-type" class="swatch-type" style="margin: 0;"></p>
+            </div>
+            <p id="sheet-swatch-desc" class="swatch-sheet-desc"></p>
+            <div class="swatch-sheet-specs">
+              <div class="swatch-sheet-spec-card">
+                <span class="swatch-meta-label">مغزی پیشنهادی زیر کار</span>
+                <span id="sheet-swatch-core" class="swatch-meta-value"></span>
+              </div>
+              <div class="swatch-sheet-spec-card">
+                <span class="swatch-meta-label">بهترین کاربری</span>
+                <span id="sheet-swatch-best" class="swatch-meta-value"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- تفکیک مغزی و روکش + برش ۳بعدی ۴ تبه + جدول مقایسه -->
       <section id="materials" class="section section--surface">
@@ -294,13 +365,13 @@
                       کابینت آشپزخانه
                     </button>
                     <button type="button" class="wizard-opt" data-group="space" data-value="wardrobe">
-                      کمد دیواری
+                      کمد
                     </button>
-                    <button type="button" class="wizard-opt" data-group="space" data-value="closet">
-                      کلوزت روم
+                    <button type="button" class="wizard-opt" data-group="space" data-value="table">
+                      میز
                     </button>
-                    <button type="button" class="wizard-opt" data-group="space" data-value="tvwall">
-                      تی‌وی وال
+                    <button type="button" class="wizard-opt" data-group="space" data-value="other">
+                      سایر
                     </button>
                   </div>
                 </div>
@@ -594,9 +665,9 @@
       </button>
     </div>
 
-    <script defer src="js/data.js"></script>
-    <script defer src="js/portfolio.js"></script>
-    <script defer src="js/materials-wizard.js"></script>
-    <script defer src="js/main.js"></script>
+    <script defer src="js/data.js?v=20261218c"></script>
+    <script defer src="js/portfolio.js?v=20261218d"></script>
+    <script defer src="js/materials-wizard.js?v=20261218"></script>
+    <script defer src="js/main.js?v=20261218b"></script>
   </body>
 </html>
