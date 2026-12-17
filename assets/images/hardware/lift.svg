@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576" width="1024" height="576">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#fcfaf6"/>
+      <stop offset="100%" stop-color="#efe9df"/>
+    </radialGradient>
+    <linearGradient id="walnut" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c5b43"/>
+      <stop offset="100%" stop-color="#483222"/>
+    </linearGradient>
+    <linearGradient id="cashmere" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dfd7cc"/>
+      <stop offset="100%" stop-color="#bfb4a5"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef0f2"/>
+      <stop offset="50%" stop-color="#a6acb3"/>
+      <stop offset="100%" stop-color="#6b7075"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3c685"/>
+      <stop offset="100%" stop-color="#9e7832"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2a2118" flood-opacity="0.16"/>
+    </filter>
+    <filter id="partShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#1a1510" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Transparent background for Dark/Light stage spotlight -->
+
+  <!-- Wall Cabinet Carcass (Walnut Interior) -->
+  <g filter="url(#softShadow)">
+    <!-- Back panel -->
+    <polygon points="220,165 650,120 650,415 220,445" fill="#463122"/>
+    <!-- Left outer wall -->
+    <polygon points="220,165 320,210 320,475 220,445" fill="url(#walnut)"/>
+    <!-- Bottom shelf -->
+    <polygon points="220,445 650,415 740,452 320,475" fill="#684c37"/>
+    <!-- Middle shelf -->
+    <polygon points="260,320 650,285 720,312 320,342" fill="#775740"/>
+    <!-- Right wall -->
+    <polygon points="650,120 740,155 740,452 650,415" fill="url(#walnut)"/>
+    <!-- Top panel -->
+    <polygon points="220,165 650,120 740,155 320,210" fill="#5e4330"/>
+  </g>
+
+  <!-- Hydraulic Stay Lift Mechanism (HKXS / Bus-Door Style) -->
+  <g filter="url(#partShadow)">
+    <!-- Power housing mounted inside left wall -->
+    <rect x="295" y="218" width="94" height="54" rx="8" fill="url(#steel)" stroke="#5c6166" stroke-width="1.5"/>
+    <circle cx="322" cy="245" r="10" fill="url(#brass)"/>
+    <!-- Tension dial -->
+    <circle cx="364" cy="245" r="8" fill="#3a3d42"/>
+    <!-- Articulated Lift Arm -->
+    <path d="M322,245 L465,165 L478,180 L335,260 Z" fill="url(#steel)" stroke="#5b6066" stroke-width="1.5"/>
+    <circle cx="471" cy="172" r="8" fill="url(#brass)"/>
+    <!-- Secondary arm on right side (subtle depth) -->
+    <path d="M675,180 L760,128 L768,138 L683,190 Z" fill="#898e94" opacity="0.85"/>
+  </g>
+
+  <!-- Lifted Cashmere Matte Cabinet Door -->
+  <g filter="url(#softShadow)">
+    <polygon points="340,115 795,72 865,182 415,228" fill="url(#cashmere)" stroke="#a99d8d" stroke-width="1.5"/>
+    <polygon points="340,115 415,228 415,244 340,131" fill="#afa394"/>
+    <polygon points="415,228 865,182 865,198 415,244" fill="#c7bcb0"/>
+  </g>
+</svg>

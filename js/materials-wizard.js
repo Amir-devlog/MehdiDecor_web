@@ -26,9 +26,13 @@
 
     if (!visualWrap || tabs.length === 0) return;
 
+    function toPersianDigit(num) {
+      return String(num).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
     function selectHotspot(board, hotspotId) {
       const hotspot = board.hotspots.find((h) => h.id === hotspotId) || board.hotspots[0];
-      visualWrap.querySelectorAll('.cutaway-hotspot').forEach((btn) => {
+      visualWrap.querySelectorAll('.cutaway-pin, .cutaway-label-btn').forEach((btn) => {
         btn.classList.toggle('is-active', btn.dataset.hotspotId === hotspot.id);
       });
       detailTitleEl.textContent = hotspot.detailTitle;
@@ -52,24 +56,45 @@
       idealEl.textContent = board.idealFor;
 
       visualWrap.innerHTML = `
-        <img src="${board.image}" alt="${board.imageAlt}" width="1024" height="576" />
-        ${board.hotspots
-          .map(
-            (h, idx) => `
-            <button
-              type="button"
-              class="cutaway-hotspot ${idx === 0 ? 'is-active' : ''}"
-              data-hotspot-id="${h.id}"
-              style="top: ${h.top}; inset-inline-start: ${h.start};"
-            >
-              ${h.label}
-            </button>
-          `
-          )
-          .join('')}
+        <div class="cutaway-image-frame">
+          <img src="${board.image}" alt="${board.imageAlt}" width="1024" height="576" />
+          ${board.hotspots
+            .map(
+              (h, idx) => `
+              <button
+                type="button"
+                class="cutaway-pin ${idx === 0 ? 'is-active' : ''}"
+                data-hotspot-id="${h.id}"
+                aria-label="${h.label}"
+                title="${h.label}"
+                style="top: ${h.top}; inset-inline-start: ${h.start};"
+              >
+                ${toPersianDigit(idx + 1)}
+              </button>
+            `
+            )
+            .join('')}
+        </div>
+        <div class="cutaway-pin-labels" role="group" aria-label="بخش‌های برش ورق">
+          ${board.hotspots
+            .map(
+              (h, idx) => `
+              <button
+                type="button"
+                class="cutaway-label-btn ${idx === 0 ? 'is-active' : ''}"
+                data-hotspot-id="${h.id}"
+              >
+                <span class="cutaway-label-num">${toPersianDigit(idx + 1)}</span>
+                <span class="cutaway-label-text">${h.label}</span>
+                <span class="cutaway-label-chevron" aria-hidden="true">‹</span>
+              </button>
+            `
+            )
+            .join('')}
+        </div>
       `;
 
-      visualWrap.querySelectorAll('.cutaway-hotspot').forEach((btn) => {
+      visualWrap.querySelectorAll('.cutaway-pin, .cutaway-label-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           selectHotspot(board, btn.dataset.hotspotId);
         });
@@ -95,7 +120,15 @@
       (row) => `
       <tr>
         <td><strong>${row.name}</strong></td>
-        <td><span class="rating-pill rating-pill--${row.moisture.level}">${row.moisture.text}</span></td>
+        <td>
+          <div class="rating-cell">
+            <span class="rating-pill rating-pill--${row.moisture.level}">
+              <span class="rating-dot" aria-hidden="true"></span>
+              ${row.moisture.text}
+            </span>
+            ${row.moisture.note ? `<span class="rating-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg><span>${row.moisture.note}</span></span>` : ''}
+          </div>
+        </td>
         <td>${row.span}</td>
         <td>${row.cnc}</td>
         <td>${row.budget}</td>
@@ -143,9 +176,9 @@
     };
 
     function computeRecommendation() {
-      let core = 'MDF ۱۸ میلی‌متری تراکم بالا';
-      let finish = 'هایگلاس براق (High-Gloss)';
-      let edge = 'نوار PVC ۲ میلی‌متری همرنگ با چسب PUR';
+      let core = 'MDF ۱۶ میلی‌متری تراکم بالا';
+      let finish = 'هایگلاس براق';
+      let edge = 'نوار PVC دو میل همرنگ با چسب PUR';
       let reason = '';
       let warning = '';
 
@@ -167,10 +200,10 @@
       } else if (state.space === 'kitchen') {
         core = 'بدنه MDF / ملامینه درجه یک + یونیت سینک PVC';
         reason =
-          'ترکیب استاندارد و پرفروش بازار ایران: مغزی مقاوم در بخش‌های مرطوب و MDF ۱۸ میل برای تحمل وزن و پیچ لولاهای درب.';
+          'ترکیب استاندارد و پرفروش بازار ایران: مغزی مقاوم در بخش‌های مرطوب و MDF ۱۶ میل برای تحمل وزن و پیچ لولاهای درب.';
         warning = 'نکته اجرا: حتماً تمام لبه‌های برش‌خورده با نوار PVC دو میل آب‌بندی شوند.';
       } else {
-        core = 'MDF ۱۸ میلی‌متری تراکم بالا';
+        core = 'MDF ۱۶ میلی‌متری تراکم بالا';
         reason =
           'MDF متراکم بهترین پایداری را برای ابزارخوری، یراق‌آلات آرام‌بند و اجرای نورپردازی مخفی دارد.';
         warning = 'نکته اجرا: برای درب‌های قدی کمد، استفاده از لولای آرام‌بند با تعداد استاندارد ضروری است.';
@@ -195,12 +228,12 @@
       } else if (state.style === 'wood') {
         if (state.budget === 'luxury' || state.priority === 'luxury') {
           finish = 'روکش چوب طبیعی (گردو یا بلوط) روی MDF';
-          edge = 'نوار روکش چوب طبیعی هم‌تُن';
+          edge = 'نوار روکش چوب طبیعی هم‌رنگ';
         } else {
-          finish = 'ملامینه برجسته (MFC) طرح چوب ضدخش';
-          edge = 'نوار PVC ۲ میلی‌متری بافت چوب';
+          finish = 'ملامینه برجسته طرح چوب ضدخش';
+          edge = 'نوار PVC دو میل بافت چوب';
         }
-        reason += ' بافت گرم چوب در ترکیب با نور خطی ۳۰۰۰ کلوین فضای آرام و لوکس می‌سازد.';
+        reason += ' بافت گرم چوب در ترکیب با نور خطی ۳۰۰۰ کلوین فضای آرام و شیکی می‌سازد.';
       } else {
         // matte
         if (state.budget === 'luxury' || state.priority === 'luxury') {

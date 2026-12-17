@@ -25,6 +25,22 @@
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.anatomy-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-highlight-border);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme='dark'] .anatomy-card {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--shadow-sm);
 }
 
 .anatomy-badge {
@@ -67,32 +83,71 @@
   margin-bottom: 3rem;
 }
 
+/* Refined Recessed 4-Tab Track */
 .cutaway-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.45rem;
+  padding: 0.35rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
   margin-bottom: 1.5rem;
 }
 
+[data-theme='dark'] .cutaway-tabs {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
 .cutaway-tab {
-  padding: 0.6rem 1.25rem;
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.65rem 1rem;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background-color: var(--bg-canvas);
-  font-size: 0.9rem;
+  border: 1px solid transparent;
+  background-color: transparent;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-secondary);
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.cutaway-tab:hover {
+  color: var(--text-primary);
+  background-color: var(--accent-sage-soft);
 }
 
 .cutaway-tab.is-active {
-  background-color: var(--accent-walnut);
-  color: var(--text-on-dark);
-  border-color: var(--accent-walnut);
+  background: linear-gradient(180deg, #3f6a55 0%, #2b4538 100%);
+  color: #ffffff;
+  border-color: var(--accent-highlight-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme='dark'] .cutaway-tab.is-active {
+  background: linear-gradient(180deg, #9c7044 0%, #7d5732 100%);
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .cutaway-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.4rem;
+  }
+
+  .cutaway-tab {
+    padding: 0.6rem 0.5rem;
+    font-size: 0.8125rem;
+  }
 }
 
 .cutaway-stage {
@@ -109,78 +164,154 @@
 }
 
 .cutaway-visual-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.cutaway-image-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background-color: #f7f4ef;
-  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-stage);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
 }
 
-.cutaway-visual-wrap img {
+.cutaway-image-frame img {
   width: 100%;
   height: 100%;
+  padding: 0;
   object-fit: cover;
+  filter: none;
+  display: block;
 }
 
-/* Interactive HTML/CSS Hotspots overlaid cleanly on text-free cutaway images */
-.cutaway-hotspot {
+/* Minimal circular numbered pins overlaid on the 3D render */
+.cutaway-pin {
   position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.9rem;
-  border-radius: var(--radius-pill);
-  background-color: rgba(31, 29, 26, 0.88);
-  color: var(--text-on-dark);
-  font-size: 0.78rem;
-  font-weight: 600;
-  border: 1px solid rgba(250, 248, 244, 0.35);
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: rgba(23, 34, 28, 0.9);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  border: 2px solid rgba(255, 255, 255, 0.88);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
+  transform: translate(50%, -50%);
   transition:
     transform var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
-.cutaway-hotspot::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--accent-oak);
-  flex-shrink: 0;
-}
-
-.cutaway-hotspot:hover,
-.cutaway-hotspot.is-active {
+.cutaway-pin:hover {
   background-color: var(--accent-walnut);
-  transform: scale(1.04);
+  transform: translate(50%, -50%) scale(1.1);
 }
 
-/* On mobile, stack hotspot pills cleanly below the cutaway image so they never overlap or clip */
+.cutaway-pin.is-active {
+  background-color: var(--accent-walnut);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 4px var(--accent-sage-soft), var(--shadow-md);
+  transform: translate(50%, -50%) scale(1.12);
+}
+
+/* Architectural Layer Selector Rows directly below the 3D image */
+.cutaway-pin-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cutaway-label-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: start;
+  width: 100%;
+  gap: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.cutaway-label-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--bg-surface-alt);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.cutaway-label-text {
+  flex: 1;
+}
+
+.cutaway-label-chevron {
+  margin-inline-start: auto;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  transition: transform var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.cutaway-label-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.cutaway-label-btn.is-active {
+  background-color: var(--accent-highlight-soft);
+  color: var(--text-primary);
+  border-color: var(--accent-highlight);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-sm);
+}
+
+.cutaway-label-btn.is-active .cutaway-label-num {
+  background-color: var(--accent-highlight);
+  color: #ffffff;
+}
+
+[data-theme='dark'] .cutaway-label-btn.is-active .cutaway-label-num {
+  color: #161412;
+}
+
+.cutaway-label-btn.is-active .cutaway-label-chevron {
+  color: var(--accent-highlight);
+  transform: translateX(-3px);
+}
+
 @media (max-width: 640px) {
-  .cutaway-visual-wrap {
-    aspect-ratio: auto;
-    overflow: visible;
-    background-color: transparent;
-    border: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-  }
-
-  .cutaway-visual-wrap img {
-    aspect-ratio: 16 / 9;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-subtle);
-  }
-
-  .cutaway-hotspot {
-    position: static;
-    width: 100%;
-    justify-content: flex-start;
+  .cutaway-pin {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
   }
 }
 
@@ -263,27 +394,66 @@
   border-bottom: none;
 }
 
+.rating-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
 .rating-pill {
-  display: inline-block;
-  padding: 0.5rem 0.8rem;
-  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  padding: 0.32rem 0.7rem;
+  border-radius: 8px;
   font-size: 0.78rem;
   font-weight: 600;
+  line-height: 1.3;
+}
+
+.rating-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.rating-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.rating-note svg {
+  color: var(--accent-sage);
+  flex-shrink: 0;
 }
 
 .rating-pill--high {
-  background-color: rgba(30, 126, 72, 0.12);
-  color: #17663a;
+  background-color: var(--pill-high-bg);
+  color: var(--pill-high-text);
 }
 
 .rating-pill--mid {
-  background-color: rgba(184, 147, 106, 0.18);
-  color: #7a5438;
+  background-color: var(--pill-mid-bg);
+  color: var(--pill-mid-text);
 }
 
 .rating-pill--low {
-  background-color: rgba(168, 62, 52, 0.12);
-  color: #932e26;
+  background-color: var(--pill-low-bg);
+  color: var(--pill-low-text);
 }
 
 /* Interactive 4-Step Material Selector Wizard */
@@ -347,9 +517,9 @@
 }
 
 .wizard-opt.is-selected {
-  background-color: var(--bg-dark);
-  color: var(--text-on-dark);
-  border-color: var(--bg-dark);
+  background-color: var(--accent-walnut);
+  color: #ffffff;
+  border-color: var(--accent-walnut);
 }
 
 .wizard-result {
@@ -389,7 +559,7 @@
 
 .combo-mini strong {
   font-size: 0.95rem;
-  color: var(--accent-walnut);
+  color: var(--accent-sage);
 }
 
 .wizard-reason {
@@ -402,7 +572,8 @@
   font-size: 0.825rem;
   padding: 0.65rem 0.85rem;
   border-radius: var(--radius-sm);
-  background-color: rgba(184, 147, 106, 0.16);
+  background-color: var(--accent-highlight-soft);
+  border: 1px solid var(--accent-highlight-border);
   color: var(--text-primary);
 }
 
@@ -411,4 +582,55 @@
   flex-direction: column;
   gap: 0.6rem;
   margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   Materials Page Two-Column Hero
+   ========================================================================== */
+.materials-hero-grid {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: center;
+}
+
+.materials-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.materials-hero-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 360px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  box-shadow: 0 14px 36px rgba(22, 30, 25, 0.12);
+}
+
+[data-theme='dark'] .materials-hero-media {
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+.materials-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .materials-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .materials-hero-media {
+    max-height: 300px;
+  }
 }

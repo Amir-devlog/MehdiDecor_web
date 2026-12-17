@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-type="service">
+<html lang="fa" dir="rtl" data-type="service" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,6 +10,9 @@
       name="description"
       content="طراحی و اجرای سفارشی کابینت آشپزخانه، کمد دیواری، کلوزت روم و تی‌وی وال با انتخاب دقیق مغزی و روکش (ملامینه، MDF، هایگلاس، ممبران و پلی‌اورتان)."
     />
+
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,12 +25,26 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/materials.css" />
+    <script>
+      try {
+        var t = localStorage.getItem('mehdi-theme');
+        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
   </head>
   <body>
     <header class="site-header">
       <div class="container header-inner">
         <a href="index.html" class="brand" aria-label="دکوراسیون چوبی مهدی">
-          <span class="brand-mark" aria-hidden="true">م</span>
+          <img
+            src="assets/images/logo/mehdi-logo.webp"
+            alt="لوگوی دکوراسیون چوبی مهدی"
+            class="brand-logo"
+            width="112"
+            height="32"
+          />
           <span>
             دکوراسیون چوبی مهدی
             <span class="brand-sub">کابینت، کمد و کلوزت سفارشی</span>
@@ -38,10 +55,26 @@
           <a href="index.html" class="nav-link is-active" aria-current="page">صفحه اصلی</a>
           <a href="portfolio.html" class="nav-link">نمونه‌کارها</a>
           <a href="materials.html" class="nav-link">متریال و روکش‌ها</a>
+          <a href="hardware.html" class="nav-link">یراق‌آلات و اکسسوری</a>
         </nav>
 
         <div class="header-actions">
-          <a href="#consultation" class="btn btn--primary header-cta">درخواست مشاوره رایگان</a>
+          <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="تغییر به تم روشن"
+            aria-pressed="true"
+          >
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+          <a href="#consultation" class="btn btn--primary header-cta"><span class="btn-live-dot" aria-hidden="true"></span>درخواست مشاوره رایگان</a>
           <button
             type="button"
             id="menu-toggle"
@@ -50,7 +83,11 @@
             aria-expanded="false"
             aria-controls="mobile-nav"
           >
-            ☰
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
           </button>
         </div>
       </div>
@@ -59,17 +96,18 @@
         <a href="index.html">صفحه اصلی</a>
         <a href="portfolio.html">نمونه‌کارها</a>
         <a href="materials.html">متریال و روکش‌ها</a>
+        <a href="hardware.html">یراق‌آلات و اکسسوری</a>
         <a href="#consultation">مشاوره و تماس</a>
       </nav>
     </header>
 
     <main id="top">
-      <!-- هیرو تمام‌صفحه -->
-      <section class="hero" aria-label="معرفی استودیو">
+      <!-- هیرو تمام‌عرض با باکس متن در یک‌سوم سمت راست -->
+      <section class="hero" aria-label="معرفی کارگاه">
         <div class="hero-media">
           <img
-            src="assets/images/hero-closet.jpg"
-            alt="کلوزت روم و قفسه‌بندی چوبی لوکس با نورپردازی خطی و روکش گردو"
+            src="assets/images/hero-banner.webp"
+            alt="آشپزخانه مدرن و جزیره سفارشی دکوراسیون چوبی مهدی"
             width="1024"
             height="576"
             fetchpriority="high"
@@ -77,134 +115,287 @@
           <div class="hero-scrim" aria-hidden="true"></div>
         </div>
 
-        <div class="container hero-content">
-          <span class="hero-badge" data-enter="1">طراحی اختصاصی · اجرای کارگاهی دقیق</span>
-          <h1 class="hero-title" data-enter="2">
-            نظمِ معماری در چوب؛<br />
-            از آشپزخانه تا کلوزت روم اختصاصی
-          </h1>
-          <p class="hero-subtitle" data-enter="3">
-            هر فضا با ترکیب درست مغزی و روکش ساخته می‌شود؛ جایی که زیبایی نمای بیرونی با استحکام
-            مهندسی‌شده بدنه، نوار لبه آب‌بندی‌شده و نورپردازی مخفی کامل می‌شود.
-          </p>
-          <div class="hero-actions" data-enter="4">
-            <a href="portfolio.html" class="btn btn--primary">مشاهده همه نمونه‌کارها</a>
-            <a href="materials.html#wizard" class="btn btn--ghost-light">انتخاب هوشمند متریال</a>
+        <div class="container hero-shell">
+          <div class="hero-content">
+            <p class="hero-eyebrow-top" data-enter="deco">از طراحی سه‌بعدی تا ساخت دقیق در کارگاه</p>
+            <h1 class="hero-title" data-enter="lead">کابینت و دکوراسیون چوبی مدرن</h1>
+            <span class="hero-divider" data-enter="deco" aria-hidden="true"></span>
+            <p class="hero-services" data-enter="support">
+              <span>کابینت آشپزخانه</span>
+              <span class="hero-sep" aria-hidden="true">|</span>
+              <span>کلوزت و کمد دیواری</span>
+              <span class="hero-sep" aria-hidden="true">|</span>
+              <span>مصنوعات چوبی اختصاصی</span>
+            </p>
+            <div class="hero-actions" data-enter="cta">
+              <a href="portfolio.html" class="btn btn--hero-primary">دیدن پروژه‌ها <span class="btn-arrow" aria-hidden="true">←</span></a>
+              <a href="#consultation" class="btn btn--hero-outline">ثبت سفارش طراحی</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- نوار اصول کارگاهی -->
+      <!-- نوار اصول کارگاهی (شماره‌گذاری معماری) -->
       <section class="pillars-strip" aria-label="اصول اجرایی">
-        <div class="container pillars-grid">
-          <div class="pillar-item">
-            <h2 class="pillar-title">تفکیک مهندسی مغزی و روکش</h2>
-            <p class="pillar-text">استفاده از MDF سبز یا PVC کنار سینک و ورق استاندارد در بدنه</p>
+        <div class="container pillars-grid" data-reveal-group>
+          <div class="pillar-item" data-reveal>
+            <span class="pillar-index">۰۱</span>
+            <h2 class="pillar-title">انتخاب دقیق مغزی و روکش</h2>
+            <p class="pillar-text">استفاده از MDF سبز یا PVC کنار سینک و ورق استاندارد برای بدنه</p>
           </div>
-          <div class="pillar-item">
-            <h2 class="pillar-title">نوار لبه PVC با دستگاه صنعتی</h2>
-            <p class="pillar-text">آب‌بندی کامل لبه‌های برش‌خورده برای جلوگیری از نفوذ بخار</p>
+          <div class="pillar-item" data-reveal>
+            <span class="pillar-index">۰۳</span>
+            <h2 class="pillar-title">یراق‌آلات استاندارد و نور مخفی</h2>
+            <p class="pillar-text">
+              ریل ساچمه‌ای سه‌تکه آرام‌بند، تاچ فشاری و نور خطی LED ·
+              <a href="hardware.html" class="pillar-link">معرفی یراق‌آلات ←</a>
+            </p>
           </div>
-          <div class="pillar-item">
-            <h2 class="pillar-title">یراق‌آلات و نورپردازی مخفی</h2>
-            <p class="pillar-text">ریل‌های آرام‌بند تمام‌بازشو و پروفیل LED خطی ۳۰۰۰ کلوین</p>
-          </div>
-          <div class="pillar-item">
-            <h2 class="pillar-title">مشاوره شفاف پیش از اجرا</h2>
-            <p class="pillar-text">اعلام دقیق جنس مغزی و روکش هر بخش پیش از برش کارگاهی</p>
+          <div class="pillar-item" data-reveal>
+            <span class="pillar-index">۰۴</span>
+            <h2 class="pillar-title">مشاوره و برآورد شفاف پیش از اجرا</h2>
+            <p class="pillar-text">ذکر دقیق برند ورق، نوع مغزی و روکش هر بخش پیش از برش</p>
           </div>
         </div>
       </section>
 
-      <!-- نمونه‌کارهای منتخب مستقیم در صفحه اصلی -->
+      <!-- نمونه‌کارهای منتخب با چیدمان ادیتوریال نامتقارن -->
       <section id="featured-portfolio" class="section">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">پروژه‌های اجراشده</span>
-            <h2 class="section-title">نمونه‌کارهای منتخب استودیو</h2>
-            <p class="section-desc">
-              روی هر پروژه کلیک کنید تا مشخصات کامل مغزی بدنه، جنس روکش، نوار لبه و یراق‌آلات آن
-              را ببینید.
-            </p>
+          <div class="section-header section-header--split" data-reveal>
+            <div class="section-header-main">
+              <span class="eyebrow">پروژه‌های اجراشده</span>
+              <h2 class="section-title">نمونه‌کارهای منتخب کارگاه</h2>
+            </div>
+            <div class="section-header-aside">
+              <p class="section-desc">
+                روی هر پروژه بزنید تا عکس‌های بیشتر و مشخصات کامل مغزی بدنه، جنس روکش، نوار لبه و
+                یراق‌آلات آن را ببینید.
+              </p>
+              <a href="portfolio.html" class="btn btn--secondary">مشاهده آرشیو کامل (<span id="home-archive-count">۳۲</span> پروژه) <span class="btn-arrow" aria-hidden="true">←</span></a>
+            </div>
           </div>
 
-          <div id="portfolio-grid" class="portfolio-grid" data-featured="true"></div>
-
-          <div style="margin-top: 2.25rem; display: flex; justify-content: center">
-            <a href="portfolio.html" class="btn btn--secondary">مشاهده آرشیو کامل نمونه‌کارها ←</a>
+          <div id="home-portfolio-filters" class="home-filter-bar" role="group" aria-label="فیلتر سریع نمونه‌کارها">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">همه</button>
+            <button type="button" class="filter-btn" data-filter="kitchen" aria-pressed="false">آشپزخانه</button>
+            <button type="button" class="filter-btn" data-filter="wardrobe" aria-pressed="false">کمد دیواری</button>
+            <button type="button" class="filter-btn" data-filter="closet" aria-pressed="false">کلوزت روم</button>
+            <button type="button" class="filter-btn" data-filter="tvwall" aria-pressed="false">تی‌وی وال و دکور</button>
           </div>
+
+          <div id="portfolio-grid" class="portfolio-grid portfolio-grid--showcase" data-featured="true"></div>
         </div>
       </section>
 
-      <!-- بخش معرفی کوتاه دانشنامه متریال و لینک به صفحه متریال -->
-      <section class="section section--surface">
+      <!-- بخش تعاملی تحول فضاها (قبل و بعد از اجرا) -->
+      <section id="before-after-showcase" class="section section--surface">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">دانشنامه تخصصی چوب و ورق</span>
-            <h2 class="section-title">ملامینه، MDF، هایگلاس یا ممبران؟</h2>
-            <p class="section-desc">
-              پیش از سفارش، تفاوت مغزی داخلی و روکش بیرونی هر ورق را با نمای برش ۳بعدی مقایسه کنید
-              و با ابزار انتخابگر هوشمند، بهترین ترکیب را برای فضای خودتان پیدا کنید.
-            </p>
+          <div class="section-header section-header--split" data-reveal>
+            <div class="section-header-main">
+              <span class="eyebrow">بازسازی و نوسازی واقعی</span>
+              <h2 class="section-title">تحول فضاها: قبل و بعد از اجرا</h2>
+            </div>
+            <div class="section-header-aside">
+              <p class="section-desc">
+                دستگیره میانی را به چپ و راست بکشید تا تغییر وضعیت اولیه فضا تا کار نهایی تحویل‌شده را مقایسه کنید.
+              </p>
+              <a href="portfolio.html" class="btn btn--secondary">مشاهده همه پروژه‌های بازسازی <span class="btn-arrow" aria-hidden="true">←</span></a>
+            </div>
           </div>
 
-          <div class="teaser-grid">
-            <article class="teaser-card">
-              <h3>ملامینه (MFC)</h3>
-              <p>اقتصادی و مقاوم در برابر خط‌وخش؛ مناسب بدنه کمد دیواری و کلوزت در فضاهای خشک.</p>
-            </article>
-            <article class="teaser-card">
-              <h3>ام‌دی‌اف (MDF)</h3>
-              <p>الیاف متراکم و همگن؛ بهترین بستر برای رنگ پلی‌اورتان، روکش چوب و شیارهای CNC.</p>
-            </article>
-            <article class="teaser-card">
-              <h3>هایگلاس (High-Gloss)</h3>
-              <p>سطح براق و آینه‌ای روی MDF؛ ایده‌آل برای آشپزخانه‌های مدرن، پرنور و نظافت سریع.</p>
-            </article>
-            <article class="teaser-card">
-              <h3>ممبران / وکیوم</h3>
-              <p>پرس یکپارچه PVC روی MDF ابزارخورده بدون درز لبه؛ محبوب‌ترین انتخاب نئوکلاسیک.</p>
-            </article>
-          </div>
+          <div class="ba-showcase-card" data-reveal>
+            <div id="home-ba-slider" class="ba-slider ba-slider--showcase" data-ba-slider>
+              <img id="home-ba-after" class="ba-img ba-img--after" src="assets/portfolio/kitchen-cashmere-wood-before/01.webp" alt="بعد از اجرا" />
+              <div class="ba-before-layer">
+                <img id="home-ba-before" class="ba-img ba-img--before" src="assets/portfolio/kitchen-cashmere-wood-before/02.webp" alt="قبل از اجرا" />
+              </div>
+              <span class="ba-label ba-label--after">بعد از اجرا</span>
+              <span class="ba-label ba-label--before">قبل از اجرا</span>
+              <div class="ba-divider" aria-hidden="true"></div>
+              <button
+                type="button"
+                class="ba-handle"
+                role="slider"
+                aria-label="اسلایدر مقایسه قبل و بعد"
+                aria-valuemin="5"
+                aria-valuemax="95"
+                aria-valuenow="50"
+              >
+                <span aria-hidden="true">⇄</span>
+              </button>
+            </div>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 0.9rem">
-            <a href="materials.html" class="btn btn--primary">ورود به دانشنامه متریال و برش ۳بعدی</a>
-            <a href="materials.html#wizard" class="btn btn--secondary">شروع انتخابگر هوشمند ورق</a>
+            <div class="ba-showcase-footer">
+              <div id="home-ba-tabs" class="ba-project-tabs" role="tablist" aria-label="انتخاب پروژه قبل و بعد"></div>
+              <div class="ba-showcase-meta">
+                <strong id="home-ba-title"></strong>
+                <span id="home-ba-specs"></span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- بخش روند اجرای پروژه (۴ گام شفاف) -->
+      <!-- بخش تعاملی متریال و روکش‌ها (تک‌کارت با تب‌بندی پایین) -->
       <section class="section">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">از ایده تا تحویل نهایی</span>
+          <div class="section-header section-header--split" data-reveal>
+            <div class="section-header-main">
+              <span class="eyebrow">راهنمای شناخت چوب و ورق</span>
+              <h2 class="section-title">ملامینه، MDF، هایگلاس یا ممبران؟</h2>
+            </div>
+            <div class="section-header-aside">
+              <p class="section-desc">
+                پیش از سفارش، تفاوت مغزی داخلی و روکش بیرونی هر ورق را مقایسه کنید تا بهترین متریال
+                را برای فضای خودتان انتخاب کنید.
+              </p>
+            </div>
+          </div>
+
+          <div class="material-showcase-single" data-reveal>
+            <article class="material-showcase-card" aria-live="polite">
+              <div class="material-card-header">
+                <div id="home-material-tabs" class="material-tab-bar" role="tablist" aria-label="انتخاب متریال">
+                  <button type="button" role="tab" class="material-tab-btn is-active" data-material="melamine" aria-selected="true">
+                    ملامینه (MFC)
+                  </button>
+                  <button type="button" role="tab" class="material-tab-btn" data-material="mdf" aria-selected="false">
+                    ام‌دی‌اف (MDF)
+                  </button>
+                  <button type="button" role="tab" class="material-tab-btn" data-material="highgloss" aria-selected="false">
+                    هایگلاس براق
+                  </button>
+                  <button type="button" role="tab" class="material-tab-btn" data-material="membrane" aria-selected="false">
+                    ممبران و سوپرمات
+                  </button>
+                </div>
+              </div>
+
+              <div class="material-card-content">
+                <div class="material-detail-media">
+                  <img
+                    id="home-mat-img"
+                    src="assets/images/materials/cutaway-melamine.webp"
+                    alt="برش عرضی ورق ملامینه"
+                    loading="lazy"
+                  />
+                </div>
+
+                <div class="material-detail-body">
+                  <span id="home-mat-badge" class="teaser-spec">۱۶ میل مقاوم به خش</span>
+                  <h3 id="home-mat-title" class="project-title">ملامینه (MFC)</h3>
+                  <p id="home-mat-desc" class="section-desc">
+                    روکش رزین ملامینه پرس‌شده روی مغزی متراکم؛ اقتصادی، مقاوم در برابر خط‌وخش و بهترین انتخاب برای بدنه کمدهای اتاق خواب و کلوزت.
+                  </p>
+
+                  <div class="material-detail-specs">
+                    <div class="material-spec-cell">
+                      <span>مقاومت در برابر رطوبت</span>
+                      <strong id="home-mat-moisture">متوسط (مناسب فضای خشک)</strong>
+                    </div>
+                    <div class="material-spec-cell">
+                      <span>نوار لبه استاندارد</span>
+                      <strong id="home-mat-edge">نوار PVC دو میل صنعتی</strong>
+                    </div>
+                    <div class="material-spec-cell">
+                      <span>فضای پیشنهادی</span>
+                      <strong id="home-mat-space">کمد دیواری، کلوزت، باکس داخلی</strong>
+                    </div>
+                    <div class="material-spec-cell">
+                      <span>دوام و استحکام</span>
+                      <strong id="home-mat-durability">مقاومت بالا به سایش و خط‌وخش</strong>
+                    </div>
+                  </div>
+
+                  <div class="material-detail-actions">
+                    <a href="materials.html" class="btn btn--primary">مشاهده راهنمای کامل متریال و ۲۴ رنگ <span class="btn-arrow" aria-hidden="true">←</span></a>
+                    <a href="hardware.html" class="btn btn--secondary">راهنمای یراق‌آلات</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- بخش روند اجرای پروژه (تایم‌لاین متصل ۴ گام) -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="eyebrow">مراحل کار ما</span>
             <h2 class="section-title">روند اجرای پروژه در ۴ مرحله</h2>
             <p class="section-desc">
-              شفافیت در زمان‌بندی، متریال مصرفی و کیفیت نصب؛ هر مرحله با تایید شما پیش می‌رود.
+              از اولین بازدید تا لحظه تحویل، قدم‌به‌قدم با هماهنگی خودتان جلو می‌رویم تا کار دقیقاً همان‌طور که می‌خواهید اجرا شود.
             </p>
           </div>
 
-          <div class="process-grid">
-            <article class="process-card">
-              <span class="process-num">۱</span>
-              <h3>بازدید و اندازه‌گیری دقیق</h3>
-              <p>بررسی محل، لوله و اتصالات، نور فضا و برداشت ابعاد میلی‌متری توسط کارشناس کارگاه.</p>
+          <div class="process-grid" data-reveal-group>
+            <article class="process-card" data-reveal>
+              <div class="process-head">
+                <span class="process-dot" aria-hidden="true"></span>
+                <span class="process-num">۰۱</span>
+              </div>
+              <h3>بازدید و اندازه‌گیری در محل</h3>
+              <p>در محل حاضر می‌شویم، ابعاد دقیق فضا، محل لوله‌ها و پریزها را بررسی می‌کنیم و نیازهایتان را می‌شنویم (در رشت و شهرهای اطراف).</p>
             </article>
-            <article class="process-card">
-              <span class="process-num">۲</span>
-              <h3>طراحی و انتخاب مغزی و کالیته</h3>
-              <p>تعیین دقیق جنس مغزی، روکش، نوار لبه و برند یراق‌آلات متناسب با بودجه و کاربرد فضا.</p>
+            <article class="process-card" data-reveal>
+              <div class="process-head">
+                <span class="process-dot" aria-hidden="true"></span>
+                <span class="process-num">۰۲</span>
+              </div>
+              <h3>طراحی و انتخاب متریال</h3>
+              <p>بر اساس بودجه و سلیقه شما، طرح نهایی، رنگ ورق، جنس بدنه و نوع یراق‌آلات را با هم نهایی می‌کنیم.</p>
             </article>
-            <article class="process-card">
-              <span class="process-num">۳</span>
-              <h3>برش CNC و مونتاژ کارگاهی</h3>
-              <p>برش دقیق ورق، نوار لبه PVC صنعتی، حکاکی CNC و آماده‌سازی باکس‌ها پیش از ارسال.</p>
+            <article class="process-card" data-reveal>
+              <div class="process-head">
+                <span class="process-dot" aria-hidden="true"></span>
+                <span class="process-num">۰۳</span>
+              </div>
+              <h3>برش و ساخت در کارگاه</h3>
+              <p>برش دقیق ورق‌ها، نوار لبه PVC صنعتی و مونتاژ اولیه باکس‌ها با دقت کامل داخل کارگاه انجام می‌شود.</p>
             </article>
-            <article class="process-card">
-              <span class="process-num">۴</span>
-              <h3>نصب تمیز و تحویل با ضمانت یراق</h3>
-              <p>نصب اصولی، رگلاژ کامل درب‌ها و کشوها، و تحویل پروژه همراه با ضمانت یراق‌آلات.</p>
+            <article class="process-card" data-reveal>
+              <div class="process-head">
+                <span class="process-dot" aria-hidden="true"></span>
+                <span class="process-num">۰۴</span>
+              </div>
+              <h3>نصب تمیز و رگلاژ نهایی</h3>
+              <p>نصب کار در منزل شما، رگلاژ دقیق درب‌ها و کشوها و تحویل تمیز و به‌موقع پروژه.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- نوار جزئیات اجرای کارگاه -->
+      <section class="section section--compact workshop-details-section">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="eyebrow">استاندارد ساخت</span>
+            <h2 class="section-title">جزئیات اجرای کارگاه</h2>
+          </div>
+
+          <div class="workshop-details-strip" data-reveal-group>
+            <article class="workshop-detail-card" data-reveal>
+              <span class="workshop-detail-num">۰۱</span>
+              <div>
+                <h3>تراز و رگلاژ میلی‌متری درز درب‌ها</h3>
+                <p>تنظیم دقیق فاصله بین درب‌ها و کشوها با لولای کلیپسی آرام‌بند تا در تمام نما خطوط کاملاً یکدست دیده شوند.</p>
+              </div>
+            </article>
+            <article class="workshop-detail-card" data-reveal>
+              <span class="workshop-detail-num">۰۲</span>
+              <div>
+                <h3>آب‌بندی کامل نوار PVC دو میل صنعتی</h3>
+                <p>نوارکاری دقیق لبه‌ها با چسب مقاوم و پرس صنعتی برای جلوگیری از نفوذ رطوبت و لب‌پریدگی در آشپزخانه.</p>
+              </div>
+            </article>
+            <article class="workshop-detail-card" data-reveal>
+              <span class="workshop-detail-num">۰۳</span>
+              <div>
+                <h3>اجرای نور خطی مخفی بدون دید سیم‌کشی</h3>
+                <p>شیارزنی دقیق زیر یونیت‌ها و داخل کلوزت برای جای‌گذاری پروفیل آلومینیومی و عبور مخفی ترانس و سیم‌ها.</p>
+              </div>
             </article>
           </div>
         </div>
@@ -214,7 +405,7 @@
       <section class="section section--surface">
         <div class="container">
           <div class="section-header">
-            <span class="eyebrow">پاسخ به دغدغه‌های رایج</span>
+            <span class="eyebrow">پرسش‌های پرتکرار</span>
             <h2 class="section-title">سوالات متداول پیش از سفارش</h2>
           </div>
 
@@ -284,7 +475,7 @@
               </div>
             </div>
 
-            <div class="form-row">
+            <div class="form-row form-row--pair-mobile">
               <div class="form-field">
                 <label for="consult-space">فضای مورد نظر</label>
                 <select id="consult-space">
@@ -296,7 +487,7 @@
               </div>
               <div class="form-field">
                 <label for="consult-dimensions">ابعاد یا متراژ تقریبی</label>
-                <input id="consult-dimensions" type="text" placeholder="مثلاً: ۴ متر طول، ارتفاع ۲۸۰" />
+                <input id="consult-dimensions" type="text" placeholder="مثلاً: ۴ متر طول" />
               </div>
             </div>
 
@@ -304,7 +495,7 @@
               <label for="consult-notes">توضیحات یا متریال انتخابی</label>
               <textarea
                 id="consult-notes"
-                rows="3"
+                rows="2"
                 placeholder="مدل مورد علاقه یا متریال مدنظر شما..."
               ></textarea>
             </div>
@@ -315,9 +506,6 @@
                 <div class="segmented-control" role="group" aria-label="انتخاب پیام‌رسان">
                   <button type="button" class="segmented-btn is-active" data-channel="whatsapp" aria-pressed="true">
                     واتساپ
-                  </button>
-                  <button type="button" class="segmented-btn" data-channel="telegram" aria-pressed="false">
-                    تلگرام
                   </button>
                   <button type="button" class="segmented-btn" data-channel="bale" aria-pressed="false">
                     بله
@@ -334,16 +522,124 @@
             <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
           </form>
         </div>
+
+        <div class="container">
+          <div class="consult-map-card">
+            <div class="consult-map-info">
+              <span class="consult-map-pin-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <div class="consult-map-meta">
+                <strong id="consult-address">گیلان، رشت، منطقه ۴ (کارگاه دکوراسیون چوبی مهدی)</strong>
+                <span id="consult-hours">شنبه تا پنجشنبه، ۸:۰۰ تا ۲۰:۰۰ (جمعه‌ها تعطیل)</span>
+              </div>
+            </div>
+            <a
+              id="consult-maps-btn"
+              href="https://balad.ir/p/6KZZqapa1000LD"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+            >
+              مسیریابی با بلد
+            </a>
+          </div>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>© ۱۴۰۵ دکوراسیون چوبی مهدی (Mehdi Decoration Wood)</span>
-        <div style="display: flex; gap: 1.25rem; flex-wrap: wrap">
-          <a href="index.html">صفحه اصلی</a>
-          <a href="portfolio.html">نمونه‌کارها</a>
-          <a href="materials.html">متریال و روکش‌ها</a>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <div class="footer-brand-head">
+              <img
+                src="assets/images/logo/mehdi-logo.webp"
+                alt="لوگوی دکوراسیون چوبی مهدی"
+                class="footer-logo"
+                width="96"
+                height="28"
+              />
+              <span class="footer-brand-title">دکوراسیون چوبی مهدی</span>
+            </div>
+            <p class="footer-desc">
+              طراحی سه‌بعدی، برش دقیق کارگاهی و اجرای تخصصی کابینت آشپزخانه، کلوزت روم و کمد دیواری در رشت و استان گیلان.
+            </p>
+            <div class="footer-socials" aria-label="شبکه‌های اجتماعی و پیام‌رسان‌ها">
+              <a
+                href="https://instagram.com/mehdidecorationn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-link"
+                aria-label="اینستاگرام"
+                title="اینستاگرام"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a
+                href="https://wa.me/989113364407"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-link"
+                aria-label="واتساپ"
+                title="واتساپ"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.5z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">دسترسی سریع</h3>
+            <ul class="footer-links-list">
+              <li><a href="index.html">صفحه اصلی</a></li>
+              <li><a href="portfolio.html">گالری نمونه‌کارها</a></li>
+              <li><a href="materials.html">متریال و کالیته رنگ</a></li>
+              <li><a href="hardware.html">یراق‌آلات و اکسسوری</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">اطلاعات تماس و کارگاه</h3>
+            <div class="footer-contact-list">
+              <div class="footer-contact-item">
+                <span>تلفن مستقیم:</span>
+                <a href="tel:+989113364407" style="direction: ltr; font-weight: 700; color: var(--text-on-dark)">09113364407</a>
+              </div>
+              <div class="footer-contact-item">
+                <span>ساعات کاری: شنبه تا پنجشنبه، ۸:۰۰ تا ۲۰:۰۰</span>
+              </div>
+              <div class="footer-contact-item">
+                <span>گیلان، رشت، منطقه ۴ (کارگاه دکوراسیون چوبی مهدی)</span>
+              </div>
+              <a
+                href="https://balad.ir/p/6KZZqapa1000LD"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-balad-btn"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                مسیریابی کارگاه در بلد
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© ۱۴۰۵ دکوراسیون چوبی مهدی (Mehdi Decoration Wood)</span>
+          <span>طراحی و اجرای سفارشی کابینت و مصنوعات چوبی در گیلان</span>
         </div>
       </div>
     </footer>
@@ -355,13 +651,45 @@
         <div class="modal-grid">
           <div class="modal-gallery">
             <div class="modal-stage">
-              <img id="modal-img" src="assets/images/portfolio/kitchen-walnut.jpg" alt="نمای پروژه دکوراسیون چوبی مهدی" />
+              <img id="modal-img" src="assets/portfolio/kitchen-white-oak-island/01.webp" alt="نمای پروژه دکوراسیون چوبی مهدی" />
+              <video id="modal-video" class="modal-stage-video" controls playsinline preload="metadata" hidden></video>
+              <div id="modal-ba-stage" class="ba-slider ba-slider--modal" data-ba-slider hidden>
+                <img id="modal-ba-after" class="ba-img ba-img--after" src="assets/portfolio/kitchen-cashmere-wood-before/01.webp" alt="بعد از اجرا" />
+                <div class="ba-before-layer">
+                  <img id="modal-ba-before" class="ba-img ba-img--before" src="assets/portfolio/kitchen-cashmere-wood-before/02.webp" alt="قبل از اجرا" />
+                </div>
+                <span class="ba-label ba-label--after">بعد از اجرا</span>
+                <span class="ba-label ba-label--before">قبل از اجرا</span>
+                <div class="ba-divider" aria-hidden="true"></div>
+                <button
+                  type="button"
+                  class="ba-handle"
+                  role="slider"
+                  aria-label="اسلایدر مقایسه قبل و بعد از اجرا"
+                  aria-valuemin="5"
+                  aria-valuemax="95"
+                  aria-valuenow="50"
+                >
+                  <span aria-hidden="true">⇄</span>
+                </button>
+              </div>
+              <div id="modal-mode-bar" class="modal-mode-bar" role="tablist" aria-label="حالت نمایش پروژه" hidden>
+                <button type="button" id="modal-mode-gallery" class="modal-mode-btn is-active" role="tab" aria-selected="true">
+                  نمای گالری / عکس‌ها
+                </button>
+                <button type="button" id="modal-mode-ba" class="modal-mode-btn" role="tab" aria-selected="false">
+                  مقایسه قبل و بعد ⇄
+                </button>
+              </div>
+              <button type="button" id="modal-fullscreen-btn" class="modal-fullscreen-btn" aria-label="نمایش تمام‌صفحه" title="نمایش تمام‌صفحه">⛶</button>
+              <span id="modal-photo-counter" class="modal-photo-counter">۱ از ۴</span>
               <button type="button" id="modal-prev-btn" class="modal-nav-btn modal-nav-btn--prev" aria-label="تصویر قبلی">›</button>
               <button type="button" id="modal-next-btn" class="modal-nav-btn modal-nav-btn--next" aria-label="تصویر بعدی">‹</button>
-              <span id="modal-photo-counter" class="modal-photo-counter">۱ از ۴</span>
+              <div class="modal-stage-overlay">
+                <p id="modal-caption" class="modal-caption"></p>
+                <div id="modal-thumbs" class="modal-thumbs" role="group" aria-label="تصاویر پروژه"></div>
+              </div>
             </div>
-            <p id="modal-caption" class="modal-caption"></p>
-            <div id="modal-thumbs" class="modal-thumbs" role="group" aria-label="تصاویر پروژه"></div>
           </div>
           <div class="modal-body">
             <span id="modal-tag" class="eyebrow"></span>
@@ -398,9 +726,6 @@
                   <button type="button" class="segmented-btn is-active" data-channel="whatsapp" aria-pressed="true">
                     واتساپ
                   </button>
-                  <button type="button" class="segmented-btn" data-channel="telegram" aria-pressed="false">
-                    تلگرام
-                  </button>
                   <button type="button" class="segmented-btn" data-channel="bale" aria-pressed="false">
                     بله
                   </button>
@@ -419,15 +744,26 @@
       </div>
     </div>
 
+    <!-- لایت‌باکس تمام‌صفحه -->
+    <div id="modal-lightbox" class="lightbox-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="نمایش تمام‌صفحه تصویر">
+      <button type="button" id="lightbox-close-btn" class="lightbox-close" aria-label="بستن تمام‌صفحه">×</button>
+      <button type="button" id="lightbox-prev-btn" class="lightbox-nav-btn lightbox-nav-btn--prev" aria-label="تصویر قبلی">›</button>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="assets/portfolio/kitchen-white-oak-island/01.webp" alt="نمای پروژه دکوراسیون چوبی مهدی" />
+      </div>
+      <button type="button" id="lightbox-next-btn" class="lightbox-nav-btn lightbox-nav-btn--next" aria-label="تصویر بعدی">‹</button>
+      <div class="lightbox-footer">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <span id="lightbox-counter" class="lightbox-counter"></span>
+      </div>
+    </div>
+
     <!-- ویجت شناور تماس سریع -->
     <div id="quick-contact" class="quick-contact">
       <div class="quick-contact-popover" role="region" aria-label="ارتباط سریع با کارگاه">
         <span class="quick-contact-title">گفتگو و مشاوره مستقیم</span>
         <a id="qc-wa" href="#" target="_blank" rel="noopener noreferrer" class="quick-contact-link">
           <span>واتساپ</span><span aria-hidden="true">←</span>
-        </a>
-        <a id="qc-tg" href="#" target="_blank" rel="noopener noreferrer" class="quick-contact-link">
-          <span>تلگرام</span><span aria-hidden="true">←</span>
         </a>
         <a id="qc-bale" href="#" target="_blank" rel="noopener noreferrer" class="quick-contact-link">
           <span>بله</span><span aria-hidden="true">←</span>
@@ -437,6 +773,9 @@
         </a>
         <a id="qc-call" href="#" class="quick-contact-link">
           <span>تماس مستقیم</span><span aria-hidden="true">←</span>
+        </a>
+        <a id="qc-map" href="https://balad.ir/p/6KZZqapa1000LD" target="_blank" rel="noopener noreferrer" class="quick-contact-link">
+          <span>مسیریابی با بلد</span><span aria-hidden="true">←</span>
         </a>
       </div>
       <button

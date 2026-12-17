@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576" width="1024" height="576">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#fcfaf6"/>
+      <stop offset="100%" stop-color="#efe9df"/>
+    </radialGradient>
+    <linearGradient id="walnut" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c5b43"/>
+      <stop offset="50%" stop-color="#5d422f"/>
+      <stop offset="100%" stop-color="#453021"/>
+    </linearGradient>
+    <linearGradient id="walnutEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8b674d"/>
+      <stop offset="100%" stop-color="#523928"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eceef0"/>
+      <stop offset="45%" stop-color="#b8bec4"/>
+      <stop offset="75%" stop-color="#8e949a"/>
+      <stop offset="100%" stop-color="#d2d6da"/>
+    </linearGradient>
+    <linearGradient id="steelDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c8288"/>
+      <stop offset="50%" stop-color="#565b60"/>
+      <stop offset="100%" stop-color="#3c4044"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3c685"/>
+      <stop offset="50%" stop-color="#b58d42"/>
+      <stop offset="100%" stop-color="#7e5f27"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2a2118" flood-opacity="0.16"/>
+    </filter>
+    <filter id="partShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#1a1510" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Transparent background for Dark/Light stage spotlight -->
+
+  <!-- Cabinet Carcass Side Panel (Left/Back) -->
+  <g filter="url(#softShadow)">
+    <polygon points="180,105 420,65 420,420 180,465" fill="url(#walnut)"/>
+    <polygon points="420,65 452,77 452,432 420,420" fill="url(#walnutEdge)"/>
+    <!-- Wood grain lines -->
+    <path d="M210,102 L210,455 M255,95 L255,448 M305,86 L305,439 M365,75 L365,428" stroke="#3c291b" stroke-width="1.5" opacity="0.28"/>
+  </g>
+
+  <!-- Cabinet Door (Right, angled open 110 deg) -->
+  <g filter="url(#softShadow)">
+    <polygon points="560,120 845,175 845,455 560,395" fill="url(#walnut)"/>
+    <polygon points="535,126 560,120 560,395 535,402" fill="url(#walnutEdge)"/>
+    <path d="M610,132 L610,404 M675,144 L675,418 M740,156 L740,432 M795,166 L795,444" stroke="#3c291b" stroke-width="1.5" opacity="0.28"/>
+  </g>
+
+  <!-- Clip-On Mounting Plate on Carcass -->
+  <g filter="url(#partShadow)">
+    <path d="M340,210 L416,222 L416,320 L340,308 Z" fill="url(#steel)" stroke="#70757a" stroke-width="1.5"/>
+    <!-- Mounting screws -->
+    <circle cx="364" cy="232" r="9" fill="url(#steelDark)"/>
+    <path d="M359,232 L369,232 M364,227 L364,237" stroke="#d9dde0" stroke-width="1.8"/>
+    <circle cx="364" cy="292" r="9" fill="url(#steelDark)"/>
+    <path d="M359,292 L369,292 M364,287 L364,297" stroke="#d9dde0" stroke-width="1.8"/>
+  </g>
+
+  <!-- Hinge Main Arm + Hydraulic Damper Cylinder -->
+  <g filter="url(#partShadow)">
+    <!-- Arm body -->
+    <path d="M385,244 L548,248 L565,264 L548,288 L385,286 Z" fill="url(#steel)" stroke="#686d72" stroke-width="1.5"/>
+    <!-- Hydraulic Damper Cylinder inside arm -->
+    <rect x="408" y="253" width="96" height="22" rx="11" fill="url(#steelDark)" stroke="#9da3a8" stroke-width="1.2"/>
+    <rect x="488" y="258" width="38" height="12" rx="6" fill="url(#brass)"/>
+    <!-- 3D Adjustment Screws -->
+    <circle cx="430" cy="264" r="7.5" fill="url(#steel)" stroke="#4c5054" stroke-width="1.4"/>
+    <path d="M426,264 L434,264 M430,260 L430,268" stroke="#3c4044" stroke-width="1.6"/>
+    <circle cx="462" cy="264" r="7.5" fill="url(#steel)" stroke="#4c5054" stroke-width="1.4"/>
+    <path d="M458,264 L466,264" stroke="#3c4044" stroke-width="1.6"/>
+    <!-- Clip-on release tab at back -->
+    <path d="M372,250 L390,250 L390,280 L372,276 Z" fill="url(#steelDark)"/>
+  </g>
+
+  <!-- Hinge Cup mounted in 35mm bore on Door -->
+  <g filter="url(#partShadow)">
+    <ellipse cx="598" cy="272" rx="34" ry="44" fill="url(#steelDark)" stroke="#5b6065" stroke-width="2"/>
+    <ellipse cx="594" cy="272" rx="26" ry="35" fill="url(#steel)"/>
+    <!-- Pivot link arms -->
+    <path d="M542,254 L594,260 L594,284 L542,278 Z" fill="url(#steel)" stroke="#6a6f75" stroke-width="1.4"/>
+    <circle cx="594" cy="272" r="9" fill="url(#brass)"/>
+    <!-- Cup flange screws -->
+    <circle cx="585" cy="224" r="6" fill="url(#steelDark)"/>
+    <circle cx="585" cy="320" r="6" fill="url(#steelDark)"/>
+  </g>
+</svg>

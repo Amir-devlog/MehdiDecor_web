@@ -1,1 +1,35 @@
+# Tooling & AI config
 .impeccable/
+
+# Archives & backups
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.bak
+*.tmp
+*.swp
+*~
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+
+# Editor & IDE directories
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Environment / local secrets
+.env
+.env.*
+
+# Unused raw folders & large videos (already on host)
+assets/Cabinets/
+assets/images/logo/LOGO.jpeg
+assets/images/logo/LOGOpng.png
+assets/videos/

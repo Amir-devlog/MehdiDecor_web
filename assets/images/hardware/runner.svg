@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576" width="1024" height="576">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#fcfaf6"/>
+      <stop offset="100%" stop-color="#efe9df"/>
+    </radialGradient>
+    <linearGradient id="walnut" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c5b43"/>
+      <stop offset="50%" stop-color="#5d422f"/>
+      <stop offset="100%" stop-color="#453021"/>
+    </linearGradient>
+    <linearGradient id="walnutLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#946f54"/>
+      <stop offset="100%" stop-color="#73533c"/>
+    </linearGradient>
+    <linearGradient id="darkSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#484b50"/>
+      <stop offset="50%" stop-color="#2c2e32"/>
+      <stop offset="100%" stop-color="#1b1c1f"/>
+    </linearGradient>
+    <linearGradient id="chromeBall" x1="20%" y1="20%" x2="80%" y2="80%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#b8bec5"/>
+      <stop offset="100%" stop-color="#5a6066"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3c685"/>
+      <stop offset="100%" stop-color="#997430"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2a2118" flood-opacity="0.18"/>
+    </filter>
+    <filter id="partShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#11100e" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Transparent background for Dark/Light stage spotlight -->
+
+  <!-- Walnut Drawer Box (Extended forward to right) -->
+  <g filter="url(#softShadow)">
+    <!-- Back & inner floor -->
+    <polygon points="210,145 550,95 830,175 490,235" fill="#4f3726"/>
+    <polygon points="210,145 490,235 490,415 210,320" fill="url(#walnut)"/>
+    <!-- Side outer wall facing viewer -->
+    <polygon points="490,235 830,175 830,365 490,415" fill="url(#walnutLight)"/>
+    <!-- Drawer front -->
+    <polygon points="790,155 865,178 865,390 790,368" fill="url(#walnut)"/>
+    <path d="M540,226 L540,407 M610,214 L610,397 M690,200 L690,385 M760,187 L760,375" stroke="#3c291b" stroke-width="1.4" opacity="0.25"/>
+  </g>
+
+  <!-- 3-Stage Heavy-Duty 45mm Ball-Bearing Runner -->
+  <g filter="url(#partShadow)">
+    <!-- Stage 1: Outer Carcass Member -->
+    <polygon points="150,275 450,230 450,285 150,330" fill="url(#darkSteel)" stroke="#686d73" stroke-width="1.5"/>
+    <!-- Stage 2: Middle Telescopic Member -->
+    <polygon points="290,260 630,210 630,260 290,310" fill="#3a3d42" stroke="#7c8289" stroke-width="1.5"/>
+    <!-- Stage 3: Inner Drawer Member -->
+    <polygon points="460,242 800,192 800,234 460,284" fill="url(#darkSteel)" stroke="#8b9198" stroke-width="1.5"/>
+
+    <!-- Cutaway Window showing Steel Ball Bearings -->
+    <polygon points="315,264 590,224 590,248 315,288" fill="#18191b" stroke="#9aa0a6" stroke-width="1"/>
+    <circle cx="338" cy="273" r="8" fill="url(#chromeBall)"/>
+    <circle cx="366" cy="269" r="8" fill="url(#chromeBall)"/>
+    <circle cx="394" cy="265" r="8" fill="url(#chromeBall)"/>
+    <circle cx="422" cy="261" r="8" fill="url(#chromeBall)"/>
+    <circle cx="450" cy="257" r="8" fill="url(#chromeBall)"/>
+    <circle cx="478" cy="253" r="8" fill="url(#chromeBall)"/>
+    <circle cx="506" cy="249" r="8" fill="url(#chromeBall)"/>
+    <circle cx="534" cy="245" r="8" fill="url(#chromeBall)"/>
+    <circle cx="562" cy="241" r="8" fill="url(#chromeBall)"/>
+
+    <!-- Soft-Close Damper / Push-to-Open Trigger Mechanism -->
+    <rect x="612" y="205" width="110" height="22" rx="6" transform="rotate(-8.4 612 205)" fill="url(#brass)" stroke="#5f471c" stroke-width="1.2"/>
+    <circle cx="760" cy="216" r="6" fill="#cfd4d9"/>
+    <circle cx="520" cy="252" r="6" fill="#cfd4d9"/>
+  </g>
+</svg>

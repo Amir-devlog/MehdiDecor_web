@@ -1,43 +1,58 @@
 /* ==========================================================================
    Design Tokens — Mehdi Decoration Wood (دکوراسیون چوبی مهدی)
-   Architectural luxury palette + restrained motion tokens
+   Forest/Cedar Green + Stone White Palette with Light & Dark Mode
    ========================================================================== */
 
 :root {
-  /* Surfaces */
-  --bg-canvas: #faf8f4;
-  --bg-surface: #f2ede4;
-  --bg-surface-alt: #ebe4d8;
+  /* Surfaces (Light Mode — Stone White + Soft Sage Mist) */
+  --bg-canvas: #f7f8f6;
+  --bg-surface: #edf1ee;
+  --bg-surface-alt: #e2e8e3;
   --bg-elevated: #ffffff;
-  --bg-dark: #1f1d1a;
-  --bg-dark-elevated: #2a2723;
+  --bg-header: rgba(247, 248, 246, 0.9);
+  --bg-stage: #eff2ef;
+  --bg-dark: #17221c;
+  --bg-dark-elevated: #202f27;
+  --bg-footer: #111814;
 
   /* Ink */
-  --text-primary: #1f1d1a;
-  --text-secondary: #524b43;
-  --text-muted: #5f584f;
-  --text-on-dark: #faf8f4;
-  --text-on-dark-muted: #c9c1b6;
+  --text-primary: #161e19;
+  --text-secondary: #434f47;
+  --text-muted: #5a665e;
+  --text-on-dark: #f5f7f4;
+  --text-on-dark-muted: #c2cbc4;
 
-  /* Wood & Architectural Accents */
-  --accent-walnut: #7a5438;
-  --accent-walnut-hover: #63422a;
-  --accent-oak: #b8936a;
-  --accent-sage: #4e5d52;
-  --accent-sage-soft: rgba(78, 93, 82, 0.12);
+  /* Forest/Cedar Green + Theme-Aware Highlight */
+  --accent-walnut: #2b4538;
+  --accent-walnut-hover: #1f3329;
+  --accent-oak: #2b4538;
+  --accent-oak-soft: rgba(43, 69, 56, 0.11);
+  --accent-sage: #2b4538;
+  --accent-sage-soft: rgba(43, 69, 56, 0.11);
+  --accent-highlight: #2b4538;
+  --accent-highlight-soft: rgba(43, 69, 56, 0.12);
+  --accent-highlight-border: rgba(43, 69, 56, 0.42);
+  --accent-highlight-muted: rgba(43, 69, 56, 0.45);
+  --accent-on-dark-section: #8bb99f;
+  --accent-on-dark-soft: rgba(139, 185, 159, 0.14);
+  --accent-on-dark-border: rgba(139, 185, 159, 0.42);
   --accent-whatsapp: #1e7e48;
   --accent-whatsapp-hover: #17663a;
   --accent-telegram: #1d74ad;
   --accent-telegram-hover: #165d8b;
-  --accent-bale: #2c7a7b;
-  --accent-bale-hover: #226061;
-  --accent-rubika: #6b4682;
-  --accent-rubika-hover: #553668;
+
+  /* Rating Pills (Light Mode) */
+  --pill-high-bg: rgba(30, 126, 72, 0.12);
+  --pill-high-text: #17663a;
+  --pill-mid-bg: rgba(43, 69, 56, 0.12);
+  --pill-mid-text: #1f3329;
+  --pill-low-bg: rgba(168, 62, 52, 0.12);
+  --pill-low-text: #932e26;
 
   /* Borders & Dividers */
-  --border-subtle: rgba(31, 29, 26, 0.1);
-  --border-strong: rgba(31, 29, 26, 0.22);
-  --border-on-dark: rgba(250, 248, 244, 0.16);
+  --border-subtle: rgba(22, 30, 25, 0.1);
+  --border-strong: rgba(22, 30, 25, 0.22);
+  --border-on-dark: rgba(245, 247, 244, 0.16);
 
   /* Typography */
   --font-sans: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
@@ -52,14 +67,61 @@
   --radius-pill: 999px;
 
   /* Elevation */
-  --shadow-sm: 0 2px 10px rgba(31, 29, 26, 0.05);
-  --shadow-md: 0 12px 32px rgba(31, 29, 26, 0.09);
-  --shadow-lg: 0 24px 56px rgba(31, 29, 26, 0.14);
+  --shadow-sm: 0 2px 10px rgba(22, 30, 25, 0.05);
+  --shadow-md: 0 12px 32px rgba(22, 30, 25, 0.09);
+  --shadow-lg: 0 24px 56px rgba(22, 30, 25, 0.14);
 
-  /* Motion (hardware-accelerated curves) */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --duration-fast: 160ms;
-  --duration-base: 260ms;
-  --duration-slow: 420ms;
+  /* Motion (Emil-style crisp hardware-accelerated curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 480ms;
+}
+
+/* Dark Mode ([data-theme="dark"] — Warm Architectural Charcoal / Dark Espresso) */
+[data-theme='dark'] {
+  --bg-canvas: #161412;
+  --bg-surface: #1b1916;
+  --bg-surface-alt: #24211d;
+  --bg-elevated: #1f1c19;
+  --bg-header: rgba(22, 20, 18, 0.92);
+  --bg-stage: #26221e;
+  --bg-dark: #100e0c;
+  --bg-dark-elevated: #191613;
+  --bg-footer: #0d0b0a;
+
+  --text-primary: #f5f2ec;
+  --text-secondary: #cac4ba;
+  --text-muted: #9e968b;
+  --text-on-dark: #f5f2ec;
+  --text-on-dark-muted: #b8b0a4;
+
+  --accent-walnut: #8d643b;
+  --accent-walnut-hover: #a57849;
+  --accent-oak: #cfa36e;
+  --accent-sage: #cfa36e;
+  --accent-sage-soft: rgba(207, 163, 110, 0.14);
+  --accent-highlight: #cfa36e;
+  --accent-highlight-soft: rgba(207, 163, 110, 0.16);
+  --accent-highlight-border: rgba(207, 163, 110, 0.48);
+  --accent-highlight-muted: rgba(207, 163, 110, 0.55);
+  --accent-on-dark-section: #cfa36e;
+  --accent-on-dark-soft: rgba(207, 163, 110, 0.14);
+  --accent-on-dark-border: rgba(207, 163, 110, 0.42);
+
+  --pill-high-bg: rgba(207, 163, 110, 0.18);
+  --pill-high-text: #e6c89e;
+  --pill-mid-bg: rgba(207, 163, 110, 0.2);
+  --pill-mid-text: #e3c195;
+  --pill-low-bg: rgba(224, 118, 108, 0.2);
+  --pill-low-text: #f2a49d;
+
+  --border-subtle: #2a2622;
+  --border-strong: rgba(245, 242, 236, 0.22);
+  --border-on-dark: rgba(245, 242, 236, 0.14);
+
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.5);
 }
