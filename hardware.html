@@ -1,9 +1,9 @@
 ﻿<!DOCTYPE html>
-<html lang="fa" dir="rtl" data-type="service" data-theme="dark">
+<html lang="fa" dir="rtl" data-type="service" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#171513" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
@@ -46,17 +46,17 @@
 
     <link rel="stylesheet" href="css/tokens.css?v=20261218f" />
     <link rel="stylesheet" href="css/base.css?v=20261218" />
-    <link rel="stylesheet" href="css/components.css?v=20261218aa" />
+    <link rel="stylesheet" href="css/components.css?v=20261218ab" />
     <link rel="stylesheet" href="css/hardware.css?v=20261218e" />
     <script>
       try {
         var t = localStorage.getItem('mehdi-theme');
-        var theme = t === 'light' ? 'light' : 'dark';
+        var theme = t === 'dark' ? 'dark' : 'light';
         document.documentElement.dataset.theme = theme;
         var m = document.querySelector('meta[name="theme-color"]');
         if (m) m.setAttribute('content', theme === 'dark' ? '#171513' : '#ffffff');
       } catch (e) {
-        document.documentElement.dataset.theme = 'dark';
+        document.documentElement.dataset.theme = 'light';
       }
     </script>
     <script type="application/ld+json">
@@ -381,6 +381,6 @@
     <script defer src="js/hardware-data.js?v=20261218c"></script>
     <script defer src="js/portfolio.js?v=20261218k"></script>
     <script defer src="js/hardware.js?v=20261218b"></script>
-    <script defer src="js/main.js?v=20261218m"></script>
+    <script defer src="js/main.js?v=20261218n"></script>
   </body>
 </html>

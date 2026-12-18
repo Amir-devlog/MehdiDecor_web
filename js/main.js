@@ -432,7 +432,7 @@
       );
     }
 
-    const initialTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    const initialTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
     syncState(initialTheme);
 
     toggleBtn.addEventListener('click', () => {
