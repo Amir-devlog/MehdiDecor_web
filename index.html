@@ -31,8 +31,10 @@
     <meta name="twitter:image" content="https://mehdidecor.ir/assets/portfolio/kitchen-white-oak-island/01.webp" />
 
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png" />
-    <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/logo/favicon-48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo/icon-192.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -61,7 +63,7 @@
         "@context": "https://schema.org",
         "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
         "name": "دکوراسیون چوبی مهدی",
-        "alternateName": "Mehdi Decoration Wood",
+        "alternateName": ["مهدی دکور", "Mehdi Decoration Wood"],
         "description": "طراحی سه‌بعدی، برش دقیق کارگاهی و اجرای سفارشی کابینت آشپزخانه، کمد، میز و دکوراسیون چوبی در رشت و استان گیلان.",
         "url": "https://mehdidecor.ir/",
         "image": "https://mehdidecor.ir/assets/portfolio/kitchen-white-oak-island/01.webp",
@@ -94,8 +96,56 @@
           "availableLanguage": ["Persian"]
         },
         "sameAs": [
-          "https://instagram.com/mehdidecorationn",
+          "https://www.instagram.com/mehdidecorationn/",
           "https://balad.ir/p/6KZZqapa1000LD"
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "بهترین متریال کابینت برای رطوبت هوای رشت و گیلان چیست؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "برای آب‌وهوای مرطوب گیلان، ترکیب بدنه MDF سبز ضد رطوبت همراه با یونیت زیر سینک PVC فومیزه بهترین دوام را دارد. برای درب‌ها نیز هایگلاس یا ممبران وکیوم بدون درز با نوار لبه PVC دو میل و چسب PUR مانع نفوذ بخار و بادکردگی ورق می‌شود."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "قیمت کابینت و کمد دیواری سفارشی چگونه محاسبه می‌شود؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "برآورد هزینه بر اساس متراژ دقیق فضا، نوع مغزی و روکش انتخابی، برند یراق‌آلات (اقتصادی، میان‌رده یا لوکس) و اکسسوری‌های داخلی محاسبه می‌شود. پس از بازدید و اندازه‌گیری رایگان در رشت، پیش‌فاکتور شفاف با قید جزئیات در قرارداد ارائه می‌گردد."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "زمان طراحی سه‌بعدی تا نصب نهایی پروژه چقدر است؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "پس از اندازه‌گیری و تایید طرح سه‌بعدی، برش دقیق کارگاهی، نوارکاری و مونتاژ باکس‌ها بسته به حجم پروژه معمولاً بین ۱۰ تا ۱۸ روز کاری زمان می‌برد. نصب و رگلاژ نهایی در محل نیز طی ۱ تا ۳ روز کاری انجام می‌شود."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چه گزینه‌هایی برای کیفیت یراق‌آلات، ریل ساچمه‌ای آرام‌بند و تاچ وجود دارد؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "یراق‌آلات در سه رده اقتصادی، میان‌رده پرفروش (مانند ملونی، فانتونی و امیت) و لوکس (مانند بلوم) قابل انتخاب هستند. از لولاهای گازور آرام‌بند کلیپسی، ریل‌های ساچمه‌ای سه‌تکه آرام‌بند، ریل تاندم و مگنت تاچ فشاری متناسب با وزن درب و کشو استفاده می‌شود."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "محدوده ارائه خدمات و نصب کارگاه در رشت و گیلان کجاست؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "کارگاه دکوراسیون چوبی مهدی در منطقه ۴ رشت مستقر است و خدمات مشاوره، اندازه‌گیری، طراحی و نصب را در سراسر شهر رشت و استان گیلان (از جمله لاهیجان، بندر انزلی، خمام، فومن و شهرهای اطراف) انجام می‌دهد."
+            }
+          }
         ]
       }
     </script>
@@ -477,29 +527,47 @@
 
           <div class="faq-list">
             <details class="faq-item">
-              <summary>شرایط پرداخت و قرارداد به چه صورت است؟</summary>
+              <summary>بهترین متریال کابینت برای رطوبت هوای رشت و گیلان چیست؟</summary>
               <p class="faq-answer">
-                تمامی مشخصات شامل جنس مغزی، روکش، ضخامت نوار لبه و برند یراق‌آلات در قرارداد قید می‌شود.
-                پرداخت به‌صورت مرحله‌ای (پیش‌پرداخت برای خرید ورق، مرحله دوم پس از مونتاژ، و تسویه پس از
-                نصب و رگلاژ نهایی) انجام می‌گیرد.
+                برای آب‌وهوای مرطوب گیلان، ترکیب بدنه MDF سبز ضد رطوبت همراه با یونیت زیر سینک PVC فومیزه
+                بهترین دوام را دارد. برای درب‌ها نیز هایگلاس یا ممبران وکیوم بدون درز با نوار لبه PVC
+                دو میل و چسب PUR مانع نفوذ بخار و بادکردگی ورق می‌شود.
               </p>
             </details>
 
             <details class="faq-item">
-              <summary>تفاوت ورق‌های ایرانی و ترک (مثلاً در هایگلاس) چیست؟</summary>
+              <summary>قیمت کابینت و کمد دیواری سفارشی چگونه محاسبه می‌شود؟</summary>
               <p class="faq-answer">
-                ورق‌های ترک معمولاً تنوع رنگ بیشتر، مقاومت بالاتر روکش در برابر خط‌وخش ریز و یکدستی
-                بهتر مغزی دارند؛ اما برندهای درجه یک ایرانی نیز برای پروژه‌های میان‌رده و اقتصادی کیفیت
-                بسیار قابل قبولی ارائه می‌دهند که در جلسه مشاوره نمونه هر دو را از نزدیک می‌بینید.
+                برآورد هزینه بر اساس متراژ دقیق فضا، نوع مغزی و روکش انتخابی، برند یراق‌آلات (اقتصادی،
+                میان‌رده یا لوکس) و اکسسوری‌های داخلی محاسبه می‌شود. پس از بازدید و اندازه‌گیری رایگان در
+                رشت، پیش‌فاکتور شفاف با قید جزئیات در قرارداد ارائه می‌گردد.
               </p>
             </details>
 
             <details class="faq-item">
-              <summary>آیا یونیت زیر سینک کاملاً ضدآب ساخته می‌شود؟</summary>
+              <summary>زمان طراحی سه‌بعدی تا نصب نهایی پروژه چقدر است؟</summary>
               <p class="faq-answer">
-                بله؛ در تمام سفارش‌های آشپزخانه، باکس زیر سینک و قسمت مجاور ماشین ظرفشویی بدون توجه به
-                جنس درب‌های بیرونی، با ورق PVC فومیزه ضدآب یا MDF سبز مقاوم به رطوبت اجرا می‌شود تا در
-                صورت نشتی آب دچار بادکردگی نشود.
+                پس از اندازه‌گیری و تایید طرح سه‌بعدی، برش دقیق کارگاهی، نوارکاری و مونتاژ باکس‌ها بسته
+                به حجم پروژه معمولاً بین ۱۰ تا ۱۸ روز کاری زمان می‌برد. نصب و رگلاژ نهایی در محل نیز طی
+                ۱ تا ۳ روز کاری انجام می‌شود.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>چه گزینه‌هایی برای کیفیت یراق‌آلات، ریل ساچمه‌ای آرام‌بند و تاچ وجود دارد؟</summary>
+              <p class="faq-answer">
+                یراق‌آلات در سه رده اقتصادی، میان‌رده پرفروش (مانند ملونی، فانتونی و امیت) و لوکس (مانند
+                بلوم) قابل انتخاب هستند. از لولاهای گازور آرام‌بند کلیپسی، ریل‌های ساچمه‌ای سه‌تکه آرام‌بند،
+                ریل تاندم و مگنت تاچ فشاری متناسب با وزن درب و کشو استفاده می‌شود.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>محدوده ارائه خدمات و نصب کارگاه در رشت و گیلان کجاست؟</summary>
+              <p class="faq-answer">
+                کارگاه دکوراسیون چوبی مهدی در منطقه ۴ رشت مستقر است و خدمات مشاوره، اندازه‌گیری، طراحی و
+                نصب را در سراسر شهر رشت و استان گیلان (از جمله لاهیجان، بندر انزلی، خمام، فومن و شهرهای
+                اطراف) انجام می‌دهد.
               </p>
             </details>
           </div>
@@ -636,7 +704,7 @@
             </p>
             <div class="footer-socials" aria-label="شبکه‌های اجتماعی و پیام‌رسان‌ها">
               <a
-                href="https://instagram.com/mehdidecorationn"
+                href="https://www.instagram.com/mehdidecorationn/"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="footer-social-link"
