@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#171513" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
     <title>دکوراسیون چوبی مهدی | کابینت‌سازی در رشت، کمد سفارشی و دکوراسیون گیلان</title>
@@ -661,11 +662,11 @@
             <div class="form-row">
               <div class="form-field">
                 <label for="consult-name">نام و نام خانوادگی</label>
-                <input id="consult-name" type="text" placeholder="مثلاً: رضا کریمی" required />
+                <input id="consult-name" type="text" maxlength="80" placeholder="مثلاً: رضا کریمی" required />
               </div>
               <div class="form-field">
                 <label for="consult-phone">شماره تماس</label>
-                <input id="consult-phone" type="tel" placeholder="0912..." required />
+                <input id="consult-phone" type="tel" maxlength="20" placeholder="0912..." required />
               </div>
             </div>
 
@@ -681,7 +682,7 @@
               </div>
               <div class="form-field">
                 <label for="consult-dimensions">ابعاد یا متراژ تقریبی</label>
-                <input id="consult-dimensions" type="text" placeholder="مثلاً: ۴ متر طول" />
+                <input id="consult-dimensions" type="text" maxlength="60" placeholder="مثلاً: ۴ متر طول" />
               </div>
             </div>
 
@@ -690,6 +691,7 @@
               <textarea
                 id="consult-notes"
                 rows="2"
+                maxlength="500"
                 placeholder="مدل مورد علاقه یا متریال مدنظر شما..."
               ></textarea>
             </div>
@@ -1028,6 +1030,6 @@
     <script defer src="js/data.js?v=20261218c"></script>
     <script defer src="js/portfolio.js?v=20261218k"></script>
     <script defer src="js/materials-wizard.js?v=20261218"></script>
-    <script defer src="js/main.js?v=20261218l"></script>
+    <script defer src="js/main.js?v=20261218m"></script>
   </body>
 </html>

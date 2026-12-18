@@ -499,13 +499,20 @@
 
     if (!form || !pickerEl) return;
 
+    function normalizeDigits(str) {
+      return str
+        .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776))
+        .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
+    }
+
     function buildFormSummary() {
-      const name = document.getElementById('consult-name')?.value.trim() || 'مشتری گرامی';
-      const phone = document.getElementById('consult-phone')?.value.trim() || 'ثبت نشده';
-      const space = document.getElementById('consult-space')?.value || 'کابینت / کمد';
-      const dimensions =
-        document.getElementById('consult-dimensions')?.value.trim() || 'در حال اندازه‌گیری';
-      const notes = document.getElementById('consult-notes')?.value.trim() || 'ندارد';
+      const name = (document.getElementById('consult-name')?.value.trim() || 'مشتری گرامی').slice(0, 80);
+      const phone = (document.getElementById('consult-phone')?.value.trim() || 'ثبت نشده').slice(0, 20);
+      const space = (document.getElementById('consult-space')?.value || 'کابینت / کمد').slice(0, 40);
+      const dimensions = (
+        document.getElementById('consult-dimensions')?.value.trim() || 'در حال اندازه‌گیری'
+      ).slice(0, 60);
+      const notes = (document.getElementById('consult-notes')?.value.trim() || 'ندارد').slice(0, 500);
 
       return (
         `سلام، درخواست مشاوره از سایت ${SITE_CONFIG.brandName}:\n` +
@@ -518,12 +525,20 @@
     }
 
     function validateForm() {
-      const name = document.getElementById('consult-name')?.value.trim();
-      const phone = document.getElementById('consult-phone')?.value.trim();
+      const name = document.getElementById('consult-name')?.value.trim() || '';
+      const phone = document.getElementById('consult-phone')?.value.trim() || '';
 
       if (!name || !phone) {
         if (feedback) {
           feedback.textContent = 'لطفاً نام و شماره تماس خود را وارد کنید.';
+        }
+        return false;
+      }
+
+      const phoneDigits = normalizeDigits(phone).replace(/\D/g, '');
+      if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+        if (feedback) {
+          feedback.textContent = 'لطفاً شماره تماس معتبر (۷ تا ۱۵ رقم) وارد کنید.';
         }
         return false;
       }

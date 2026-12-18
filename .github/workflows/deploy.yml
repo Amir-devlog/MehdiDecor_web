@@ -27,5 +27,6 @@ jobs:
             *.zip
             README.md
             .impeccable/**
+            MCP/**
             assets/Cabinets/**
             assets/videos/**
