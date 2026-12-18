@@ -3,13 +3,12 @@
    ========================================================================== */
 
 (() => {
-  const { HARDWARE_SHOWCASE, HARDWARE_CATEGORIES, HARDWARE_TIPS, HARDWARE_TIERS } =
+  const { HARDWARE_SHOWCASE, HARDWARE_CATEGORIES, HARDWARE_TIPS } =
     window.MehdiApp.hardwareData;
 
   function initHardwarePage() {
     initHardwareShowcase();
     initHardwareCategories();
-    initHardwareTiers();
     initHardwareTips();
   }
 
@@ -335,51 +334,7 @@
   }
 
   /* ========================================================================
-     ۳. جدول مقایسه رده‌های یراق‌آلات در بازار ایران
-     ======================================================================== */
-  function initHardwareTiers() {
-    const tbody = document.getElementById('hw-tiers-tbody');
-    if (!tbody || !HARDWARE_TIERS) return;
-
-    tbody.innerHTML = HARDWARE_TIERS.map(
-      (row) => `
-      <tr class="${row.recommended ? 'hw-tier-row--recommended' : ''}">
-        <td>
-          <div class="hw-tier-name-cell">
-            <strong>${row.tier}</strong>
-            ${row.recommended ? '<span class="hw-tier-badge">پیشنهاد پرفروش</span>' : ''}
-          </div>
-        </td>
-        <td>
-          <div class="hw-meter-cell">
-            <span>${row.lifespan}</span>
-            <div class="hw-meter" aria-hidden="true">
-              <div class="hw-meter-fill" style="width: ${row.lifespanPct}%"></div>
-            </div>
-          </div>
-        </td>
-        <td>
-          <div class="hw-meter-cell">
-            <span>${row.load}</span>
-            <div class="hw-meter" aria-hidden="true">
-              <div class="hw-meter-fill" style="width: ${row.loadPct}%"></div>
-            </div>
-          </div>
-        </td>
-        <td>
-          <span class="rating-pill rating-pill--${row.smoothness.level}">
-            <span class="rating-dot" aria-hidden="true"></span>
-            ${row.smoothness.text}
-          </span>
-        </td>
-        <td>${row.bestUse}</td>
-      </tr>
-    `
-    ).join('');
-  }
-
-  /* ========================================================================
-     ۵. نکات کاربردی انتخاب و نگهداری یراق‌آلات
+     ۳. نکات کاربردی انتخاب و نگهداری یراق‌آلات
      ======================================================================== */
   function initHardwareTips() {
     const grid = document.getElementById('hw-tips-grid');

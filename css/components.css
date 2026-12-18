@@ -1994,11 +1994,27 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-  .btn--hero-outline:hover {
+    .btn--hero-outline:hover {
       border-color: var(--accent-highlight);
       background-color: var(--accent-sage-soft);
     }
+  }
 }
+
+@media (max-width: 768px) {
+  .hero-media {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    min-height: 280px;
+  }
+
+  .hero-media img {
+    animation: none;
+    object-fit: cover;
+    object-position: 15% 65%;
+    transform: scale(1.38);
+    transform-origin: 18% 72%;
+  }
 }
 
 /* Choreographed Hero Entrance */
