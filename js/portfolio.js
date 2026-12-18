@@ -192,15 +192,22 @@
     rubika: 'ارسال درخواست در روبیکا',
   };
 
-  function setupChannelPicker({ rootEl, getMessage, feedbackEl, validateFn }) {
+  function setupChannelPicker({ rootEl, getMessage, feedbackEl, validateFn, onChannelChange }) {
     if (!rootEl) return;
     let selectedChannel = 'whatsapp';
     const buttons = rootEl.querySelectorAll('.segmented-btn');
     const submitBtn = rootEl.querySelector('.channel-submit-btn');
+    const submitTextEl = submitBtn?.querySelector('.channel-submit-text');
 
     function updateLabel() {
-      if (submitBtn) {
-        submitBtn.textContent = CHANNEL_LABELS[selectedChannel] || CHANNEL_LABELS.whatsapp;
+      const label = CHANNEL_LABELS[selectedChannel] || CHANNEL_LABELS.whatsapp;
+      if (submitTextEl) {
+        submitTextEl.textContent = label;
+      } else if (submitBtn) {
+        submitBtn.textContent = label;
+      }
+      if (typeof onChannelChange === 'function') {
+        onChannelChange(selectedChannel);
       }
     }
 
@@ -241,6 +248,15 @@
     return { dispatchChannel };
   }
 
+  function prioritizeLandscapeFirst(items) {
+    const firstLandscapeIdx = items.findIndex((p) => p.orientation !== 'portrait');
+    if (firstLandscapeIdx <= 0) return items;
+    const reordered = [...items];
+    const [landscapeLead] = reordered.splice(firstLandscapeIdx, 1);
+    reordered.unshift(landscapeLead);
+    return reordered;
+  }
+
   function renderProjectCard(project) {
     const cover = project.images[0] || {
       src: 'assets/portfolio/kitchen-white-oak-island/01.webp',
@@ -252,6 +268,7 @@
       cover.caption && cover.caption !== project.title
         ? `${project.title} — ${cover.caption}`
         : project.title;
+    const focalStyle = project.coverPosition ? ` style="object-position: ${project.coverPosition};"` : '';
 
     return `
       <article class="project-card" data-project-id="${project.id}" tabindex="0" role="button" aria-label="مشاهده گالری ${project.title}">
@@ -262,7 +279,7 @@
             loading="lazy"
             decoding="async"
             width="800"
-            height="${isPortrait ? 1000 : 600}"
+            height="${isPortrait ? 1000 : 600}"${focalStyle}
           />
           <span class="project-space-tag">${project.spaceLabel} · ${project.materialLabel}</span>
           ${project.beforeAfter ? '<span class="ba-badge">قبل و بعد</span>' : ''}
@@ -280,6 +297,22 @@
           </div>
         </div>
       </article>
+    `;
+  }
+
+  function renderArchivePeekCard() {
+    const count = toPersianDigits(PORTFOLIO_PROJECTS.length);
+    return `
+      <a href="portfolio.html" class="home-archive-peek-card" aria-label="مشاهده همه ${count} پروژه">
+        <span class="home-archive-peek-circle" aria-hidden="true">
+          <svg class="home-archive-peek-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+        </span>
+        <span class="home-archive-peek-label">مشاهده همه</span>
+        <span class="home-archive-peek-count">${count} پروژه</span>
+      </a>
     `;
   }
 
@@ -386,6 +419,7 @@
     const loadMoreWrap = document.getElementById('load-more-wrap');
     const loadMoreBtn = document.getElementById('load-more-btn');
     const spaceButtons = document.querySelectorAll('.filter-btn[data-filter-type="space"]');
+    const quickChipButtons = document.querySelectorAll('.mobile-quick-chip[data-quick-space]');
     const materialButtons = document.querySelectorAll('.filter-btn[data-filter-type="material"]');
     const viewButtons = document.querySelectorAll('.segmented-btn[data-view-mode]');
     const modalBackdrop = document.getElementById('project-modal');
@@ -396,8 +430,13 @@
     const isFeaturedOnly = grid.dataset.featured === 'true';
     let activeSpace = 'all';
     let activeMaterial = 'all';
-    let activeView = 'editorial';
+    let activeView = window.matchMedia('(max-width: 768px)').matches ? 'grid' : 'editorial';
     let visibleLimit = PROJECTS_PER_PAGE;
+
+    function syncSpaceButtonsUI() {
+      spaceButtons.forEach((b) => b.classList.toggle('is-active', (b.dataset.filter || 'all') === activeSpace));
+      quickChipButtons.forEach((c) => c.classList.toggle('is-active', (c.dataset.quickSpace || 'all') === activeSpace));
+    }
 
     function syncFilterControlsUI() {
       const activeCount =
@@ -454,8 +493,8 @@
 
     function renderProjects({ append = false } = {}) {
       if (isFeaturedOnly) {
-        const featured = sortedProjects.filter((p) => p.featured);
-        grid.innerHTML = featured.map(renderProjectCard).join('');
+        const featured = prioritizeLandscapeFirst(sortedProjects.filter((p) => p.featured));
+        grid.innerHTML = featured.map(renderProjectCard).join('') + renderArchivePeekCard();
         bindOrientationListeners(grid);
         return;
       }
@@ -497,12 +536,21 @@
       const existingList = append ? grid.querySelector(listSelector) : null;
 
       if (append && existingList && renderedCount < visibleProjects.length) {
+        const prevCount = existingList.children.length;
         const newProjects = visibleProjects.slice(renderedCount);
         const markup =
           activeView === 'grid'
             ? newProjects.map(renderProjectCard).join('')
             : newProjects.map(renderEditorialProjectRow).join('');
         existingList.insertAdjacentHTML('beforeend', markup);
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          Array.from(existingList.children)
+            .slice(prevCount)
+            .forEach((el, idx) => {
+              el.classList.add('is-appended-enter');
+              el.style.animationDelay = `${Math.min(idx, 5) * 45}ms`;
+            });
+        }
       } else {
         if (activeView === 'grid') {
           grid.innerHTML = `
@@ -911,9 +959,17 @@
 
     spaceButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        spaceButtons.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
         activeSpace = btn.dataset.filter || 'all';
+        syncSpaceButtonsUI();
+        visibleLimit = PROJECTS_PER_PAGE;
+        renderProjects();
+      });
+    });
+
+    quickChipButtons.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeSpace = chip.dataset.quickSpace || 'all';
+        syncSpaceButtonsUI();
         visibleLimit = PROJECTS_PER_PAGE;
         renderProjects();
       });
@@ -955,7 +1011,7 @@
       activeSpace = 'all';
       activeMaterial = 'all';
       visibleLimit = PROJECTS_PER_PAGE;
-      spaceButtons.forEach((b) => b.classList.toggle('is-active', b.dataset.filter === 'all'));
+      syncSpaceButtonsUI();
       materialButtons.forEach((b) => b.classList.toggle('is-active', b.dataset.filter === 'all'));
       renderProjects();
     }
@@ -1017,8 +1073,11 @@
         const slide = project.images[idx];
         const mainImg = row.querySelector('.editorial-main-img');
         if (slide && mainImg) {
-          mainImg.src = slide.src;
-          mainImg.alt = slide.caption || project.title;
+          if (mainImg.getAttribute('src') !== slide.src) {
+            animateImageSwap(mainImg);
+            mainImg.src = slide.src;
+          }
+          mainImg.alt = slide.caption ? `${project.title} — ${slide.caption}` : project.title;
           if (mainImg.complete && mainImg.naturalWidth > 0) {
             updateImageOrientation(mainImg);
           }
@@ -1323,6 +1382,8 @@
     buildCallUrl,
     setupChannelPicker,
     renderProjectCard,
+    renderArchivePeekCard,
+    prioritizeLandscapeFirst,
     initBeforeAfterSlider,
     initPortfolio,
     initFinishes,

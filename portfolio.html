@@ -43,9 +43,9 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/tokens.css?v=20261218" />
+    <link rel="stylesheet" href="css/tokens.css?v=20261218f" />
     <link rel="stylesheet" href="css/base.css?v=20261218" />
-    <link rel="stylesheet" href="css/components.css?v=20261218e" />
+    <link rel="stylesheet" href="css/components.css?v=20261218aa" />
     <script>
       try {
         var t = localStorage.getItem('mehdi-theme');
@@ -133,6 +133,9 @@
         <a href="hardware.html">یراق‌آلات و اکسسوری</a>
         <a href="index.html#consultation">مشاوره و تماس</a>
       </nav>
+      <div class="scroll-progress" aria-hidden="true">
+        <span id="scroll-progress-bar" class="scroll-progress-bar"></span>
+      </div>
     </header>
 
     <main>
@@ -199,6 +202,15 @@
                 <rect x="3" y="14" width="18" height="6" rx="1.5" />
               </svg>
             </button>
+          </div>
+
+          <div id="mobile-quick-chips" class="mobile-quick-chips" role="group" aria-label="فیلتر سریع فضا">
+            <button type="button" class="mobile-quick-chip is-active" data-quick-space="all">همه</button>
+            <button type="button" class="mobile-quick-chip" data-quick-space="kitchen">آشپزخانه</button>
+            <button type="button" class="mobile-quick-chip" data-quick-space="wardrobe">کمد</button>
+            <button type="button" class="mobile-quick-chip" data-quick-space="beforeAfter">قبل و بعد</button>
+            <button type="button" class="mobile-quick-chip" data-quick-space="table">میز</button>
+            <button type="button" class="mobile-quick-chip" data-quick-space="other">سایر</button>
           </div>
 
           <div id="filter-sheet-backdrop" class="sheet-backdrop sheet-backdrop--filter">
@@ -598,7 +610,7 @@
     </div>
 
     <script defer src="js/data.js?v=20261218c"></script>
-    <script defer src="js/portfolio.js?v=20261218d"></script>
-    <script defer src="js/main.js?v=20261218c"></script>
+    <script defer src="js/portfolio.js?v=20261218k"></script>
+    <script defer src="js/main.js?v=20261218l"></script>
   </body>
 </html>

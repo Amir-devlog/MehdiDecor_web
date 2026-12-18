@@ -60,7 +60,7 @@
   /* Spacing & Layout */
   --container-max: 1280px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
-  --section-py: clamp(4.5rem, 8vw, 7.5rem);
+  --section-py: clamp(2.75rem, 6vw, 7rem);
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 18px;

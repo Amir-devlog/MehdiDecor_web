@@ -43,9 +43,9 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/tokens.css?v=20261218" />
+    <link rel="stylesheet" href="css/tokens.css?v=20261218f" />
     <link rel="stylesheet" href="css/base.css?v=20261218" />
-    <link rel="stylesheet" href="css/components.css?v=20261218e" />
+    <link rel="stylesheet" href="css/components.css?v=20261218aa" />
     <link rel="stylesheet" href="css/materials.css?v=20261218" />
     <script>
       try {
@@ -301,6 +301,10 @@
           </div>
 
           <div id="portfolio-grid" class="portfolio-grid portfolio-grid--showcase" data-featured="true"></div>
+
+          <div id="home-carousel-track" class="home-carousel-track" aria-hidden="true">
+            <span id="home-carousel-thumb" class="home-carousel-thumb"></span>
+          </div>
         </div>
       </section>
 
@@ -425,7 +429,7 @@
                   </div>
 
                   <div class="material-detail-actions">
-                    <a href="materials.html" class="btn btn--primary">مشاهده راهنمای کامل متریال و ۲۴ رنگ <span class="btn-arrow" aria-hidden="true">←</span></a>
+                    <a href="materials.html" class="btn btn--primary">راهنمای کامل متریال و ۲۴ رنگ <span class="btn-arrow" aria-hidden="true">←</span></a>
                     <a href="hardware.html" class="btn btn--secondary">راهنمای یراق‌آلات</a>
                   </div>
                 </div>
@@ -435,8 +439,8 @@
         </div>
       </section>
 
-      <!-- بخش روند اجرای پروژه (تایم‌لاین متصل ۴ گام) -->
-      <section class="section">
+      <!-- بخش روند اجرای پروژه (تایم‌لاین خطی باز ۴ گام) -->
+      <section class="section process-section">
         <div class="container">
           <div class="section-header" data-reveal>
             <span class="eyebrow">مراحل کار ما</span>
@@ -446,7 +450,7 @@
             </p>
           </div>
 
-          <div class="process-grid" data-reveal-group>
+          <div id="process-timeline" class="process-grid">
             <article class="process-card" data-reveal>
               <div class="process-head">
                 <span class="process-dot" aria-hidden="true"></span>
@@ -483,7 +487,7 @@
         </div>
       </section>
 
-      <!-- نوار جزئیات اجرای کارگاه -->
+      <!-- نوار یکپارچه استانداردهای اجرای کارگاه -->
       <section class="section section--compact workshop-details-section">
         <div class="container">
           <div class="section-header" data-reveal>
@@ -491,23 +495,44 @@
             <h2 class="section-title">جزئیات اجرای کارگاه</h2>
           </div>
 
-          <div class="workshop-details-strip" data-reveal-group>
-            <article class="workshop-detail-card" data-reveal>
-              <span class="workshop-detail-num">۰۱</span>
+          <div class="workshop-details-strip" data-reveal>
+            <article class="workshop-detail-card">
+              <span class="workshop-detail-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="8" height="16" rx="1" />
+                  <rect x="13" y="4" width="8" height="16" rx="1" />
+                  <path d="M12 2v20" />
+                  <path d="M7.5 11v2" />
+                  <path d="M16.5 11v2" />
+                </svg>
+              </span>
               <div>
                 <h3>تراز و رگلاژ میلی‌متری درز درب‌ها</h3>
                 <p>تنظیم دقیق فاصله بین درب‌ها و کشوها با لولای کلیپسی آرام‌بند تا در تمام نما خطوط کاملاً یکدست دیده شوند.</p>
               </div>
             </article>
-            <article class="workshop-detail-card" data-reveal>
-              <span class="workshop-detail-num">۰۲</span>
+            <article class="workshop-detail-card">
+              <span class="workshop-detail-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 7h16v10H4z" />
+                  <path d="M4 11h16" />
+                  <path d="M12 3.5c-1.8 2.2-2.8 3.6-2.8 5a2.8 2.8 0 0 0 5.6 0c0-1.4-1-2.8-2.8-5z" opacity="0.25" />
+                  <path d="M18 4l-2 2M8 17v3M16 17v3" />
+                </svg>
+              </span>
               <div>
                 <h3>آب‌بندی کامل نوار PVC دو میل صنعتی</h3>
                 <p>نوارکاری دقیق لبه‌ها با چسب مقاوم و پرس صنعتی برای جلوگیری از نفوذ رطوبت و لب‌پریدگی در آشپزخانه.</p>
               </div>
             </article>
-            <article class="workshop-detail-card" data-reveal>
-              <span class="workshop-detail-num">۰۳</span>
+            <article class="workshop-detail-card">
+              <span class="workshop-detail-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="4" rx="1" />
+                  <path d="M6 9v2M18 9v2" />
+                  <path d="M8 13l-1.5 5M12 13v6M16 13l1.5 5" />
+                </svg>
+              </span>
               <div>
                 <h3>اجرای نور خطی مخفی بدون دید سیم‌کشی</h3>
                 <p>شیارزنی دقیق زیر یونیت‌ها و داخل کلوزت برای جای‌گذاری پروفیل آلومینیومی و عبور مخفی ترانس و سیم‌ها.</p>
@@ -526,50 +551,85 @@
           </div>
 
           <div class="faq-list">
-            <details class="faq-item">
-              <summary>بهترین متریال کابینت برای رطوبت هوای رشت و گیلان چیست؟</summary>
-              <p class="faq-answer">
-                برای آب‌وهوای مرطوب گیلان، ترکیب بدنه MDF سبز ضد رطوبت همراه با یونیت زیر سینک PVC فومیزه
-                بهترین دوام را دارد. برای درب‌ها نیز هایگلاس یا ممبران وکیوم بدون درز با نوار لبه PVC
-                دو میل و چسب PUR مانع نفوذ بخار و بادکردگی ورق می‌شود.
-              </p>
-            </details>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" id="faq-trigger-1" aria-expanded="false" aria-controls="faq-panel-1">
+                <span>بهترین متریال کابینت برای رطوبت هوای رشت و گیلان چیست؟</span>
+                <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div id="faq-panel-1" class="faq-panel" role="region" aria-labelledby="faq-trigger-1">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer">
+                    برای آب‌وهوای مرطوب گیلان، ترکیب بدنه MDF سبز ضد رطوبت همراه با یونیت زیر سینک PVC فومیزه
+                    بهترین دوام را دارد. برای درب‌ها نیز هایگلاس یا ممبران وکیوم بدون درز با نوار لبه PVC
+                    دو میل و چسب PUR مانع نفوذ بخار و بادکردگی ورق می‌شود.
+                  </p>
+                </div>
+              </div>
+            </div>
 
-            <details class="faq-item">
-              <summary>قیمت کابینت و کمد دیواری سفارشی چگونه محاسبه می‌شود؟</summary>
-              <p class="faq-answer">
-                برآورد هزینه بر اساس متراژ دقیق فضا، نوع مغزی و روکش انتخابی، برند یراق‌آلات (اقتصادی،
-                میان‌رده یا لوکس) و اکسسوری‌های داخلی محاسبه می‌شود. پس از بازدید و اندازه‌گیری رایگان در
-                رشت، پیش‌فاکتور شفاف با قید جزئیات در قرارداد ارائه می‌گردد.
-              </p>
-            </details>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" id="faq-trigger-2" aria-expanded="false" aria-controls="faq-panel-2">
+                <span>قیمت کابینت و کمد دیواری سفارشی چگونه محاسبه می‌شود؟</span>
+                <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div id="faq-panel-2" class="faq-panel" role="region" aria-labelledby="faq-trigger-2">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer">
+                    برآورد هزینه بر اساس متراژ دقیق فضا، نوع مغزی و روکش انتخابی، برند یراق‌آلات (اقتصادی،
+                    میان‌رده یا لوکس) و اکسسوری‌های داخلی محاسبه می‌شود. پس از بازدید و اندازه‌گیری رایگان در
+                    رشت، پیش‌فاکتور شفاف با قید جزئیات در قرارداد ارائه می‌گردد.
+                  </p>
+                </div>
+              </div>
+            </div>
 
-            <details class="faq-item">
-              <summary>زمان طراحی سه‌بعدی تا نصب نهایی پروژه چقدر است؟</summary>
-              <p class="faq-answer">
-                پس از اندازه‌گیری و تایید طرح سه‌بعدی، برش دقیق کارگاهی، نوارکاری و مونتاژ باکس‌ها بسته
-                به حجم پروژه معمولاً بین ۱۰ تا ۱۸ روز کاری زمان می‌برد. نصب و رگلاژ نهایی در محل نیز طی
-                ۱ تا ۳ روز کاری انجام می‌شود.
-              </p>
-            </details>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" id="faq-trigger-3" aria-expanded="false" aria-controls="faq-panel-3">
+                <span>زمان طراحی سه‌بعدی تا نصب نهایی پروژه چقدر است؟</span>
+                <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div id="faq-panel-3" class="faq-panel" role="region" aria-labelledby="faq-trigger-3">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer">
+                    پس از اندازه‌گیری و تایید طرح سه‌بعدی، برش دقیق کارگاهی، نوارکاری و مونتاژ باکس‌ها بسته
+                    به حجم پروژه معمولاً بین ۱۰ تا ۱۸ روز کاری زمان می‌برد. نصب و رگلاژ نهایی در محل نیز طی
+                    ۱ تا ۳ روز کاری انجام می‌شود.
+                  </p>
+                </div>
+              </div>
+            </div>
 
-            <details class="faq-item">
-              <summary>چه گزینه‌هایی برای کیفیت یراق‌آلات، ریل ساچمه‌ای آرام‌بند و تاچ وجود دارد؟</summary>
-              <p class="faq-answer">
-                یراق‌آلات در سه رده اقتصادی، میان‌رده پرفروش (مانند ملونی، فانتونی و امیت) و لوکس (مانند
-                بلوم) قابل انتخاب هستند. از لولاهای گازور آرام‌بند کلیپسی، ریل‌های ساچمه‌ای سه‌تکه آرام‌بند،
-                ریل تاندم و مگنت تاچ فشاری متناسب با وزن درب و کشو استفاده می‌شود.
-              </p>
-            </details>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" id="faq-trigger-4" aria-expanded="false" aria-controls="faq-panel-4">
+                <span>چه گزینه‌هایی برای کیفیت یراق‌آلات، ریل ساچمه‌ای آرام‌بند و تاچ وجود دارد؟</span>
+                <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div id="faq-panel-4" class="faq-panel" role="region" aria-labelledby="faq-trigger-4">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer">
+                    یراق‌آلات در سه رده اقتصادی، میان‌رده پرفروش (مانند ملونی، فانتونی و امیت) و لوکس (مانند
+                    بلوم) قابل انتخاب هستند. از لولاهای گازور آرام‌بند کلیپسی، ریل‌های ساچمه‌ای سه‌تکه آرام‌بند،
+                    ریل تاندم و مگنت تاچ فشاری متناسب با وزن درب و کشو استفاده می‌شود.
+                  </p>
+                </div>
+              </div>
+            </div>
 
-            <details class="faq-item">
-              <summary>محدوده ارائه خدمات و نصب کارگاه در رشت و گیلان کجاست؟</summary>
-              <p class="faq-answer">
-                کارگاه دکوراسیون چوبی مهدی در منطقه ۴ رشت مستقر است و خدمات مشاوره، اندازه‌گیری، طراحی و
-                نصب را در سراسر شهر رشت و استان گیلان (از جمله لاهیجان، بندر انزلی، خمام، فومن و شهرهای
-                اطراف) انجام می‌دهد.
-              </p>
-            </details>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" id="faq-trigger-5" aria-expanded="false" aria-controls="faq-panel-5">
+                <span>محدوده ارائه خدمات و نصب کارگاه در رشت و گیلان کجاست؟</span>
+                <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div id="faq-panel-5" class="faq-panel" role="region" aria-labelledby="faq-trigger-5">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer">
+                    کارگاه دکوراسیون چوبی مهدی در منطقه ۴ رشت مستقر است و خدمات مشاوره، اندازه‌گیری، طراحی و
+                    نصب را در سراسر شهر رشت و استان گیلان (از جمله لاهیجان، بندر انزلی، خمام، فومن و شهرهای
+                    اطراف) انجام می‌دهد.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -639,18 +699,32 @@
                 <span class="channel-picker-label">ارسال از طریق:</span>
                 <div class="segmented-control" role="group" aria-label="انتخاب پیام‌رسان">
                   <button type="button" class="segmented-btn is-active" data-channel="whatsapp" aria-pressed="true">
-                    واتساپ
+                    <svg class="channel-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <path d="M12.031 2C6.506 2 2.025 6.481 2.025 12.006c0 1.764.461 3.485 1.337 5.002L2 22l5.115-1.341a9.95 9.95 0 0 0 4.916 1.292h.004c5.524 0 10.005-4.481 10.005-10.006A9.97 9.97 0 0 0 19.11 4.92 9.94 9.94 0 0 0 12.031 2zm5.822 14.128c-.245.691-1.431 1.321-1.981 1.404-.507.077-1.167.109-1.884-.119-.435-.138-.994-.323-1.711-.632-3.011-1.3-4.977-4.331-5.127-4.531-.15-.2-1.224-1.629-1.224-3.107 0-1.478.774-2.205 1.049-2.505.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.075.925 2.225.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.67 2.079 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.17 1.416z"/>
+                    </svg>
+                    <span>واتساپ</span>
                   </button>
                   <button type="button" class="segmented-btn" data-channel="bale" aria-pressed="false">
-                    بله
+                    <svg class="channel-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true">
+                      <path d="M12 2.5C6.75 2.5 2.5 6.53 2.5 11.5c0 1.85.59 3.57 1.6 5.01L2.8 20.8c-.14.46.29.88.75.74l4.38-1.32c1.24.5 2.61.78 4.07.78 5.25 0 9.5-4.03 9.5-9.5S17.25 2.5 12 2.5zm4.6 6.1a1 1 0 0 1 0 1.42l-5.3 5.3a1 1 0 0 1-1.42 0l-2.5-2.5a1 1 0 1 1 1.42-1.42l1.79 1.8 4.59-4.6a1 1 0 0 1 1.42 0z"/>
+                    </svg>
+                    <span>بله</span>
                   </button>
                   <button type="button" class="segmented-btn" data-channel="rubika" aria-pressed="false">
-                    روبیکا
+                    <svg class="channel-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2.8 19.3 7 12 11.2 4.7 7 12 2.8zM3.8 8.3 11.2 12.5v8.6L3.8 16.9V8.3zm16.4 0-7.4 4.2v8.6l7.4-4.2V8.3z"/>
+                    </svg>
+                    <span>روبیکا</span>
                   </button>
                 </div>
               </div>
               <button type="submit" class="btn btn--primary channel-submit-btn">
-                ارسال درخواست در واتساپ
+                <span class="channel-submit-icon" aria-hidden="true">
+                  <svg class="channel-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path d="M12.031 2C6.506 2 2.025 6.481 2.025 12.006c0 1.764.461 3.485 1.337 5.002L2 22l5.115-1.341a9.95 9.95 0 0 0 4.916 1.292h.004c5.524 0 10.005-4.481 10.005-10.006A9.97 9.97 0 0 0 19.11 4.92 9.94 9.94 0 0 0 12.031 2zm5.822 14.128c-.245.691-1.431 1.321-1.981 1.404-.507.077-1.167.109-1.884-.119-.435-.138-.994-.323-1.711-.632-3.011-1.3-4.977-4.331-5.127-4.531-.15-.2-1.224-1.629-1.224-3.107 0-1.478.774-2.205 1.049-2.505.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.075.925 2.225.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.67 2.079 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.17 1.416z"/>
+                  </svg>
+                </span>
+                <span class="channel-submit-text">ارسال درخواست در واتساپ</span>
               </button>
             </div>
             <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
@@ -952,8 +1026,8 @@
     </div>
 
     <script defer src="js/data.js?v=20261218c"></script>
-    <script defer src="js/portfolio.js?v=20261218d"></script>
+    <script defer src="js/portfolio.js?v=20261218k"></script>
     <script defer src="js/materials-wizard.js?v=20261218"></script>
-    <script defer src="js/main.js?v=20261218c"></script>
+    <script defer src="js/main.js?v=20261218l"></script>
   </body>
 </html>

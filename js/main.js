@@ -8,6 +8,8 @@
     initPortfolio,
     initFinishes,
     renderProjectCard,
+    renderArchivePeekCard,
+    prioritizeLandscapeFirst,
     initBeforeAfterSlider,
     buildWhatsAppUrl,
     buildCallUrl,
@@ -30,8 +32,86 @@
     initConsultationForm();
     initQuickContactWidget();
     initScrollReveals();
+    initScrollProgress();
+    initProcessTimeline();
+    initFaqAccordion();
     initServiceWorker();
   });
+
+  function initProcessTimeline() {
+    const timeline = document.getElementById('process-timeline');
+    if (!timeline) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      timeline.classList.add('is-inview');
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            timeline.classList.add('is-inview');
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(timeline);
+  }
+
+  function initFaqAccordion() {
+    const items = Array.from(document.querySelectorAll('.faq-item'));
+    if (!items.length) return;
+
+    items.forEach((item) => {
+      const trigger = item.querySelector('.faq-trigger');
+      if (!trigger) return;
+
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+
+        items.forEach((other) => {
+          if (other !== item && other.classList.contains('is-open')) {
+            other.classList.remove('is-open');
+            const otherTrigger = other.querySelector('.faq-trigger');
+            if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        item.classList.toggle('is-open', !isOpen);
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+      });
+    });
+  }
+
+  function initScrollProgress() {
+    const bar = document.getElementById('scroll-progress-bar');
+    if (!bar) return;
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      bar.style.transform = `scaleX(${pct.toFixed(4)})`;
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
 
   function initServiceWorker() {
     if (
@@ -59,7 +139,30 @@
 
     const filterBar = document.getElementById('home-portfolio-filters');
     const grid = document.getElementById('portfolio-grid');
+    const trackThumb = document.getElementById('home-carousel-thumb');
     if (!filterBar || !grid || typeof renderProjectCard !== 'function') return;
+
+    const syncCarouselThumb = () => {
+      if (!trackThumb) return;
+      const maxScroll = Math.max(1, grid.scrollWidth - grid.clientWidth);
+      const ratio = Math.min(1, Math.abs(grid.scrollLeft) / maxScroll);
+      trackThumb.style.transform = `translateX(-${(ratio * 212).toFixed(1)}%)`;
+    };
+
+    let scrollTicking = false;
+    grid.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            scrollTicking = false;
+            syncCarouselThumb();
+          });
+        }
+      },
+      { passive: true }
+    );
 
     filterBar.addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-btn');
@@ -72,12 +175,22 @@
         b.setAttribute('aria-pressed', String(active));
       });
 
-      const items =
+      const sorted = [...PORTFOLIO_PROJECTS].sort((a, b) =>
+        b.sortDate.localeCompare(a.sortDate)
+      );
+      const rawItems =
         filter === 'all'
-          ? PORTFOLIO_PROJECTS.filter((p) => p.featured)
-          : PORTFOLIO_PROJECTS.filter((p) => p.space === filter).slice(0, 4);
+          ? sorted.filter((p) => p.featured)
+          : sorted.filter((p) => p.space === filter).slice(0, 4);
+      const items =
+        typeof prioritizeLandscapeFirst === 'function'
+          ? prioritizeLandscapeFirst(rawItems)
+          : rawItems;
 
-      grid.innerHTML = items.map(renderProjectCard).join('');
+      const peekCard = typeof renderArchivePeekCard === 'function' ? renderArchivePeekCard() : '';
+      grid.innerHTML = items.map(renderProjectCard).join('') + peekCard;
+      grid.scrollTo({ left: 0, behavior: 'smooth' });
+      syncCarouselThumb();
       grid.querySelectorAll('.project-media img').forEach((img) => {
         const update = () => {
           if (img.naturalWidth > 0 && img.naturalHeight > 0) {
@@ -417,11 +530,26 @@
       return true;
     }
 
+    const submitIconEl = pickerEl.querySelector('.channel-submit-icon');
+    const CHANNEL_SUBMIT_ICONS = {
+      whatsapp:
+        '<svg class="channel-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.031 2C6.506 2 2.025 6.481 2.025 12.006c0 1.764.461 3.485 1.337 5.002L2 22l5.115-1.341a9.95 9.95 0 0 0 4.916 1.292h.004c5.524 0 10.005-4.481 10.005-10.006A9.97 9.97 0 0 0 19.11 4.92 9.94 9.94 0 0 0 12.031 2zm5.822 14.128c-.245.691-1.431 1.321-1.981 1.404-.507.077-1.167.109-1.884-.119-.435-.138-.994-.323-1.711-.632-3.011-1.3-4.977-4.331-5.127-4.531-.15-.2-1.224-1.629-1.224-3.107 0-1.478.774-2.205 1.049-2.505.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.075.925 2.225.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.67 2.079 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.17 1.416z"/></svg>',
+      bale:
+        '<svg class="channel-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true"><path d="M12 2.5C6.75 2.5 2.5 6.53 2.5 11.5c0 1.85.59 3.57 1.6 5.01L2.8 20.8c-.14.46.29.88.75.74l4.38-1.32c1.24.5 2.61.78 4.07.78 5.25 0 9.5-4.03 9.5-9.5S17.25 2.5 12 2.5zm4.6 6.1a1 1 0 0 1 0 1.42l-5.3 5.3a1 1 0 0 1-1.42 0l-2.5-2.5a1 1 0 1 1 1.42-1.42l1.79 1.8 4.59-4.6a1 1 0 0 1 1.42 0z"/></svg>',
+      rubika:
+        '<svg class="channel-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.8 19.3 7 12 11.2 4.7 7 12 2.8zM3.8 8.3 11.2 12.5v8.6L3.8 16.9V8.3zm16.4 0-7.4 4.2v8.6l7.4-4.2V8.3z"/></svg>',
+    };
+
     const picker = setupChannelPicker({
       rootEl: pickerEl,
       getMessage: buildFormSummary,
       feedbackEl: feedback,
       validateFn: validateForm,
+      onChannelChange: (channel) => {
+        if (submitIconEl) {
+          submitIconEl.innerHTML = CHANNEL_SUBMIT_ICONS[channel] || CHANNEL_SUBMIT_ICONS.whatsapp;
+        }
+      },
     });
 
     form.addEventListener('submit', (e) => {
