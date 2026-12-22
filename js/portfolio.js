@@ -1356,38 +1356,79 @@
     const handle = sliderEl.querySelector('.ba-handle');
     let currentPct = 50;
 
-    function setPos(pct) {
-      currentPct = Math.min(95, Math.max(5, Math.round(pct)));
+    function setPos(pct, { precise = false } = {}) {
+      const clamped = Math.min(95, Math.max(5, pct));
+      currentPct = precise ? Number(clamped.toFixed(2)) : Math.round(clamped);
       sliderEl.style.setProperty('--ba-pos', `${currentPct}%`);
       if (handle) {
-        handle.setAttribute('aria-valuenow', String(currentPct));
+        handle.setAttribute('aria-valuenow', String(Math.round(currentPct)));
       }
     }
 
     sliderEl.setSliderPosition = setPos;
     setPos(50);
 
-    let hintTimerId = null;
+    let hintDelayId = null;
+    let hintRafId = null;
     let hintCancelled = false;
+
+    function cancelHint() {
+      if (hintCancelled) return;
+      hintCancelled = true;
+      if (hintDelayId) {
+        clearTimeout(hintDelayId);
+        hintDelayId = null;
+      }
+      if (hintRafId) {
+        cancelAnimationFrame(hintRafId);
+        hintRafId = null;
+      }
+      sliderEl.classList.remove('is-hinting');
+    }
+
+    function easeInOutSine(t) {
+      return -(Math.cos(Math.PI * t) - 1) / 2;
+    }
 
     function runOneTimeHint() {
       if (hintCancelled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      sliderEl.classList.add('is-hinting');
-      const steps = [
-        { pos: 44, delay: 220 },
-        { pos: 56, delay: 560 },
-        { pos: 50, delay: 900 },
-      ];
-      steps.forEach((step) => {
-        hintTimerId = setTimeout(() => {
-          if (!hintCancelled && !dragging) {
-            setPos(step.pos);
+      hintDelayId = setTimeout(() => {
+        if (hintCancelled || dragging) return;
+        sliderEl.classList.add('is-hinting');
+        const totalDuration = 2000;
+        const startTime = performance.now();
+
+        function tick(now) {
+          if (hintCancelled || dragging) {
+            cancelHint();
+            return;
           }
-        }, step.delay);
-      });
-      setTimeout(() => {
-        sliderEl.classList.remove('is-hinting');
-      }, 1300);
+          const progress = Math.min(1, (now - startTime) / totalDuration);
+          let pos = 50;
+          if (progress < 0.28) {
+            const t = easeInOutSine(progress / 0.28);
+            pos = 50 - 14 * t; // 50% -> 36%
+          } else if (progress < 0.72) {
+            const t = easeInOutSine((progress - 0.28) / 0.44);
+            pos = 36 + 28 * t; // 36% -> 64%
+          } else {
+            const t = easeInOutSine((progress - 0.72) / 0.28);
+            pos = 64 - 14 * t; // 64% -> 50%
+          }
+
+          setPos(pos, { precise: true });
+
+          if (progress < 1) {
+            hintRafId = requestAnimationFrame(tick);
+          } else {
+            setPos(50);
+            hintRafId = null;
+            sliderEl.classList.remove('is-hinting');
+          }
+        }
+
+        hintRafId = requestAnimationFrame(tick);
+      }, 250);
     }
 
     if ('IntersectionObserver' in window) {
@@ -1414,10 +1455,14 @@
 
     let dragging = false;
 
+    if (handle) {
+      handle.addEventListener('pointerenter', cancelHint, { passive: true });
+    }
+    sliderEl.addEventListener('touchstart', cancelHint, { passive: true });
+
     sliderEl.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
-      hintCancelled = true;
-      if (hintTimerId) clearTimeout(hintTimerId);
+      cancelHint();
       e.stopPropagation();
       dragging = true;
       sliderEl.classList.add('is-dragging');
