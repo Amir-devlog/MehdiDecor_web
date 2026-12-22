@@ -220,28 +220,53 @@
     const tabsEl = document.getElementById('home-ba-tabs');
     if (!slider || !tabsEl || typeof initBeforeAfterSlider !== 'function') return;
 
-    const baProjects = PORTFOLIO_PROJECTS.filter((p) => p.beforeAfter).slice(0, 3);
+    const HOME_BA_IDS = [
+      'kitchen-black-white-thermowall-before',
+      'tvwall-white-black-led-before',
+      'kitchen-gray-white-marble',
+    ];
+    const baProjects = HOME_BA_IDS
+      .map((id) => PORTFOLIO_PROJECTS.find((p) => p.id === id))
+      .filter((p) => p?.beforeAfter);
     if (!baProjects.length) return;
 
     const afterImg = document.getElementById('home-ba-after');
     const beforeImg = document.getElementById('home-ba-before');
+    const beforeLabelEl = slider.querySelector('.ba-label--before');
+    const afterLabelEl = slider.querySelector('.ba-label--after');
     const titleEl = document.getElementById('home-ba-title');
     const specsEl = document.getElementById('home-ba-specs');
 
     initBeforeAfterSlider(slider);
 
+    function syncShowcasePortrait(project) {
+      if (afterImg && afterImg.complete && afterImg.naturalWidth > 0 && afterImg.naturalHeight > 0) {
+        slider.classList.toggle('is-portrait', afterImg.naturalHeight > afterImg.naturalWidth);
+      } else {
+        slider.classList.toggle('is-portrait', project?.orientation === 'portrait');
+      }
+    }
+
     function selectProject(projectId) {
       const project = baProjects.find((p) => p.id === projectId) || baProjects[0];
       if (!project?.beforeAfter) return;
 
+      slider.classList.toggle('is-portrait', project.orientation === 'portrait');
+
       if (afterImg) {
+        afterImg.onload = () => syncShowcasePortrait(project);
         afterImg.src = project.beforeAfter.after;
         afterImg.alt = `${project.title} — بعد از اجرا`;
+        if (afterImg.complete && afterImg.naturalWidth > 0) {
+          syncShowcasePortrait(project);
+        }
       }
       if (beforeImg) {
         beforeImg.src = project.beforeAfter.before;
         beforeImg.alt = `${project.title} — قبل از اجرا`;
       }
+      if (beforeLabelEl) beforeLabelEl.textContent = project.beforeAfter.beforeLabel || 'قبل از اجرا';
+      if (afterLabelEl) afterLabelEl.textContent = project.beforeAfter.afterLabel || 'بعد از اجرا';
       if (titleEl) titleEl.textContent = project.title.replace(' (قبل و بعد)', '');
       if (specsEl) specsEl.textContent = `${project.materialLabel} · ${project.dimensions}`;
 
@@ -254,6 +279,12 @@
       slider.setSliderPosition?.(50);
     }
 
+    const HOME_BA_LABELS = {
+      'kitchen-black-white-thermowall-before': 'کابینت هایگلاس و ترمووال',
+      'tvwall-white-black-led-before': 'تی‌وی وال هایگلاس و ترمووال',
+      'kitchen-gray-white-marble': 'کابینت MDF مدرن',
+    };
+
     tabsEl.innerHTML = baProjects
       .map(
         (p, idx) => `
@@ -264,7 +295,7 @@
           aria-selected="${idx === 0 ? 'true' : 'false'}"
           data-project-id="${p.id}"
         >
-          ${p.materialLabel}
+          ${HOME_BA_LABELS[p.id] || p.materialLabel}
         </button>
       `
       )

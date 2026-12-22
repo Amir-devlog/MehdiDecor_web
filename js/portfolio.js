@@ -327,14 +327,64 @@
     const sideThumbs = project.images.slice(0, 3);
     const extraCount = project.images.length - 3;
     const isPortrait = project.orientation === 'portrait';
+    const isPortraitDiptych =
+      isPortrait &&
+      project.images.length >= 2 &&
+      project.images[0]?.type !== 'video' &&
+      project.images[1]?.type !== 'video';
+    const isPortraitSingle = isPortrait && !isPortraitDiptych;
+    const hideSideThumbs =
+      project.images.length === 1 || (isPortraitDiptych && project.images.length === 2);
     const altText =
       cover.caption && cover.caption !== project.title
         ? `${project.title} — ${cover.caption}`
         : project.title;
 
-    return `
-      <article class="editorial-project-row" data-project-id="${project.id}" data-active-slide="0">
-        <div class="editorial-media-showcase">
+    const rowClasses = [
+      'editorial-project-row',
+      isPortraitDiptych ? 'is-portrait-diptych' : '',
+      isPortraitSingle ? 'is-portrait-single' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    const secondSlide = project.images[1];
+    const secondAlt =
+      secondSlide?.caption && secondSlide.caption !== project.title
+        ? `${project.title} — ${secondSlide.caption}`
+        : project.title;
+
+    const mainMediaHtml = isPortraitDiptych
+      ? `
+          <div
+            class="editorial-main-media is-portrait is-portrait-diptych"
+            role="button"
+            tabindex="0"
+            aria-label="باز کردن آلبوم کامل ${project.title}"
+          >
+            <div class="editorial-diptych-frame">
+              <img
+                class="editorial-main-img"
+                src="${cover.src}"
+                alt="${altText}"
+                loading="lazy"
+                decoding="async"
+                width="600"
+                height="800"
+              />
+            </div>
+            <div class="editorial-diptych-frame">
+              <img
+                src="${secondSlide.src}"
+                alt="${secondAlt}"
+                loading="lazy"
+                decoding="async"
+                width="600"
+                height="800"
+              />
+            </div>
+          </div>`
+      : `
           <div
             class="editorial-main-media ${isPortrait ? 'is-portrait' : ''}"
             role="button"
@@ -350,9 +400,17 @@
               width="800"
               height="${isPortrait ? 1000 : 600}"
             />
-          </div>
+          </div>`;
 
-          <div class="editorial-side-thumbs" role="group" aria-label="پیش‌نمایش زاویه‌های ${project.title}">
+    return `
+      <article class="${rowClasses}" data-project-id="${project.id}" data-active-slide="0">
+        <div class="editorial-media-showcase ${hideSideThumbs ? 'is-single-photo' : ''}">
+          ${mainMediaHtml}
+
+          ${
+            hideSideThumbs
+              ? ''
+              : `<div class="editorial-side-thumbs" role="group" aria-label="پیش‌نمایش زاویه‌های ${project.title}">
             ${sideThumbs
               .map((img, idx) => {
                 const isVideo = img.type === 'video';
@@ -373,7 +431,8 @@
                 `;
               })
               .join('')}
-          </div>
+          </div>`
+          }
         </div>
 
         <div class="editorial-info-panel">
@@ -388,7 +447,7 @@
           <div class="project-specs">
             <span class="spec-chip">${project.dimensions}</span>
             <span class="spec-chip">مغزی: ${project.core.split('(')[0].trim()}</span>
-            <span class="spec-chip">روکش: ${project.finish.split('+')[0].trim()}</span>
+            <span class="spec-chip">رنگ: ${project.finish.split('+')[0].trim()}</span>
           </div>
 
           <p class="editorial-summary">${project.summary}</p>
@@ -586,6 +645,7 @@
       const baModeBtn = document.getElementById('modal-mode-ba');
       const galleryModeBtn = document.getElementById('modal-mode-gallery');
       const imgEl = document.getElementById('modal-img');
+      const dialogEl = modalBackdrop?.querySelector('.modal-dialog');
       const videoEl = document.getElementById('modal-video');
       const fullscreenBtn = document.getElementById('modal-fullscreen-btn');
       const prevBtn = document.getElementById('modal-prev-btn');
@@ -604,6 +664,7 @@
 
       if (isBeforeAfterMode) {
         if (imgEl) imgEl.hidden = true;
+        if (dialogEl) dialogEl.classList.remove('is-portrait');
         if (videoEl) {
           videoEl.pause();
           videoEl.hidden = true;
@@ -661,14 +722,23 @@
       const slide = slides[activeSlideIndex] || slides[0];
 
       const imgEl = document.getElementById('modal-img');
+      const dialogEl = modalBackdrop?.querySelector('.modal-dialog');
       const videoEl = document.getElementById('modal-video');
       const fullscreenBtn = document.getElementById('modal-fullscreen-btn');
       const counterEl = document.getElementById('modal-photo-counter');
       const captionEl = document.getElementById('modal-caption');
       const thumbsEl = document.getElementById('modal-thumbs');
 
+      const syncModalPortrait = () => {
+        if (!dialogEl || !imgEl || imgEl.hidden) return;
+        if (imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0) {
+          dialogEl.classList.toggle('is-portrait', imgEl.naturalHeight > imgEl.naturalWidth);
+        }
+      };
+
       if (slide.type === 'video' && videoEl) {
         if (imgEl) imgEl.hidden = true;
+        if (dialogEl) dialogEl.classList.remove('is-portrait');
         if (fullscreenBtn) fullscreenBtn.hidden = true;
         videoEl.hidden = false;
         if (videoEl.getAttribute('src') !== slide.src) {
@@ -683,9 +753,15 @@
         if (fullscreenBtn) fullscreenBtn.hidden = false;
         if (imgEl) {
           imgEl.hidden = false;
+          imgEl.onload = syncModalPortrait;
           if (imgEl.getAttribute('src') !== slide.src) {
             animateImageSwap(imgEl);
             imgEl.src = slide.src;
+          } else {
+            syncModalPortrait();
+          }
+          if (imgEl.complete && imgEl.naturalWidth > 0) {
+            syncModalPortrait();
           }
           imgEl.alt = slide.caption || activeProject.title;
         }
@@ -730,6 +806,10 @@
         lightboxBaStage.hidden = false;
         if (lightboxBaAfter) lightboxBaAfter.src = activeProject.beforeAfter.after;
         if (lightboxBaBefore) lightboxBaBefore.src = activeProject.beforeAfter.before;
+        const lbBeforeLabel = lightboxBaStage.querySelector('.ba-label--before');
+        const lbAfterLabel = lightboxBaStage.querySelector('.ba-label--after');
+        if (lbBeforeLabel) lbBeforeLabel.textContent = activeProject.beforeAfter.beforeLabel || 'قبل از اجرا';
+        if (lbAfterLabel) lbAfterLabel.textContent = activeProject.beforeAfter.afterLabel || 'بعد از اجرا';
         initBeforeAfterSlider(lightboxBaStage);
         lightboxBaStage.setSliderPosition?.(50);
         if (lightboxCaption) lightboxCaption.textContent = 'مقایسه قبل و بعد از اجرا (دستگیره را بکشید)';
@@ -844,6 +924,10 @@
         modeBar.hidden = false;
         if (baAfterImg) baAfterImg.src = project.beforeAfter.after;
         if (baBeforeImg) baBeforeImg.src = project.beforeAfter.before;
+        const modalBeforeLabel = baStage.querySelector('.ba-label--before');
+        const modalAfterLabel = baStage.querySelector('.ba-label--after');
+        if (modalBeforeLabel) modalBeforeLabel.textContent = project.beforeAfter.beforeLabel || 'قبل از اجرا';
+        if (modalAfterLabel) modalAfterLabel.textContent = project.beforeAfter.afterLabel || 'بعد از اجرا';
       } else {
         if (modeBar) modeBar.hidden = true;
         if (baStage) baStage.hidden = true;
@@ -853,7 +937,7 @@
 
       const summaryText =
         `سلام، درباره پروژه «${project.title}» (${project.spaceLabel} - ${project.dimensions}) از سایت ${SITE_CONFIG.brandName} مشاوره و استعلام می‌خواستم.\n` +
-        `مغزی: ${project.core}\nروکش: ${project.finish}`;
+        `مغزی: ${project.core}\nرنگ: ${project.finish}`;
 
       const modalPickerEl = document.getElementById('modal-channel-picker');
       const modalFeedback = document.getElementById('modal-copy-feedback');
