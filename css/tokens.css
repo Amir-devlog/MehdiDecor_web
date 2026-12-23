@@ -4,6 +4,8 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark light;
+
   /* Surfaces (Light Mode — Stone White + Soft Sage Mist) */
   --bg-canvas: #f7f8f6;
   --bg-surface: #edf1ee;
@@ -79,8 +81,14 @@
   --duration-slow: 480ms;
 }
 
+/* Light Mode ([data-theme="light"] — prevent Force Dark auto-inversion) */
+[data-theme='light'] {
+  color-scheme: only light;
+}
+
 /* Dark Mode ([data-theme="dark"] — Warm Architectural Charcoal / Dark Espresso) */
 [data-theme='dark'] {
+  color-scheme: only dark;
   --bg-canvas: #161412;
   --bg-surface: #1b1916;
   --bg-surface-alt: #24211d;

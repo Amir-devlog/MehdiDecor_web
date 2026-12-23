@@ -456,6 +456,10 @@
       if (themeMeta) {
         themeMeta.setAttribute('content', isDark ? '#161412' : '#f7f8f6');
       }
+      const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+      if (colorSchemeMeta) {
+        colorSchemeMeta.setAttribute('content', isDark ? 'only dark' : 'only light');
+      }
       toggleBtn.setAttribute('aria-pressed', String(isDark));
       toggleBtn.setAttribute(
         'aria-label',

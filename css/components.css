@@ -934,7 +934,9 @@
 }
 
 [data-theme='dark'] .brand-logo {
-  background-color: rgba(244, 241, 234, 0.94);
+  color-scheme: only light;
+  background-color: #f8f7f4;
+  background-image: linear-gradient(180deg, #f8f7f4 0%, #f8f7f4 100%);
   padding: 0.28rem 0.6rem;
   border-radius: var(--radius-sm);
   height: 34px;
