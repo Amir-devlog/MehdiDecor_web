@@ -32,7 +32,7 @@ const SITE_CONFIG = {
   workshopAddress: 'گیلان، رشت، منطقه ۴ (کارگاه دکوراسیون چوبی مهدی)',
   workingHours: 'شنبه تا پنجشنبه، ۸:۰۰ تا ۲۰:۰۰ (جمعه‌ها تعطیل)',
   baladUrl: 'https://balad.ir/p/6KZZqapa1000LD',
-  email: 'info@mehdidecoration.example',
+  email: 'info@mehdidecor.ir',
 };
 
 const PORTFOLIO_PROJECTS = [

@@ -511,7 +511,7 @@
   height: 112px;
   border-radius: 6px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-  transition: all var(--duration-base) var(--ease-out);
+  transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
 }
 
 .hw-handle-profile {
@@ -520,7 +520,7 @@
   inset-inline: 0;
   height: 14px;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-  transition: all var(--duration-base) var(--ease-out);
+  transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
 }
 
 .hw-touch-indicator {

@@ -4,6 +4,24 @@
 
 ---
 
+## [۱۴۰۵-۱۰-۰۲ / 2026-12-23] — بازتولید آیکون‌های باکیفیت PWA، رفع باگ‌های کش، CLS و پاک‌سازی فایل‌های یتیم
+
+### اضافه‌شده (Added)
+- تولید آیکون‌های شفاف و بدون افت کیفیت با `Pillow` (`LANCZOS`) از مونوگرام `M` برای PWA و مرورگرها: `icon-512.png`، `icon-192.png`، `icon-maskable-512.png` و `icon-maskable-192.png` (با حاشیه امن `#F8F7F4` برای برش دایره‌ای اندروید)، `apple-touch-icon.png` (`180×180`)، `favicon-32x32.png`، `favicon-48.png` و `favicon.ico` چنداندازه
+
+### تغییریافته (Changed)
+- به‌روزرسانی `manifest.webmanifest` با ورودی‌های مجزای `"any"` و `"maskable"`، نسخه کش `?v=20261222` و هماهنگ‌سازی `"background_color": "#F8F7F4"` با پس‌زمینه آیکون‌ها
+- اصلاح لینک‌های `<link rel="icon">`، `<link rel="apple-touch-icon">` و `manifest.webmanifest?v=20261222` در هر ۴ صفحه HTML
+- همگام‌سازی نسخه `js/portfolio.js?v=20261222` در `materials.html` و `hardware.html` و ارتقای `CACHE_NAME` در `sw.js` به `mehdi-decor-v3`
+- افزودن ابعاد دقیق `width` و `height` به تصاویر اسلایدر قبل‌وبعد و برش متریال در `index.html` برای جلوگیری از CLS
+- هماهنگ‌سازی `meta[name="theme-color"]` در حالت روشن (`#f7f8f6`) و تیره (`#161412`) با توکن‌های `--bg-canvas` و جایگزینی ایمیل نمونه در `js/data.js` با `info@mehdidecor.ir`
+- جایگزینی `transition: all` در `css/hardware.css` با ویژگی‌های صریح (`transform`، `opacity`، `background-color`، `border-color`)
+
+### حذف‌شده (Removed)
+- حذف ۵ تصویر بلااستفاده (`hero-closet.webp`، `kitchen-walnut.webp`، `tv-wall.webp`، `walkin-closet.webp`، `wardrobe-built-in.webp`) و فایل یتیم `assets/images/logo/favicon.png` (حدود `۵۷۱ KB` سبک‌سازی)
+
+---
+
 ## [۱۴۰۵-۱۰-۰۱ / 2026-12-22 (بخش ۲)] — لوگوی شفاف و پولیش فوتر، نرم‌سازی اسلایدر قبل‌وبعد و افکت لغزش لایه گرد روی هیرو
 
 ### اضافه‌شده (Added)

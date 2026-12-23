@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f7f8f6" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
@@ -31,11 +31,12 @@
     />
     <meta name="twitter:image" content="https://mehdidecor.ir/assets/portfolio/kitchen-white-oak-island/01.webp" />
 
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo/icon-192.png" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/logo/favicon-48.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest?v=20261222" />
+    <link rel="icon" href="/favicon.ico?v=20261222" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo/favicon-32x32.png?v=20261222" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/logo/favicon-48.png?v=20261222" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo/icon-192.png?v=20261222" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo/apple-touch-icon.png?v=20261222" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,7 +54,7 @@
         var theme = t === 'dark' ? 'dark' : 'light';
         document.documentElement.dataset.theme = theme;
         var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute('content', theme === 'dark' ? '#171513' : '#ffffff');
+        if (m) m.setAttribute('content', theme === 'dark' ? '#161412' : '#f7f8f6');
       } catch (e) {
         document.documentElement.dataset.theme = 'light';
       }
@@ -367,9 +368,9 @@
 
           <div class="ba-showcase-card" data-reveal>
             <div id="home-ba-slider" class="ba-slider ba-slider--showcase" data-ba-slider>
-              <img id="home-ba-after" class="ba-img ba-img--after" src="assets/portfolio/kitchen-cashmere-wood-before/01.webp" alt="بعد از اجرا" />
+              <img id="home-ba-after" class="ba-img ba-img--after" src="assets/portfolio/kitchen-cashmere-wood-before/01.webp" alt="بعد از اجرا" width="2336" height="1752" />
               <div class="ba-before-layer">
-                <img id="home-ba-before" class="ba-img ba-img--before" src="assets/portfolio/kitchen-cashmere-wood-before/02.webp" alt="قبل از اجرا" />
+                <img id="home-ba-before" class="ba-img ba-img--before" src="assets/portfolio/kitchen-cashmere-wood-before/02.webp" alt="قبل از اجرا" width="1802" height="2400" />
               </div>
               <span class="ba-label ba-label--after">بعد از اجرا</span>
               <span class="ba-label ba-label--before">قبل از اجرا</span>
@@ -439,6 +440,8 @@
                     id="home-mat-img"
                     src="assets/images/materials/cutaway-melamine.webp"
                     alt="برش عرضی ورق ملامینه"
+                    width="1376"
+                    height="768"
                     loading="lazy"
                   />
                 </div>

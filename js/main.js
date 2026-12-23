@@ -454,7 +454,7 @@
       document.documentElement.dataset.theme = theme;
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta) {
-        themeMeta.setAttribute('content', isDark ? '#171513' : '#ffffff');
+        themeMeta.setAttribute('content', isDark ? '#161412' : '#f7f8f6');
       }
       toggleBtn.setAttribute('aria-pressed', String(isDark));
       toggleBtn.setAttribute(
