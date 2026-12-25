@@ -3,29 +3,32 @@
    ========================================================================== */
 
 (() => {
-  const { SITE_CONFIG, PORTFOLIO_PROJECTS } = window.MehdiApp.data;
+  const {
+    SITE_CONFIG,
+    buildWhatsAppUrl,
+    buildCallUrl,
+    setupChannelPicker,
+  } = window.MehdiApp.shared;
+  const { PORTFOLIO_PROJECTS = [] } = window.MehdiApp.data || {};
   const {
     initPortfolio,
-    initFinishes,
     renderProjectCard,
     renderArchivePeekCard,
     prioritizeLandscapeFirst,
     initBeforeAfterSlider,
-    buildWhatsAppUrl,
-    buildCallUrl,
-    setupChannelPicker,
-  } = window.MehdiApp.portfolio;
+  } = window.MehdiApp.portfolio || {};
   const { initMaterialsGuide } = window.MehdiApp.materials || {};
 
   document.addEventListener('DOMContentLoaded', () => {
     initScrollHeader();
     initThemeToggle();
     initMobileNav();
-    initPortfolio();
+    if (typeof initPortfolio === 'function') {
+      initPortfolio();
+    }
     initHomePortfolioFilter();
     initHomeBeforeAfterShowcase();
     initHomeMaterialShowcase();
-    initFinishes();
     if (typeof initMaterialsGuide === 'function') {
       initMaterialsGuide();
     }

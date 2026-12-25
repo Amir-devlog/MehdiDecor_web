@@ -1860,33 +1860,38 @@
   pointer-events: auto;
 }
 
-/* Mobile Nav Drawer (Smooth Slide-Down + Fade) */
+/* Mobile Nav Drawer (GPU-composited Slide-Down + Fade, zero layout shift) */
 .mobile-nav {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  z-index: 45;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  padding: 0 var(--gutter);
-  max-height: 0;
-  overflow: hidden;
+  padding: 0.75rem var(--gutter) 1.25rem;
   opacity: 0;
-  transform: translateY(-8px);
+  visibility: hidden;
+  transform: translateY(-10px);
   pointer-events: none;
-  border-top: 1px solid transparent;
+  border-top: 1px solid var(--border-subtle);
   background-color: var(--bg-canvas);
+  box-shadow: var(--shadow-md);
   transition:
-    max-height 320ms cubic-bezier(0.16, 1, 0.3, 1),
     opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
-    padding 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    visibility 0s linear 260ms;
 }
 
 .mobile-nav.is-open {
-  max-height: 360px;
-  padding: 0.75rem var(--gutter) 1.25rem;
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
   pointer-events: auto;
-  border-top-color: var(--border-subtle);
+  transition:
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
 }
 
 .mobile-nav a {
@@ -1990,6 +1995,7 @@
   z-index: 0;
   width: 100%;
   min-height: clamp(540px, 78vh, 760px);
+  min-height: clamp(540px, 78svh, 760px);
   display: flex;
   align-items: center;
   padding-block: clamp(3rem, 6vw, 4.5rem);
@@ -3640,16 +3646,7 @@
   transform: scale(0.985);
 }
 
-.modal-stage-video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background-color: #0b0e0c;
-  display: block;
-}
-
 .modal-stage img[hidden],
-.modal-stage-video[hidden],
 .modal-fullscreen-btn[hidden],
 .modal-nav-btn[hidden],
 .modal-photo-counter[hidden],
@@ -3700,17 +3697,6 @@
     background-color: var(--accent-walnut);
     transform: scale(1.06);
   }
-}
-
-.modal-thumb-play {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background-color: rgba(17, 22, 19, 0.42);
-  color: #ffffff;
-  font-size: 0.85rem;
-  pointer-events: none;
 }
 
 .modal-nav-btn {
@@ -4216,18 +4202,22 @@
 }
 
 .modal-spec-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
 }
 
 .modal-spec-row span:first-child {
   color: var(--text-muted);
+  text-align: right;
+  line-height: 1.65;
 }
 
 .modal-spec-row strong {
   color: var(--text-primary);
-  text-align: end;
+  text-align: right;
+  line-height: 1.65;
 }
 
 /* Consultation & Contact Section */

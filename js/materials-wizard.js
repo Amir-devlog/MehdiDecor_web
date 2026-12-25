@@ -3,13 +3,122 @@
    ========================================================================== */
 
 (() => {
-  const { CUTAWAY_BOARDS, COMPARISON_ROWS, SITE_CONFIG } = window.MehdiApp.data;
-  const { setupChannelPicker } = window.MehdiApp.portfolio;
+  const { CUTAWAY_BOARDS, COMPARISON_ROWS, FINISH_SWATCHES } = window.MehdiApp.materialsData;
+  const { SITE_CONFIG, setupChannelPicker, setupBottomSheet } = window.MehdiApp.shared;
 
   function initMaterialsGuide() {
     initCutawayViewer();
     initComparisonTable();
     initMaterialWizard();
+    initFinishes();
+  }
+
+  function initFinishes() {
+    const swatchGrid = document.getElementById('swatch-grid');
+    if (!swatchGrid) return;
+
+    const previewColor = document.getElementById('preview-swatch-color');
+    const swatchSheetBackdrop = document.getElementById('swatch-sheet-backdrop');
+    const swatchSheetEl = document.getElementById('swatch-sheet');
+    const swatchSheetClose = document.getElementById('swatch-sheet-close');
+    const sheetSwatchColor = document.getElementById('sheet-swatch-color');
+    const sheetSwatchImgWrap = document.getElementById('sheet-swatch-img-wrap');
+    const sheetPrevBtn = document.getElementById('sheet-swatch-prev');
+    const sheetNextBtn = document.getElementById('sheet-swatch-next');
+    const isMobileMedia = window.matchMedia('(max-width: 768px)');
+    let activeSwatchIndex = 0;
+
+    const swatchSheet = setupBottomSheet({
+      backdropEl: swatchSheetBackdrop,
+      sheetEl: swatchSheetEl,
+      closeBtnEl: swatchSheetClose,
+    });
+
+    function selectSwatch(swatchId, { openSheet = false } = {}) {
+      const idx = FINISH_SWATCHES.findIndex((s) => s.id === swatchId);
+      activeSwatchIndex = idx >= 0 ? idx : 0;
+      const swatch = FINISH_SWATCHES[activeSwatchIndex];
+
+      swatchGrid.querySelectorAll('.swatch-card').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.swatchId === swatch.id);
+      });
+
+      if (previewColor) {
+        previewColor.style.background = swatch.previewStyle;
+        previewColor.innerHTML = swatch.image
+          ? `<img src="${swatch.image}" alt="${swatch.name}" loading="eager" />`
+          : '';
+      }
+      document.getElementById('preview-swatch-name').textContent = swatch.name;
+      document.getElementById('preview-swatch-type').textContent = swatch.type;
+      document.getElementById('preview-swatch-desc').textContent = swatch.description;
+      document.getElementById('preview-swatch-core').textContent = swatch.corePair;
+      document.getElementById('preview-swatch-best').textContent = swatch.bestFor;
+
+      if (sheetSwatchColor && sheetSwatchImgWrap) {
+        sheetSwatchColor.style.background = swatch.previewStyle;
+        sheetSwatchImgWrap.innerHTML = swatch.image
+          ? `<img src="${swatch.image}" alt="${swatch.name}" loading="eager" />`
+          : '';
+        document.getElementById('sheet-swatch-name').textContent = swatch.name;
+        document.getElementById('sheet-swatch-type').textContent = swatch.type;
+        document.getElementById('sheet-swatch-desc').textContent = swatch.description;
+        document.getElementById('sheet-swatch-core').textContent = swatch.corePair;
+        document.getElementById('sheet-swatch-best').textContent = swatch.bestFor;
+      }
+
+      if (openSheet && isMobileMedia.matches) {
+        swatchSheet?.open();
+      }
+    }
+
+    swatchGrid.innerHTML = FINISH_SWATCHES.map(
+      (s, index) => `
+      <button type="button" class="swatch-card ${index === 0 ? 'is-active' : ''}" data-swatch-id="${s.id}">
+        <span class="swatch-sample" style="background: ${s.previewStyle};">
+          ${s.image ? `<img src="${s.image}" alt="${s.name}" loading="lazy" />` : ''}
+        </span>
+        <span class="swatch-name">${s.name}</span>
+        <span class="swatch-type">${s.type}</span>
+      </button>
+    `
+    ).join('');
+
+    swatchGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.swatch-card');
+      if (btn) selectSwatch(btn.dataset.swatchId, { openSheet: true });
+    });
+
+    sheetPrevBtn?.addEventListener('click', () => {
+      const total = FINISH_SWATCHES.length;
+      const nextIdx = (activeSwatchIndex - 1 + total) % total;
+      selectSwatch(FINISH_SWATCHES[nextIdx].id, { openSheet: false });
+    });
+
+    sheetNextBtn?.addEventListener('click', () => {
+      const total = FINISH_SWATCHES.length;
+      const nextIdx = (activeSwatchIndex + 1) % total;
+      selectSwatch(FINISH_SWATCHES[nextIdx].id, { openSheet: false });
+    });
+
+    if (previewColor && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      previewColor.addEventListener('mousemove', (e) => {
+        const rect = previewColor.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        const rotateY = ((nx - 0.5) * 10).toFixed(2);
+        const rotateX = ((0.5 - ny) * 10).toFixed(2);
+        previewColor.classList.add('is-tilting');
+        previewColor.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+      });
+
+      previewColor.addEventListener('mouseleave', () => {
+        previewColor.classList.remove('is-tilting');
+        previewColor.style.transform = '';
+      });
+    }
+
+    selectSwatch(FINISH_SWATCHES[0].id);
   }
 
   function initCutawayViewer() {

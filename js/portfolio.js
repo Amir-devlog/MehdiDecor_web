@@ -3,250 +3,18 @@
    ========================================================================== */
 
 (() => {
-  const { PORTFOLIO_PROJECTS, FINISH_SWATCHES, SITE_CONFIG } = window.MehdiApp.data;
+  const { PORTFOLIO_PROJECTS } = window.MehdiApp.data;
+  const {
+    SITE_CONFIG,
+    toPersianDigits,
+    setupBottomSheet,
+    buildWhatsAppUrl,
+    buildCallUrl,
+    setupChannelPicker,
+  } = window.MehdiApp.shared;
 
   // تعداد پروژه‌های نمایشی در هر مرحله در صفحه نمونه‌کارها (برای دکمه «نمایش پروژه‌های بیشتر»)
   const PROJECTS_PER_PAGE = 6;
-
-  function toPersianDigits(num) {
-    return String(num).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
-  }
-
-  function getFocusableElements(container) {
-    if (!container) return [];
-    return Array.from(
-      container.querySelectorAll(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      )
-    ).filter((el) => !el.hasAttribute('hidden') && el.offsetParent !== null);
-  }
-
-  function trapFocus(container, e) {
-    if (e.key !== 'Tab') return;
-    const focusables = getFocusableElements(container);
-    if (!focusables.length) return;
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (e.shiftKey) {
-      if (document.activeElement === first || !container.contains(document.activeElement)) {
-        e.preventDefault();
-        last.focus();
-      }
-    } else if (document.activeElement === last || !container.contains(document.activeElement)) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
-
-  function setupBottomSheet({ backdropEl, sheetEl, closeBtnEl, onOpen, onClose }) {
-    if (!backdropEl || !sheetEl) return null;
-    let savedScrollY = 0;
-    let isOpen = false;
-    let lastTriggerEl = null;
-
-    function open() {
-      if (isOpen) return;
-      isOpen = true;
-      lastTriggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      savedScrollY = window.scrollY || window.pageYOffset || 0;
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${savedScrollY}px`;
-      document.body.style.width = '100%';
-      backdropEl.classList.add('is-open');
-      backdropEl.setAttribute('aria-hidden', 'false');
-      onOpen?.();
-      (closeBtnEl || getFocusableElements(sheetEl)[0])?.focus({ preventScroll: true });
-    }
-
-    function close() {
-      if (!isOpen) return;
-      isOpen = false;
-      backdropEl.classList.remove('is-open');
-      backdropEl.setAttribute('aria-hidden', 'true');
-      sheetEl.style.transform = '';
-      backdropEl.style.opacity = '';
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.width = '';
-      window.scrollTo(0, savedScrollY);
-      onClose?.();
-      if (lastTriggerEl && document.contains(lastTriggerEl)) {
-        lastTriggerEl.focus({ preventScroll: true });
-      }
-      lastTriggerEl = null;
-    }
-
-    closeBtnEl?.addEventListener('click', close);
-    backdropEl.addEventListener('click', (e) => {
-      if (e.target === backdropEl) close();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (!isOpen) return;
-      if (e.key === 'Escape') {
-        close();
-      } else {
-        trapFocus(sheetEl, e);
-      }
-    });
-
-    // Swipe-down-to-close with 1:1 tracking
-    let startY = 0;
-    let currentDy = 0;
-    let startTime = 0;
-    let dragging = false;
-
-    const scrollBody = sheetEl.querySelector('.bottom-sheet-body, .filter-group-inner');
-
-    sheetEl.addEventListener(
-      'touchstart',
-      (e) => {
-        if (!isOpen || e.touches.length !== 1) return;
-        const fromHandle = e.target.closest('.bottom-sheet-handle-area, .bottom-sheet-header');
-        const atTopOfBody = !scrollBody || scrollBody.scrollTop <= 0;
-        if (!fromHandle && !atTopOfBody) return;
-        startY = e.touches[0].clientY;
-        currentDy = 0;
-        startTime = Date.now();
-        dragging = true;
-      },
-      { passive: true }
-    );
-
-    sheetEl.addEventListener(
-      'touchmove',
-      (e) => {
-        if (!dragging || !e.touches.length) return;
-        const dy = e.touches[0].clientY - startY;
-        if (dy <= 0) {
-          currentDy = 0;
-          sheetEl.classList.remove('is-swiping');
-          sheetEl.style.transform = '';
-          backdropEl.style.opacity = '';
-          return;
-        }
-        currentDy = dy;
-        sheetEl.classList.add('is-swiping');
-        sheetEl.style.transform = `translateY(${dy}px)`;
-        const progress = Math.min(1, dy / 320);
-        backdropEl.style.opacity = String(Math.max(0.15, 1 - progress * 0.85));
-      },
-      { passive: true }
-    );
-
-    sheetEl.addEventListener(
-      'touchend',
-      () => {
-        if (!dragging) return;
-        dragging = false;
-        sheetEl.classList.remove('is-swiping');
-        const elapsed = Math.max(1, Date.now() - startTime);
-        const velocity = currentDy / elapsed;
-        if (currentDy > 90 || velocity > 0.45) {
-          close();
-        } else {
-          sheetEl.style.transform = '';
-          backdropEl.style.opacity = '';
-        }
-        currentDy = 0;
-      },
-      { passive: true }
-    );
-
-    return { open, close, isOpen: () => isOpen };
-  }
-
-  function buildWhatsAppUrl(message) {
-    const cleanPhone = SITE_CONFIG.whatsappPhone.replace(/\D/g, '');
-    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
-  }
-
-  function buildCallUrl() {
-    const cleanPhone = SITE_CONFIG.phoneNumber.replace(/\s+/g, '');
-    return `tel:${cleanPhone}`;
-  }
-
-  async function copyQuietly(text) {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand('copy');
-      ta.remove();
-      return ok;
-    } catch {
-      return false;
-    }
-  }
-
-  const CHANNEL_LABELS = {
-    whatsapp: 'ارسال درخواست در واتساپ',
-    bale: 'ارسال درخواست در بله',
-    rubika: 'ارسال درخواست در روبیکا',
-  };
-
-  function setupChannelPicker({ rootEl, getMessage, feedbackEl, validateFn, onChannelChange }) {
-    if (!rootEl) return;
-    let selectedChannel = 'whatsapp';
-    const buttons = rootEl.querySelectorAll('.segmented-btn');
-    const submitBtn = rootEl.querySelector('.channel-submit-btn');
-    const submitTextEl = submitBtn?.querySelector('.channel-submit-text');
-
-    function updateLabel() {
-      const label = CHANNEL_LABELS[selectedChannel] || CHANNEL_LABELS.whatsapp;
-      if (submitTextEl) {
-        submitTextEl.textContent = label;
-      } else if (submitBtn) {
-        submitBtn.textContent = label;
-      }
-      if (typeof onChannelChange === 'function') {
-        onChannelChange(selectedChannel);
-      }
-    }
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedChannel = btn.dataset.channel || 'whatsapp';
-        buttons.forEach((b) => {
-          const isCurrent = b === btn;
-          b.classList.toggle('is-active', isCurrent);
-          b.setAttribute('aria-pressed', String(isCurrent));
-        });
-        updateLabel();
-        if (feedbackEl) feedbackEl.textContent = '';
-      });
-    });
-
-    async function dispatchChannel() {
-      if (validateFn && !validateFn()) return;
-      const msg = getMessage();
-
-      if (selectedChannel === 'whatsapp') {
-        window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
-      } else if (selectedChannel === 'bale' || selectedChannel === 'rubika') {
-        await copyQuietly(msg);
-        if (feedbackEl) {
-          feedbackEl.textContent = 'متن درخواست آماده شد؛ در صفحه چت فقط Paste کنید.';
-        }
-        const targetUrl = selectedChannel === 'bale' ? SITE_CONFIG.baleUrl : SITE_CONFIG.rubikaUrl;
-        window.open(targetUrl, '_blank', 'noopener,noreferrer');
-      }
-    }
-
-    if (submitBtn && submitBtn.type !== 'submit') {
-      submitBtn.addEventListener('click', dispatchChannel);
-    }
-
-    updateLabel();
-    return { dispatchChannel };
-  }
 
   function prioritizeLandscapeFirst(items) {
     const firstLandscapeIdx = items.findIndex((p) => p.orientation !== 'portrait');
@@ -375,8 +143,7 @@
       caption: view.title,
     };
     const photoCount = toPersianDigits(view.images.length);
-    const hasVideo = view.images.some((item) => item.type === 'video');
-    const mediaBadge = hasVideo ? `${photoCount} فایل (همراه با ویدیو)` : `${photoCount} تصویر`;
+    const mediaBadge = `${photoCount} تصویر`;
     const sideThumbs = view.indexedImages.slice(0, 3);
     const extraCount = view.images.length - 3;
     const isPortrait = cover.orientation
@@ -385,9 +152,7 @@
     const isPortraitDiptych =
       !project.isFullUnit &&
       isPortrait &&
-      view.images.length >= 2 &&
-      view.images[0]?.type !== 'video' &&
-      view.images[1]?.type !== 'video';
+      view.images.length >= 2;
     const isPortraitSingle = isPortrait && !isPortraitDiptych;
     const hideSideThumbs =
       view.images.length === 1 || (isPortraitDiptych && view.images.length === 2);
@@ -472,20 +237,17 @@
             ${sideThumbs
               .map((img, idx) => {
                 const origIdx = img._origIdx ?? idx;
-                const isVideo = img.type === 'video';
                 const isMoreTile = idx === 2 && extraCount > 0;
-                const openInModal = isMoreTile || isVideo;
-                const thumbSrc = isVideo ? img.poster || cover.src : img.src;
                 return `
                   <button
                     type="button"
                     class="editorial-thumb-btn ${idx === 0 ? 'is-active' : ''}"
                     data-thumb-idx="${origIdx}"
-                    data-open-modal="${openInModal ? 'true' : 'false'}"
-                    aria-label="${isMoreTile ? `مشاهده ${toPersianDigits(extraCount)} مورد بیشتر` : isVideo ? 'پخش ویدیو پروژه' : `نمایش زاویه ${toPersianDigits(idx + 1)}`}"
+                    data-open-modal="${isMoreTile ? 'true' : 'false'}"
+                    aria-label="${isMoreTile ? `مشاهده ${toPersianDigits(extraCount)} مورد بیشتر` : `نمایش زاویه ${toPersianDigits(idx + 1)}`}"
                   >
-                    <img src="${thumbSrc}" alt="${img.caption || view.title}" loading="lazy" decoding="async" width="120" height="90" />
-                    ${isMoreTile ? `<span class="editorial-more-badge">+${toPersianDigits(extraCount)}</span>` : isVideo ? '<span class="modal-thumb-play" aria-hidden="true">▶</span>' : ''}
+                    <img src="${img.src}" alt="${img.caption || view.title}" loading="lazy" decoding="async" width="120" height="90" />
+                    ${isMoreTile ? `<span class="editorial-more-badge">+${toPersianDigits(extraCount)}</span>` : ''}
                   </button>
                 `;
               })
@@ -785,7 +547,6 @@
       const imgEl = document.getElementById('modal-img');
       const bgEl = document.getElementById('modal-stage-bg');
       const dialogEl = modalBackdrop?.querySelector('.modal-dialog');
-      const videoEl = document.getElementById('modal-video');
       const fullscreenBtn = document.getElementById('modal-fullscreen-btn');
       const prevBtn = document.getElementById('modal-prev-btn');
       const nextBtn = document.getElementById('modal-next-btn');
@@ -806,10 +567,6 @@
         if (bgEl) bgEl.hidden = true;
         if (imgEl) imgEl.hidden = true;
         if (dialogEl) dialogEl.classList.remove('is-portrait');
-        if (videoEl) {
-          videoEl.pause();
-          videoEl.hidden = true;
-        }
         if (fullscreenBtn) fullscreenBtn.hidden = false;
         if (prevBtn) prevBtn.hidden = true;
         if (nextBtn) nextBtn.hidden = true;
@@ -838,7 +595,7 @@
       const total = slides.length;
       [ (index + 1) % total, (index - 1 + total) % total ].forEach((idx) => {
         const item = slides[idx];
-        const url = item?.type === 'video' ? item.poster : item?.src;
+        const url = item?.src;
         if (url && !preloadedUrls.has(url)) {
           preloadedUrls.add(url);
           const pre = new Image();
@@ -875,7 +632,6 @@
       const dialogEl = modalBackdrop?.querySelector('.modal-dialog');
       if (dialogEl) dialogEl.scrollTop = 0;
       if (modalBackdrop) modalBackdrop.scrollTop = 0;
-      const videoEl = document.getElementById('modal-video');
       const fullscreenBtn = document.getElementById('modal-fullscreen-btn');
       const counterEl = document.getElementById('modal-photo-counter');
       const captionEl = document.getElementById('modal-caption');
@@ -888,42 +644,26 @@
         }
       };
 
-      if (slide.type === 'video' && videoEl) {
-        if (bgEl) bgEl.hidden = true;
-        if (imgEl) imgEl.hidden = true;
-        if (dialogEl) dialogEl.classList.remove('is-portrait');
-        if (fullscreenBtn) fullscreenBtn.hidden = true;
-        videoEl.hidden = false;
-        if (videoEl.getAttribute('src') !== slide.src) {
-          videoEl.src = slide.src;
+      if (fullscreenBtn) fullscreenBtn.hidden = false;
+      if (bgEl) {
+        bgEl.hidden = false;
+        if (bgEl.getAttribute('src') !== slide.src) {
+          bgEl.src = slide.src;
         }
-        videoEl.poster = slide.poster || slides[0]?.src || '';
-      } else {
-        if (videoEl) {
-          videoEl.pause();
-          videoEl.hidden = true;
+      }
+      if (imgEl) {
+        imgEl.hidden = false;
+        imgEl.onload = syncModalPortrait;
+        if (imgEl.getAttribute('src') !== slide.src) {
+          animateImageSwap(imgEl);
+          imgEl.src = slide.src;
+        } else {
+          syncModalPortrait();
         }
-        if (fullscreenBtn) fullscreenBtn.hidden = false;
-        if (bgEl) {
-          bgEl.hidden = false;
-          if (bgEl.getAttribute('src') !== slide.src) {
-            bgEl.src = slide.src;
-          }
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          syncModalPortrait();
         }
-        if (imgEl) {
-          imgEl.hidden = false;
-          imgEl.onload = syncModalPortrait;
-          if (imgEl.getAttribute('src') !== slide.src) {
-            animateImageSwap(imgEl);
-            imgEl.src = slide.src;
-          } else {
-            syncModalPortrait();
-          }
-          if (imgEl.complete && imgEl.naturalWidth > 0) {
-            syncModalPortrait();
-          }
-          imgEl.alt = slide.caption || activeProject.title;
-        }
+        imgEl.alt = slide.caption || activeProject.title;
       }
 
       preloadAdjacentSlides(slides, activeSlideIndex);
@@ -1154,8 +894,6 @@
         const visibleSet = new Set(getVisibleSlideIndices(project, activeSectionFilter));
         thumbsEl.innerHTML = project.images
           .map((img, idx) => {
-            const isVideo = img.type === 'video';
-            const thumbSrc = isVideo ? img.poster || project.images[0]?.src : img.src;
             const isHiddenBySection = !visibleSet.has(idx);
             return `
             <button
@@ -1163,10 +901,9 @@
               class="modal-thumb-btn ${idx === activeSlideIndex ? 'is-active' : ''}"
               data-slide-idx="${idx}"
               ${isHiddenBySection ? 'hidden' : ''}
-              aria-label="${isVideo ? `ویدیو ${toPersianDigits(idx + 1)}` : `تصویر ${toPersianDigits(idx + 1)}`}"
+              aria-label="تصویر ${toPersianDigits(idx + 1)}"
             >
-              <img src="${thumbSrc}" alt="${img.caption || project.title}" />
-              ${isVideo ? '<span class="modal-thumb-play" aria-hidden="true">▶</span>' : ''}
+              <img src="${img.src}" alt="${img.caption || project.title}" />
             </button>
           `;
           })
@@ -1218,10 +955,6 @@
     function closeProjectModal() {
       if (!modalBackdrop) return;
       closeLightbox();
-      const videoEl = document.getElementById('modal-video');
-      if (videoEl) {
-        videoEl.pause();
-      }
       modalBackdrop.classList.remove('is-open');
       modalBackdrop.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
@@ -1530,114 +1263,6 @@
     renderProjects();
   }
 
-  function initFinishes() {
-    const swatchGrid = document.getElementById('swatch-grid');
-    if (!swatchGrid) return;
-
-    const previewColor = document.getElementById('preview-swatch-color');
-    const swatchSheetBackdrop = document.getElementById('swatch-sheet-backdrop');
-    const swatchSheetEl = document.getElementById('swatch-sheet');
-    const swatchSheetClose = document.getElementById('swatch-sheet-close');
-    const sheetSwatchColor = document.getElementById('sheet-swatch-color');
-    const sheetSwatchImgWrap = document.getElementById('sheet-swatch-img-wrap');
-    const sheetPrevBtn = document.getElementById('sheet-swatch-prev');
-    const sheetNextBtn = document.getElementById('sheet-swatch-next');
-    const isMobileMedia = window.matchMedia('(max-width: 768px)');
-    let activeSwatchIndex = 0;
-
-    const swatchSheet = setupBottomSheet({
-      backdropEl: swatchSheetBackdrop,
-      sheetEl: swatchSheetEl,
-      closeBtnEl: swatchSheetClose,
-    });
-
-    function selectSwatch(swatchId, { openSheet = false } = {}) {
-      const idx = FINISH_SWATCHES.findIndex((s) => s.id === swatchId);
-      activeSwatchIndex = idx >= 0 ? idx : 0;
-      const swatch = FINISH_SWATCHES[activeSwatchIndex];
-
-      swatchGrid.querySelectorAll('.swatch-card').forEach((btn) => {
-        btn.classList.toggle('is-active', btn.dataset.swatchId === swatch.id);
-      });
-
-      if (previewColor) {
-        previewColor.style.background = swatch.previewStyle;
-        previewColor.innerHTML = swatch.image
-          ? `<img src="${swatch.image}" alt="${swatch.name}" loading="eager" />`
-          : '';
-      }
-      document.getElementById('preview-swatch-name').textContent = swatch.name;
-      document.getElementById('preview-swatch-type').textContent = swatch.type;
-      document.getElementById('preview-swatch-desc').textContent = swatch.description;
-      document.getElementById('preview-swatch-core').textContent = swatch.corePair;
-      document.getElementById('preview-swatch-best').textContent = swatch.bestFor;
-
-      if (sheetSwatchColor && sheetSwatchImgWrap) {
-        sheetSwatchColor.style.background = swatch.previewStyle;
-        sheetSwatchImgWrap.innerHTML = swatch.image
-          ? `<img src="${swatch.image}" alt="${swatch.name}" loading="eager" />`
-          : '';
-        document.getElementById('sheet-swatch-name').textContent = swatch.name;
-        document.getElementById('sheet-swatch-type').textContent = swatch.type;
-        document.getElementById('sheet-swatch-desc').textContent = swatch.description;
-        document.getElementById('sheet-swatch-core').textContent = swatch.corePair;
-        document.getElementById('sheet-swatch-best').textContent = swatch.bestFor;
-      }
-
-      if (openSheet && isMobileMedia.matches) {
-        swatchSheet?.open();
-      }
-    }
-
-    swatchGrid.innerHTML = FINISH_SWATCHES.map(
-      (s, index) => `
-      <button type="button" class="swatch-card ${index === 0 ? 'is-active' : ''}" data-swatch-id="${s.id}">
-        <span class="swatch-sample" style="background: ${s.previewStyle};">
-          ${s.image ? `<img src="${s.image}" alt="${s.name}" loading="lazy" />` : ''}
-        </span>
-        <span class="swatch-name">${s.name}</span>
-        <span class="swatch-type">${s.type}</span>
-      </button>
-    `
-    ).join('');
-
-    swatchGrid.addEventListener('click', (e) => {
-      const btn = e.target.closest('.swatch-card');
-      if (btn) selectSwatch(btn.dataset.swatchId, { openSheet: true });
-    });
-
-    sheetPrevBtn?.addEventListener('click', () => {
-      const total = FINISH_SWATCHES.length;
-      const nextIdx = (activeSwatchIndex - 1 + total) % total;
-      selectSwatch(FINISH_SWATCHES[nextIdx].id, { openSheet: false });
-    });
-
-    sheetNextBtn?.addEventListener('click', () => {
-      const total = FINISH_SWATCHES.length;
-      const nextIdx = (activeSwatchIndex + 1) % total;
-      selectSwatch(FINISH_SWATCHES[nextIdx].id, { openSheet: false });
-    });
-
-    if (previewColor && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      previewColor.addEventListener('mousemove', (e) => {
-        const rect = previewColor.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width;
-        const ny = (e.clientY - rect.top) / rect.height;
-        const rotateY = ((nx - 0.5) * 10).toFixed(2);
-        const rotateX = ((0.5 - ny) * 10).toFixed(2);
-        previewColor.classList.add('is-tilting');
-        previewColor.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
-      });
-
-      previewColor.addEventListener('mouseleave', () => {
-        previewColor.classList.remove('is-tilting');
-        previewColor.style.transform = '';
-      });
-    }
-
-    selectSwatch(FINISH_SWATCHES[0].id);
-  }
-
   function initBeforeAfterSlider(sliderEl) {
     if (!sliderEl) return;
     if (sliderEl.dataset.baInitialized === 'true') return;
@@ -1797,14 +1422,10 @@
   }
 
   window.MehdiApp.portfolio = {
-    buildWhatsAppUrl,
-    buildCallUrl,
-    setupChannelPicker,
     renderProjectCard,
     renderArchivePeekCard,
     prioritizeLandscapeFirst,
     initBeforeAfterSlider,
     initPortfolio,
-    initFinishes,
   };
 })();
