@@ -3999,14 +3999,6 @@
   .modal-grid {
     grid-template-columns: minmax(0, 1.35fr) minmax(340px, 400px);
   }
-
-  .modal-dialog.is-portrait {
-    max-width: 920px;
-  }
-
-  .modal-dialog.is-portrait .modal-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(340px, 380px);
-  }
 }
 
 .modal-media {
