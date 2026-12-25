@@ -854,6 +854,14 @@
       });
     }
 
+    function scrollHorizontalStripToItem(stripEl, itemEl) {
+      if (!stripEl || !itemEl) return;
+      const stripRect = stripEl.getBoundingClientRect();
+      const itemRect = itemEl.getBoundingClientRect();
+      const delta = itemRect.left + itemRect.width / 2 - (stripRect.left + stripRect.width / 2);
+      stripEl.scrollTo({ left: stripEl.scrollLeft + delta, behavior: 'smooth' });
+    }
+
     function renderModalSlide() {
       if (!activeProject || isBeforeAfterMode) return;
       const slides = activeProject.images;
@@ -861,6 +869,8 @@
 
       const imgEl = document.getElementById('modal-img');
       const dialogEl = modalBackdrop?.querySelector('.modal-dialog');
+      if (dialogEl) dialogEl.scrollTop = 0;
+      if (modalBackdrop) modalBackdrop.scrollTop = 0;
       const videoEl = document.getElementById('modal-video');
       const fullscreenBtn = document.getElementById('modal-fullscreen-btn');
       const counterEl = document.getElementById('modal-photo-counter');
@@ -923,7 +933,7 @@
           const isCurrent = idx === activeSlideIndex;
           btn.classList.toggle('is-active', isCurrent);
           if (isCurrent) {
-            btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            scrollHorizontalStripToItem(thumbsEl, btn);
           }
         });
       }
@@ -936,11 +946,12 @@
             : slide.spaceLabel || '';
         sectionChipsEl.querySelectorAll('.modal-section-chip').forEach((chip) => {
           const label = chip.dataset.sectionLabel;
-          const isMatch =
-            activeSectionFilter === '__ALL__'
-              ? label === '__ALL__' || label === activeLabel
-              : label === activeSectionFilter;
-          chip.classList.toggle('is-active', label === '__ALL__' ? activeSectionFilter === '__ALL__' : label === activeLabel);
+          const isActiveChip =
+            label === '__ALL__' ? activeSectionFilter === '__ALL__' : label === activeLabel;
+          chip.classList.toggle('is-active', isActiveChip);
+          if (isActiveChip) {
+            scrollHorizontalStripToItem(sectionChipsEl, chip);
+          }
         });
       }
 
@@ -1184,8 +1195,13 @@
 
       modalBackdrop.classList.add('is-open');
       modalBackdrop.setAttribute('aria-hidden', 'false');
+      modalBackdrop.scrollTop = 0;
+      const dialogEl = modalBackdrop.querySelector('.modal-dialog');
+      if (dialogEl) dialogEl.scrollTop = 0;
+      const bodyEl = modalBackdrop.querySelector('.modal-body');
+      if (bodyEl) bodyEl.scrollTop = 0;
       document.body.style.overflow = 'hidden';
-      modalCloseBtn?.focus();
+      modalCloseBtn?.focus({ preventScroll: true });
     }
 
     function closeProjectModal() {

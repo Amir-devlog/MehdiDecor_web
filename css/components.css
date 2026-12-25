@@ -3578,10 +3578,14 @@
 
 .modal-stage {
   position: relative;
+  flex: 1;
   width: 100%;
   height: 100%;
   min-height: 0;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: var(--bg-surface-alt);
 }
 
@@ -3870,8 +3874,8 @@
 .modal-dialog {
   width: 100%;
   max-width: 1100px;
-  height: 85vh;
-  max-height: 85vh;
+  height: min(92dvh, 860px);
+  max-height: min(92dvh, 860px);
   overflow: hidden;
   background-color: var(--bg-elevated);
   border-radius: var(--radius-lg);
@@ -3889,7 +3893,7 @@
   position: absolute;
   top: 1rem;
   inset-inline-end: 1rem;
-  z-index: 5;
+  z-index: 12;
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -3927,9 +3931,12 @@
 
 .modal-media {
   width: 100%;
+  height: 100%;
   min-width: 0;
-  min-height: 360px;
+  min-height: 0;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   background-color: var(--bg-surface-alt);
 }
 
@@ -4121,6 +4128,7 @@
   height: 100%;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 1rem;

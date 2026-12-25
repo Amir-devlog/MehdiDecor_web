@@ -136,7 +136,7 @@ const PORTFOLIO_PROJECTS = [
         orientation: 'portrait',
       },
       {
-        src: 'assets/portfolio/ganji-full-unit/kitchen-05.webp',
+        src: 'assets/portfolio/ganji-full-unit/kitchen-05.webp?v=20261225f',
         caption: 'باکس جای یخچال، سینک مشکی و کابینت‌های سرتاسری',
         space: 'kitchen',
         spaceLabel: 'آشپزخانه',
