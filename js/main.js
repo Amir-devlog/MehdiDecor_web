@@ -41,6 +41,21 @@
     initServiceWorker();
   });
 
+  window.addEventListener('pageshow', (event) => {
+    const grid = document.getElementById('portfolio-grid');
+    if (grid && grid.children.length === 0 && typeof initPortfolio === 'function') {
+      initPortfolio();
+    }
+    if (event.persisted) {
+      document.querySelectorAll('[data-reveal]').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 80) {
+          el.classList.add('is-revealed');
+        }
+      });
+    }
+  });
+
   function initProcessTimeline() {
     const timeline = document.getElementById('process-timeline');
     if (!timeline) return;
@@ -191,7 +206,7 @@
           : rawItems;
 
       const peekCard = typeof renderArchivePeekCard === 'function' ? renderArchivePeekCard() : '';
-      grid.innerHTML = items.map(renderProjectCard).join('') + peekCard;
+      grid.innerHTML = items.map((p) => renderProjectCard(p, filter)).join('') + peekCard;
       grid.scrollTo({ left: 0, behavior: 'smooth' });
       syncCarouselThumb();
       grid.querySelectorAll('.project-media img').forEach((img) => {
@@ -434,6 +449,16 @@
       });
     });
 
+    const revealVisibleItems = () => {
+      items.forEach((el) => {
+        if (el.classList.contains('is-revealed')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 80) {
+          el.classList.add('is-revealed');
+        }
+      });
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -446,6 +471,8 @@
     );
 
     items.forEach((el) => observer.observe(el));
+    revealVisibleItems();
+    setTimeout(revealVisibleItems, 900);
   }
 
   function initThemeToggle() {

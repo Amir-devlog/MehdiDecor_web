@@ -1,10 +1,8 @@
-const CACHE_NAME = 'mehdi-decor-v17';
-const IMAGE_CACHE_NAME = 'mehdi-decor-images-v17';
+const CACHE_NAME = 'mehdi-decor-v18';
+const IMAGE_CACHE_NAME = 'mehdi-decor-images-v18';
 const MAX_IMAGE_ENTRIES = 80;
 
 const CORE_SHELL = [
-  '/',
-  '/index.html',
   '/css/tokens.css?v=20261225j',
   '/css/base.css?v=20261225j',
   '/js/shared.js?v=20261225j',
@@ -69,6 +67,30 @@ self.addEventListener('fetch', (event) => {
             .catch(() => new Response('', { status: 503, statusText: 'Offline' }));
         })
       )
+    );
+    return;
+  }
+
+  const isHtmlRequest =
+    event.request.mode === 'navigate' ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('.html');
+
+  if (isHtmlRequest) {
+    event.respondWith(
+      fetch(new Request(event.request, { cache: 'no-cache' }))
+        .then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() =>
+          caches.match(event.request).then(
+            (cached) => cached || caches.match('/index.html') || caches.match('/')
+          )
+        )
     );
     return;
   }

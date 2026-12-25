@@ -377,7 +377,8 @@
     function renderProjects({ append = false } = {}) {
       if (isFeaturedOnly) {
         const featured = prioritizeLandscapeFirst(sortedProjects.filter((p) => p.featured));
-        grid.innerHTML = featured.map(renderProjectCard).join('') + renderArchivePeekCard();
+        grid.innerHTML =
+          featured.map((p) => renderProjectCard(p, 'all')).join('') + renderArchivePeekCard();
         bindOrientationListeners(grid);
         return;
       }
