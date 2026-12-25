@@ -309,7 +309,9 @@
     if (!grid) return;
 
     const isFeaturedOnly = grid.dataset.featured === 'true';
-    let activeSpace = 'all';
+    const urlSpace = new URLSearchParams(window.location.search).get('space');
+    const validSpaces = new Set(['all', 'kitchen', 'wardrobe', 'tvwall', 'table', 'other', 'fullUnit', 'beforeAfter']);
+    let activeSpace = urlSpace && validSpaces.has(urlSpace) ? urlSpace : 'all';
     let activeMaterial = 'all';
     let activeView = window.matchMedia('(max-width: 768px)').matches ? 'grid' : 'editorial';
     let visibleLimit = PROJECTS_PER_PAGE;
@@ -545,7 +547,6 @@
       const baModeBtn = document.getElementById('modal-mode-ba');
       const galleryModeBtn = document.getElementById('modal-mode-gallery');
       const imgEl = document.getElementById('modal-img');
-      const bgEl = document.getElementById('modal-stage-bg');
       const dialogEl = modalBackdrop?.querySelector('.modal-dialog');
       const fullscreenBtn = document.getElementById('modal-fullscreen-btn');
       const prevBtn = document.getElementById('modal-prev-btn');
@@ -563,8 +564,6 @@
       }
 
       if (isBeforeAfterMode) {
-        const bgEl = document.getElementById('modal-stage-bg');
-        if (bgEl) bgEl.hidden = true;
         if (imgEl) imgEl.hidden = true;
         if (dialogEl) dialogEl.classList.remove('is-portrait');
         if (fullscreenBtn) fullscreenBtn.hidden = false;
@@ -628,7 +627,6 @@
       const slide = slides[activeSlideIndex] || slides[0];
 
       const imgEl = document.getElementById('modal-img');
-      const bgEl = document.getElementById('modal-stage-bg');
       const dialogEl = modalBackdrop?.querySelector('.modal-dialog');
       if (dialogEl) dialogEl.scrollTop = 0;
       if (modalBackdrop) modalBackdrop.scrollTop = 0;
@@ -645,12 +643,6 @@
       };
 
       if (fullscreenBtn) fullscreenBtn.hidden = false;
-      if (bgEl) {
-        bgEl.hidden = false;
-        if (bgEl.getAttribute('src') !== slide.src) {
-          bgEl.src = slide.src;
-        }
-      }
       if (imgEl) {
         imgEl.hidden = false;
         imgEl.onload = syncModalPortrait;
@@ -1260,6 +1252,8 @@
       }
     });
 
+    syncSpaceButtonsUI();
+    syncFilterControlsUI();
     renderProjects();
   }
 
