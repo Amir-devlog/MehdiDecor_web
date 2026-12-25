@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mehdi-decor-v10';
+const CACHE_NAME = 'mehdi-decor-v12';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());

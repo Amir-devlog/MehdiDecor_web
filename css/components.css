@@ -3573,7 +3573,9 @@
   flex-direction: column;
   padding: 0;
   min-width: 0;
+  min-height: 0;
   height: 100%;
+  overflow: hidden;
 }
 
 .modal-stage {
@@ -3589,20 +3591,47 @@
   background-color: var(--bg-surface-alt);
 }
 
-[data-theme='dark'] .modal-stage,
-[data-theme='dark'] .modal-media {
+[data-theme='dark'] .modal-stage {
   background-color: #161412;
 }
 
-.modal-stage img {
+.modal-stage-bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  max-height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.16);
+  filter: blur(24px) saturate(1.08);
+  opacity: 0.42;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme='dark'] .modal-stage-bg {
+  opacity: 0.34;
+  filter: blur(24px) brightness(0.75);
+}
+
+.modal-stage #modal-img {
+  position: relative;
+  z-index: 1;
+  max-width: calc(100% - 1.25rem);
+  max-height: calc(100% - 1.25rem);
+  width: auto;
+  height: auto;
   object-fit: contain;
   object-position: center;
   display: block;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
   cursor: zoom-in;
   transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme='dark'] .modal-stage #modal-img {
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48);
 }
 
 .modal-stage img.is-switching,
@@ -3628,21 +3657,41 @@
   display: none;
 }
 
+.modal-gallery-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  padding-inline-end: 3.5rem;
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-gallery-header-start {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
 .modal-fullscreen-btn {
   position: absolute;
-  top: 0.9rem;
-  inset-inline-start: 0.9rem;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
   z-index: 4;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(250, 248, 244, 0.35);
-  background-color: rgba(18, 20, 19, 0.72);
+  border: 1px solid rgba(250, 248, 244, 0.3);
+  background-color: rgba(18, 20, 19, 0.64);
   color: var(--text-on-dark);
   display: grid;
   place-items: center;
   cursor: pointer;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   transition: background-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
 }
 
@@ -3697,50 +3746,79 @@
 }
 
 .modal-photo-counter {
-  position: absolute;
-  top: 0.9rem;
-  inset-inline-end: 0.9rem;
-  z-index: 4;
-  padding: 0.42rem 0.8rem;
+  position: static;
+  flex-shrink: 0;
+  padding: 0.5rem 0.85rem;
   border-radius: var(--radius-pill);
-  background-color: rgba(18, 20, 19, 0.76);
-  color: var(--text-on-dark);
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
   font-size: 0.76rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .modal-stage-overlay {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 3;
-  padding: 2.75rem 1rem 0.85rem;
-  background: linear-gradient(
-    to top,
-    rgba(10, 12, 11, 0.88) 0%,
-    rgba(10, 12, 11, 0.5) 58%,
-    transparent 100%
-  );
+  position: static;
+  flex-shrink: 0;
+  padding: 0.7rem 0.95rem 0.85rem;
+  background-color: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  pointer-events: none;
 }
 
 .modal-caption {
   font-size: 0.84rem;
   line-height: 1.5;
-  color: #faf8f4;
+  color: var(--text-primary);
   margin: 0;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.modal-thumbs-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.modal-thumbs-arrow {
+  flex: 0 0 26px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-alt);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modal-thumbs-arrow:hover {
+    background-color: var(--accent-walnut);
+    border-color: var(--accent-walnut);
+    color: #ffffff;
+  }
 }
 
 .modal-thumbs {
+  flex: 1;
+  min-width: 0;
   display: flex;
   gap: 0.45rem;
   overflow-x: auto;
-  padding-bottom: 0.15rem;
-  pointer-events: auto;
+  padding-inline: 0.5rem;
+  padding-bottom: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 16px, #000 calc(100% - 16px), transparent 100%);
+}
+
+.modal-thumbs::-webkit-scrollbar {
+  display: none;
 }
 
 .modal-section-chips {
@@ -3748,10 +3826,13 @@
   flex-wrap: nowrap;
   gap: 0.4rem;
   overflow-x: auto;
-  padding-bottom: 0.2rem;
-  margin-bottom: 0.45rem;
-  pointer-events: auto;
+  padding-inline: 0.35rem;
+  padding-bottom: 0;
+  margin-bottom: 0;
   scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12px, #000 calc(100% - 12px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 12px, #000 calc(100% - 12px), transparent 100%);
 }
 
 .modal-section-chips::-webkit-scrollbar {
@@ -3760,16 +3841,15 @@
 
 .modal-section-chip {
   flex: 0 0 auto;
-  padding: 0.24rem 0.68rem;
+  padding: 0.28rem 0.72rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(18, 20, 19, 0.62);
-  color: rgba(250, 248, 244, 0.85);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-alt);
+  color: var(--text-secondary);
   font-family: inherit;
-  font-size: 0.72rem;
+  font-size: 0.73rem;
   font-weight: 600;
   cursor: pointer;
-  backdrop-filter: blur(6px);
   transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
 }
 
@@ -3951,7 +4031,7 @@
 @media (max-width: 768px) {
   .modal-dialog {
     height: auto;
-    max-height: 90vh;
+    max-height: 92dvh;
     overflow-y: auto;
   }
 
@@ -3960,20 +4040,20 @@
     height: auto;
   }
 
+  .modal-media {
+    height: auto;
+    min-height: 0;
+  }
+
   .modal-stage {
-    height: 45vh;
+    flex: 0 0 auto;
+    height: clamp(240px, 40dvh, 360px);
     min-height: 240px;
-    aspect-ratio: auto;
   }
 
   .modal-body {
     height: auto;
     overflow-y: visible;
-  }
-
-  .modal-media {
-    min-height: 0;
-    aspect-ratio: 4 / 3;
   }
 }
 
@@ -4754,18 +4834,14 @@
 }
 
 .modal-mode-bar {
-  position: absolute;
-  top: 0.9rem;
-  inset-inline-start: 0.9rem;
-  z-index: 6;
+  position: static;
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.25rem;
+  padding: 0.22rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(250, 248, 244, 0.28);
-  background-color: rgba(18, 20, 19, 0.78);
-  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-alt);
 }
 
 .modal-mode-bar[hidden] {
@@ -4778,13 +4854,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.4rem 0.85rem;
+  padding: 0.5rem 0.9rem;
   border-radius: var(--radius-pill);
   border: none;
   background-color: transparent;
-  color: rgba(250, 248, 244, 0.85);
-  font-size: 0.78rem;
-  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-out),
@@ -4794,7 +4870,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .modal-mode-btn:hover {
-    color: #ffffff;
+    color: var(--text-primary);
   }
 }
 
@@ -4810,9 +4886,9 @@
 
 /* Tasteful attention-grabbing sheen & dot on Before/After tab when inactive */
 #modal-mode-ba:not(.is-active) {
-  color: #ffffff;
-  background-color: rgba(43, 69, 56, 0.38);
-  box-shadow: 0 0 0 1px rgba(139, 185, 159, 0.35);
+  color: var(--accent-sage);
+  background-color: var(--accent-sage-soft);
+  box-shadow: 0 0 0 1px var(--accent-highlight-border);
 }
 
 [data-theme='dark'] #modal-mode-ba:not(.is-active) {
@@ -4861,10 +4937,6 @@
   #modal-mode-ba:not(.is-active)::after {
     animation: none;
   }
-}
-
-.modal-stage:has(.modal-mode-bar:not([hidden])) .modal-fullscreen-btn {
-  top: 3.9rem;
 }
 
 /* ==========================================================================

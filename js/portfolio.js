@@ -783,6 +783,7 @@
       const baModeBtn = document.getElementById('modal-mode-ba');
       const galleryModeBtn = document.getElementById('modal-mode-gallery');
       const imgEl = document.getElementById('modal-img');
+      const bgEl = document.getElementById('modal-stage-bg');
       const dialogEl = modalBackdrop?.querySelector('.modal-dialog');
       const videoEl = document.getElementById('modal-video');
       const fullscreenBtn = document.getElementById('modal-fullscreen-btn');
@@ -801,6 +802,8 @@
       }
 
       if (isBeforeAfterMode) {
+        const bgEl = document.getElementById('modal-stage-bg');
+        if (bgEl) bgEl.hidden = true;
         if (imgEl) imgEl.hidden = true;
         if (dialogEl) dialogEl.classList.remove('is-portrait');
         if (videoEl) {
@@ -868,6 +871,7 @@
       const slide = slides[activeSlideIndex] || slides[0];
 
       const imgEl = document.getElementById('modal-img');
+      const bgEl = document.getElementById('modal-stage-bg');
       const dialogEl = modalBackdrop?.querySelector('.modal-dialog');
       if (dialogEl) dialogEl.scrollTop = 0;
       if (modalBackdrop) modalBackdrop.scrollTop = 0;
@@ -885,6 +889,7 @@
       };
 
       if (slide.type === 'video' && videoEl) {
+        if (bgEl) bgEl.hidden = true;
         if (imgEl) imgEl.hidden = true;
         if (dialogEl) dialogEl.classList.remove('is-portrait');
         if (fullscreenBtn) fullscreenBtn.hidden = true;
@@ -899,6 +904,12 @@
           videoEl.hidden = true;
         }
         if (fullscreenBtn) fullscreenBtn.hidden = false;
+        if (bgEl) {
+          bgEl.hidden = false;
+          if (bgEl.getAttribute('src') !== slide.src) {
+            bgEl.src = slide.src;
+          }
+        }
         if (imgEl) {
           imgEl.hidden = false;
           imgEl.onload = syncModalPortrait;
@@ -1231,6 +1242,28 @@
     document.getElementById('modal-next-btn')?.addEventListener('click', () => stepSlide(1));
     document.getElementById('modal-img')?.addEventListener('click', openLightbox);
     document.getElementById('modal-fullscreen-btn')?.addEventListener('click', openLightbox);
+
+    const modalThumbsEl = document.getElementById('modal-thumbs');
+    const modalSectionChipsEl = document.getElementById('modal-section-chips');
+    [modalThumbsEl, modalSectionChipsEl].forEach((strip) => {
+      strip?.addEventListener(
+        'wheel',
+        (e) => {
+          if (strip.scrollWidth <= strip.clientWidth) return;
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            strip.scrollLeft += e.deltaY;
+          }
+        },
+        { passive: false }
+      );
+    });
+    document.getElementById('modal-thumbs-prev')?.addEventListener('click', () => {
+      modalThumbsEl?.scrollBy({ left: 180, behavior: 'smooth' });
+    });
+    document.getElementById('modal-thumbs-next')?.addEventListener('click', () => {
+      modalThumbsEl?.scrollBy({ left: -180, behavior: 'smooth' });
+    });
     document.getElementById('lightbox-close-btn')?.addEventListener('click', closeLightbox);
     document.getElementById('lightbox-prev-btn')?.addEventListener('click', () => stepSlide(-1));
     document.getElementById('lightbox-next-btn')?.addEventListener('click', () => stepSlide(1));

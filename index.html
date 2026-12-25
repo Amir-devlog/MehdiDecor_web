@@ -48,7 +48,7 @@
 
     <link rel="stylesheet" href="css/tokens.css?v=20261224" />
     <link rel="stylesheet" href="css/base.css?v=20261222" />
-    <link rel="stylesheet" href="css/components.css?v=20261225b" />
+    <link rel="stylesheet" href="css/components.css?v=20261225d" />
     <script>
       try {
         var t = localStorage.getItem('mehdi-theme');
@@ -911,7 +911,21 @@
         <button type="button" id="modal-close-btn" class="modal-close" aria-label="بستن پنجره">×</button>
         <div class="modal-grid">
           <div class="modal-gallery">
+            <div class="modal-gallery-header">
+              <div class="modal-gallery-header-start">
+                <span id="modal-photo-counter" class="modal-photo-counter">۱ از ۴</span>
+                <div id="modal-mode-bar" class="modal-mode-bar" role="tablist" aria-label="حالت نمایش پروژه" hidden>
+                  <button type="button" id="modal-mode-gallery" class="modal-mode-btn is-active" role="tab" aria-selected="true">
+                    نمای گالری / عکس‌ها
+                  </button>
+                  <button type="button" id="modal-mode-ba" class="modal-mode-btn" role="tab" aria-selected="false">
+                    مقایسه قبل و بعد ⇄
+                  </button>
+                </div>
+              </div>
+            </div>
             <div class="modal-stage">
+              <img id="modal-stage-bg" class="modal-stage-bg" src="assets/portfolio/kitchen-white-oak-island/01.webp" alt="" aria-hidden="true" />
               <img id="modal-img" src="assets/portfolio/kitchen-white-oak-island/01.webp" alt="کابینت آشپزخانه سفید متالیک و بلوط طبیعی با جزیره ترموود کارگاه مهدی در رشت" />
               <video id="modal-video" class="modal-stage-video" controls playsinline preload="metadata" hidden></video>
               <div id="modal-ba-stage" class="ba-slider ba-slider--modal" data-ba-slider hidden>
@@ -934,26 +948,25 @@
                   <span aria-hidden="true">⇄</span>
                 </button>
               </div>
-              <div id="modal-mode-bar" class="modal-mode-bar" role="tablist" aria-label="حالت نمایش پروژه" hidden>
-                <button type="button" id="modal-mode-gallery" class="modal-mode-btn is-active" role="tab" aria-selected="true">
-                  نمای گالری / عکس‌ها
-                </button>
-                <button type="button" id="modal-mode-ba" class="modal-mode-btn" role="tab" aria-selected="false">
-                  مقایسه قبل و بعد ⇄
-                </button>
-              </div>
               <button type="button" id="modal-fullscreen-btn" class="modal-fullscreen-btn" aria-label="نمایش تمام‌صفحه" title="نمایش تمام‌صفحه">⛶</button>
-              <span id="modal-photo-counter" class="modal-photo-counter">۱ از ۴</span>
               <button type="button" id="modal-prev-btn" class="modal-nav-btn modal-nav-btn--prev" aria-label="تصویر قبلی">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
               </button>
               <button type="button" id="modal-next-btn" class="modal-nav-btn modal-nav-btn--next" aria-label="تصویر بعدی">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
               </button>
-              <div class="modal-stage-overlay">
-                <p id="modal-caption" class="modal-caption"></p>
-                <div id="modal-section-chips" class="modal-section-chips" role="group" aria-label="بخش‌های پروژه" hidden></div>
+            </div>
+            <div class="modal-stage-overlay">
+              <p id="modal-caption" class="modal-caption"></p>
+              <div id="modal-section-chips" class="modal-section-chips" role="group" aria-label="بخش‌های پروژه" hidden></div>
+              <div class="modal-thumbs-wrap">
+                <button type="button" id="modal-thumbs-prev" class="modal-thumbs-arrow" aria-label="اسکرول قبلی تصاویر">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+                </button>
                 <div id="modal-thumbs" class="modal-thumbs" role="group" aria-label="تصاویر پروژه"></div>
+                <button type="button" id="modal-thumbs-next" class="modal-thumbs-arrow" aria-label="اسکرول بعدی تصاویر">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+                </button>
               </div>
             </div>
           </div>
@@ -1080,7 +1093,7 @@
     </div>
 
     <script defer src="js/data.js?v=20261225f"></script>
-    <script defer src="js/portfolio.js?v=20261225e"></script>
+    <script defer src="js/portfolio.js?v=20261225g"></script>
     <script defer src="js/main.js?v=20261224"></script>
   </body>
 </html>
