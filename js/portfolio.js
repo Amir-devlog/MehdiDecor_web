@@ -257,21 +257,72 @@
     return reordered;
   }
 
-  function renderProjectCard(project) {
-    const cover = project.images[0] || {
-      src: 'assets/portfolio/kitchen-white-oak-island/01.webp',
-      caption: project.title,
+  function getDisplayProjectData(project, spaceFilter = 'all') {
+    const isSpaceScoped = Boolean(
+      spaceFilter &&
+        spaceFilter !== 'all' &&
+        spaceFilter !== 'fullUnit' &&
+        spaceFilter !== 'beforeAfter'
+    );
+    if (!isSpaceScoped) {
+      return {
+        images: project.images || [],
+        indexedImages: (project.images || []).map((img, idx) => ({ ...img, _origIdx: idx })),
+        leadIdx: 0,
+        title: project.title,
+        summary: project.summary,
+        finish: project.finish,
+        spaceLabel: project.spaceLabel,
+        materialLabel: project.materialLabel,
+        isSpaceScoped: false,
+      };
+    }
+
+    const indexedImages = [];
+    (project.images || []).forEach((img, idx) => {
+      if (img.space === spaceFilter) {
+        indexedImages.push({ ...img, _origIdx: idx });
+      }
+    });
+
+    const hasScopedImages = indexedImages.length > 0;
+    const finalIndexed = hasScopedImages
+      ? indexedImages
+      : (project.images || []).map((img, idx) => ({ ...img, _origIdx: idx }));
+    const meta = project.spaceMeta?.[spaceFilter];
+
+    return {
+      images: finalIndexed,
+      indexedImages: finalIndexed,
+      leadIdx: finalIndexed[0]?._origIdx ?? 0,
+      title: meta?.title || project.title,
+      summary: meta?.summary || project.summary,
+      finish: meta?.finish || project.finish,
+      spaceLabel: meta?.spaceLabel || project.spaceLabel,
+      materialLabel: meta?.materialLabel || project.materialLabel,
+      isSpaceScoped: hasScopedImages || Boolean(meta),
     };
-    const photoCount = toPersianDigits(project.images.length);
-    const isPortrait = project.orientation === 'portrait';
+  }
+
+  function renderProjectCard(project, spaceFilter = 'all') {
+    const view = getDisplayProjectData(project, spaceFilter);
+    const cover = view.images[0] || {
+      src: 'assets/portfolio/kitchen-white-oak-island/01.webp',
+      caption: view.title,
+    };
+    const photoCount = toPersianDigits(view.images.length);
+    const isPortrait = cover.orientation
+      ? cover.orientation === 'portrait'
+      : project.orientation === 'portrait';
     const altText =
-      cover.caption && cover.caption !== project.title
-        ? `${project.title} — ${cover.caption}`
-        : project.title;
+      cover.caption && cover.caption !== view.title
+        ? `${view.title} — ${cover.caption}`
+        : view.title;
     const focalStyle = project.coverPosition ? ` style="object-position: ${project.coverPosition};"` : '';
+    const fullUnitText = view.isSpaceScoped ? 'بخشی از پروژه کامل واحد' : 'پروژه کامل واحد';
 
     return `
-      <article class="project-card" data-project-id="${project.id}" tabindex="0" role="button" aria-label="مشاهده گالری ${project.title}">
+      <article class="project-card" data-project-id="${project.id}" data-lead-slide="${view.leadIdx}" data-space-filter="${view.isSpaceScoped ? spaceFilter : ''}" tabindex="0" role="button" aria-label="مشاهده گالری ${view.title}">
         <div class="project-media ${isPortrait ? 'is-portrait' : ''}">
           <img
             src="${cover.src}"
@@ -281,12 +332,13 @@
             width="800"
             height="${isPortrait ? 1000 : 600}"${focalStyle}
           />
-          <span class="project-space-tag">${project.spaceLabel} · ${project.materialLabel}</span>
+          <span class="project-space-tag">${view.spaceLabel} · ${view.materialLabel}</span>
+          ${project.isFullUnit ? `<span class="fullunit-badge">${fullUnitText}</span>` : ''}
           ${project.beforeAfter ? '<span class="ba-badge">قبل و بعد</span>' : ''}
         </div>
         <div class="project-body">
           <span class="project-date-meta">${photoCount} تصویر</span>
-          <h3 class="project-title">${project.title}</h3>
+          <h3 class="project-title">${view.title}</h3>
           <div class="project-specs">
             <span class="spec-chip">${project.dimensions}</span>
             <span class="spec-chip">مغزی: ${project.core.split('(')[0].trim()}</span>
@@ -316,29 +368,33 @@
     `;
   }
 
-  function renderEditorialProjectRow(project) {
-    const cover = project.images[0] || {
+  function renderEditorialProjectRow(project, spaceFilter = 'all') {
+    const view = getDisplayProjectData(project, spaceFilter);
+    const cover = view.images[0] || {
       src: 'assets/portfolio/kitchen-white-oak-island/01.webp',
-      caption: project.title,
+      caption: view.title,
     };
-    const photoCount = toPersianDigits(project.images.length);
-    const hasVideo = project.images.some((item) => item.type === 'video');
+    const photoCount = toPersianDigits(view.images.length);
+    const hasVideo = view.images.some((item) => item.type === 'video');
     const mediaBadge = hasVideo ? `${photoCount} فایل (همراه با ویدیو)` : `${photoCount} تصویر`;
-    const sideThumbs = project.images.slice(0, 3);
-    const extraCount = project.images.length - 3;
-    const isPortrait = project.orientation === 'portrait';
+    const sideThumbs = view.indexedImages.slice(0, 3);
+    const extraCount = view.images.length - 3;
+    const isPortrait = cover.orientation
+      ? cover.orientation === 'portrait'
+      : project.orientation === 'portrait';
     const isPortraitDiptych =
+      !project.isFullUnit &&
       isPortrait &&
-      project.images.length >= 2 &&
-      project.images[0]?.type !== 'video' &&
-      project.images[1]?.type !== 'video';
+      view.images.length >= 2 &&
+      view.images[0]?.type !== 'video' &&
+      view.images[1]?.type !== 'video';
     const isPortraitSingle = isPortrait && !isPortraitDiptych;
     const hideSideThumbs =
-      project.images.length === 1 || (isPortraitDiptych && project.images.length === 2);
+      view.images.length === 1 || (isPortraitDiptych && view.images.length === 2);
     const altText =
-      cover.caption && cover.caption !== project.title
-        ? `${project.title} — ${cover.caption}`
-        : project.title;
+      cover.caption && cover.caption !== view.title
+        ? `${view.title} — ${cover.caption}`
+        : view.title;
 
     const rowClasses = [
       'editorial-project-row',
@@ -348,11 +404,11 @@
       .filter(Boolean)
       .join(' ');
 
-    const secondSlide = project.images[1];
+    const secondSlide = view.images[1];
     const secondAlt =
-      secondSlide?.caption && secondSlide.caption !== project.title
-        ? `${project.title} — ${secondSlide.caption}`
-        : project.title;
+      secondSlide?.caption && secondSlide.caption !== view.title
+        ? `${view.title} — ${secondSlide.caption}`
+        : view.title;
 
     const mainMediaHtml = isPortraitDiptych
       ? `
@@ -360,7 +416,7 @@
             class="editorial-main-media is-portrait is-portrait-diptych"
             role="button"
             tabindex="0"
-            aria-label="باز کردن آلبوم کامل ${project.title}"
+            aria-label="باز کردن آلبوم کامل ${view.title}"
           >
             <div class="editorial-diptych-frame">
               <img
@@ -389,7 +445,7 @@
             class="editorial-main-media ${isPortrait ? 'is-portrait' : ''}"
             role="button"
             tabindex="0"
-            aria-label="باز کردن آلبوم کامل ${project.title}"
+            aria-label="باز کردن آلبوم کامل ${view.title}"
           >
             <img
               class="editorial-main-img"
@@ -402,17 +458,20 @@
             />
           </div>`;
 
+    const fullUnitText = view.isSpaceScoped ? 'بخشی از پروژه کامل واحد' : 'پروژه کامل واحد';
+
     return `
-      <article class="${rowClasses}" data-project-id="${project.id}" data-active-slide="0">
+      <article class="${rowClasses}" data-project-id="${project.id}" data-active-slide="${view.leadIdx}" data-space-filter="${view.isSpaceScoped ? spaceFilter : ''}">
         <div class="editorial-media-showcase ${hideSideThumbs ? 'is-single-photo' : ''}">
           ${mainMediaHtml}
 
           ${
             hideSideThumbs
               ? ''
-              : `<div class="editorial-side-thumbs" role="group" aria-label="پیش‌نمایش زاویه‌های ${project.title}">
+              : `<div class="editorial-side-thumbs" role="group" aria-label="پیش‌نمایش زاویه‌های ${view.title}">
             ${sideThumbs
               .map((img, idx) => {
+                const origIdx = img._origIdx ?? idx;
                 const isVideo = img.type === 'video';
                 const isMoreTile = idx === 2 && extraCount > 0;
                 const openInModal = isMoreTile || isVideo;
@@ -421,11 +480,11 @@
                   <button
                     type="button"
                     class="editorial-thumb-btn ${idx === 0 ? 'is-active' : ''}"
-                    data-thumb-idx="${idx}"
+                    data-thumb-idx="${origIdx}"
                     data-open-modal="${openInModal ? 'true' : 'false'}"
                     aria-label="${isMoreTile ? `مشاهده ${toPersianDigits(extraCount)} مورد بیشتر` : isVideo ? 'پخش ویدیو پروژه' : `نمایش زاویه ${toPersianDigits(idx + 1)}`}"
                   >
-                    <img src="${thumbSrc}" alt="${img.caption || project.title}" loading="lazy" decoding="async" width="120" height="90" />
+                    <img src="${thumbSrc}" alt="${img.caption || view.title}" loading="lazy" decoding="async" width="120" height="90" />
                     ${isMoreTile ? `<span class="editorial-more-badge">+${toPersianDigits(extraCount)}</span>` : isVideo ? '<span class="modal-thumb-play" aria-hidden="true">▶</span>' : ''}
                   </button>
                 `;
@@ -437,20 +496,21 @@
 
         <div class="editorial-info-panel">
           <div class="editorial-meta-top">
-            <span class="editorial-badge">${project.spaceLabel} · ${project.materialLabel}</span>
+            <span class="editorial-badge">${view.spaceLabel} · ${view.materialLabel}</span>
+            ${project.isFullUnit ? `<span class="fullunit-badge fullunit-badge--inline">${fullUnitText}</span>` : ''}
             ${project.beforeAfter ? '<span class="ba-badge ba-badge--inline">قبل و بعد</span>' : ''}
             <span class="project-date-meta">${mediaBadge}</span>
           </div>
 
-          <h3 class="project-title">${project.title}</h3>
+          <h3 class="project-title">${view.title}</h3>
 
           <div class="project-specs">
             <span class="spec-chip">${project.dimensions}</span>
             <span class="spec-chip">مغزی: ${project.core.split('(')[0].trim()}</span>
-            <span class="spec-chip">رنگ: ${project.finish.split('+')[0].trim()}</span>
+            <span class="spec-chip">رنگ: ${view.finish.split('+')[0].trim()}</span>
           </div>
 
-          <p class="editorial-summary">${project.summary}</p>
+          <p class="editorial-summary">${view.summary}</p>
 
           <div class="editorial-cta-row">
             <button type="button" class="btn btn--secondary editorial-open-modal-btn">
@@ -561,8 +621,18 @@
       const filtered = sortedProjects.filter((p) => {
         const matchSpace =
           activeSpace === 'all' ||
-          (activeSpace === 'beforeAfter' ? Boolean(p.beforeAfter) : p.space === activeSpace);
-        const matchMaterial = activeMaterial === 'all' || p.materialTag === activeMaterial;
+          (activeSpace === 'beforeAfter'
+            ? Boolean(p.beforeAfter)
+            : activeSpace === 'fullUnit'
+              ? Boolean(p.isFullUnit)
+              : Array.isArray(p.spaces)
+                ? p.spaces.includes(activeSpace)
+                : p.space === activeSpace);
+        const matchMaterial =
+          activeMaterial === 'all' ||
+          (Array.isArray(p.materials)
+            ? p.materials.includes(activeMaterial)
+            : p.materialTag === activeMaterial);
         return matchSpace && matchMaterial;
       });
 
@@ -599,8 +669,8 @@
         const newProjects = visibleProjects.slice(renderedCount);
         const markup =
           activeView === 'grid'
-            ? newProjects.map(renderProjectCard).join('')
-            : newProjects.map(renderEditorialProjectRow).join('');
+            ? newProjects.map((p) => renderProjectCard(p, activeSpace)).join('')
+            : newProjects.map((p) => renderEditorialProjectRow(p, activeSpace)).join('');
         existingList.insertAdjacentHTML('beforeend', markup);
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           Array.from(existingList.children)
@@ -614,13 +684,13 @@
         if (activeView === 'grid') {
           grid.innerHTML = `
             <div class="portfolio-grid--compact">
-              ${visibleProjects.map(renderProjectCard).join('')}
+              ${visibleProjects.map((p) => renderProjectCard(p, activeSpace)).join('')}
             </div>
           `;
         } else {
           grid.innerHTML = `
             <div class="editorial-list">
-              ${visibleProjects.map(renderEditorialProjectRow).join('')}
+              ${visibleProjects.map((p) => renderEditorialProjectRow(p, activeSpace)).join('')}
             </div>
           `;
         }
@@ -637,10 +707,78 @@
     // وضعیت گالری چندتصویری داخل مودال
     let activeProject = null;
     let activeSlideIndex = 0;
+    let activeSectionFilter = '__ALL__';
     let isBeforeAfterMode = false;
 
+    function getActiveBeforeAfter(project, slideIndex, sectionFilter) {
+      if (!project) return null;
+      if (project.sectionBeforeAfter) {
+        const resolvedSection =
+          sectionFilter && sectionFilter !== '__ALL__' && !sectionFilter.startsWith('space:')
+            ? sectionFilter
+            : project.images[slideIndex]?.spaceLabel;
+        if (resolvedSection) {
+          return Object.prototype.hasOwnProperty.call(project.sectionBeforeAfter, resolvedSection)
+            ? project.sectionBeforeAfter[resolvedSection] || null
+            : null;
+        }
+      }
+      return project.beforeAfter || null;
+    }
+
+    function getVisibleSlideIndices(project, sectionFilter) {
+      if (!project?.images?.length) return [];
+      const indices = [];
+      project.images.forEach((img, idx) => {
+        if (!sectionFilter || sectionFilter === '__ALL__') {
+          indices.push(idx);
+        } else if (sectionFilter.startsWith('space:')) {
+          const sp = sectionFilter.slice(6);
+          if (img.space === sp) indices.push(idx);
+        } else if (img.spaceLabel === sectionFilter) {
+          indices.push(idx);
+        }
+      });
+      return indices.length ? indices : project.images.map((_, idx) => idx);
+    }
+
+    function syncModalMetaForView(project, sectionFilter) {
+      if (!project) return;
+      const spaceKey = sectionFilter?.startsWith('space:')
+        ? sectionFilter.slice(6)
+        : sectionFilter && sectionFilter !== '__ALL__'
+          ? project.images.find((im) => im.spaceLabel === sectionFilter)?.space || ''
+          : '';
+      const view = getDisplayProjectData(project, spaceKey || 'all');
+      document.getElementById('modal-tag').textContent = `${view.spaceLabel} · ${project.dimensions}`;
+      document.getElementById('modal-title').textContent = view.title;
+      document.getElementById('modal-summary').textContent = view.summary;
+      document.getElementById('modal-finish').textContent = view.finish;
+    }
+
+    function syncModalBeforeAfterBar(baPair) {
+      const modeBar = document.getElementById('modal-mode-bar');
+      const baStage = document.getElementById('modal-ba-stage');
+      const baAfterImg = document.getElementById('modal-ba-after');
+      const baBeforeImg = document.getElementById('modal-ba-before');
+      if (baPair && modeBar && baStage) {
+        modeBar.hidden = false;
+        if (baAfterImg) baAfterImg.src = baPair.after;
+        if (baBeforeImg) baBeforeImg.src = baPair.before;
+        const modalBeforeLabel = baStage.querySelector('.ba-label--before');
+        const modalAfterLabel = baStage.querySelector('.ba-label--after');
+        if (modalBeforeLabel) modalBeforeLabel.textContent = baPair.beforeLabel || 'قبل از اجرا';
+        if (modalAfterLabel) modalAfterLabel.textContent = baPair.afterLabel || 'بعد از اجرا';
+      } else {
+        if (modeBar) modeBar.hidden = true;
+        if (baStage) baStage.hidden = true;
+      }
+    }
+
     function setModalBeforeAfterMode(enabled) {
-      isBeforeAfterMode = Boolean(enabled && activeProject?.beforeAfter);
+      const baPair = getActiveBeforeAfter(activeProject, activeSlideIndex, activeSectionFilter);
+      isBeforeAfterMode = Boolean(enabled && baPair);
+      syncModalBeforeAfterBar(baPair);
       const baStage = document.getElementById('modal-ba-stage');
       const baModeBtn = document.getElementById('modal-mode-ba');
       const galleryModeBtn = document.getElementById('modal-mode-gallery');
@@ -769,8 +907,11 @@
 
       preloadAdjacentSlides(slides, activeSlideIndex);
 
+      const visibleIndices = getVisibleSlideIndices(activeProject, activeSectionFilter);
+      const visiblePos = Math.max(0, visibleIndices.indexOf(activeSlideIndex));
+
       if (counterEl) {
-        counterEl.textContent = `${toPersianDigits(activeSlideIndex + 1)} از ${toPersianDigits(slides.length)}`;
+        counterEl.textContent = `${toPersianDigits(visiblePos + 1)} از ${toPersianDigits(visibleIndices.length)}`;
       }
       if (captionEl) {
         const text = slide.caption || '';
@@ -779,9 +920,32 @@
       }
       if (thumbsEl) {
         thumbsEl.querySelectorAll('.modal-thumb-btn').forEach((btn, idx) => {
-          btn.classList.toggle('is-active', idx === activeSlideIndex);
+          const isCurrent = idx === activeSlideIndex;
+          btn.classList.toggle('is-active', isCurrent);
+          if (isCurrent) {
+            btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
         });
       }
+
+      const sectionChipsEl = document.getElementById('modal-section-chips');
+      if (sectionChipsEl && !sectionChipsEl.hidden) {
+        const activeLabel =
+          activeSectionFilter !== '__ALL__'
+            ? activeSectionFilter
+            : slide.spaceLabel || '';
+        sectionChipsEl.querySelectorAll('.modal-section-chip').forEach((chip) => {
+          const label = chip.dataset.sectionLabel;
+          const isMatch =
+            activeSectionFilter === '__ALL__'
+              ? label === '__ALL__' || label === activeLabel
+              : label === activeSectionFilter;
+          chip.classList.toggle('is-active', label === '__ALL__' ? activeSectionFilter === '__ALL__' : label === activeLabel);
+        });
+      }
+
+      const baPair = getActiveBeforeAfter(activeProject, activeSlideIndex, activeSectionFilter);
+      syncModalBeforeAfterBar(baPair);
 
       syncLightbox();
     }
@@ -799,17 +963,18 @@
 
     function syncLightbox() {
       if (!lightboxBackdrop?.classList.contains('is-open') || !activeProject) return;
-      if (isBeforeAfterMode && activeProject.beforeAfter && lightboxBaStage) {
+      const baPair = getActiveBeforeAfter(activeProject, activeSlideIndex, activeSectionFilter);
+      if (isBeforeAfterMode && baPair && lightboxBaStage) {
         if (lightboxImg) lightboxImg.hidden = true;
         if (lightboxPrevBtn) lightboxPrevBtn.hidden = true;
         if (lightboxNextBtn) lightboxNextBtn.hidden = true;
         lightboxBaStage.hidden = false;
-        if (lightboxBaAfter) lightboxBaAfter.src = activeProject.beforeAfter.after;
-        if (lightboxBaBefore) lightboxBaBefore.src = activeProject.beforeAfter.before;
+        if (lightboxBaAfter) lightboxBaAfter.src = baPair.after;
+        if (lightboxBaBefore) lightboxBaBefore.src = baPair.before;
         const lbBeforeLabel = lightboxBaStage.querySelector('.ba-label--before');
         const lbAfterLabel = lightboxBaStage.querySelector('.ba-label--after');
-        if (lbBeforeLabel) lbBeforeLabel.textContent = activeProject.beforeAfter.beforeLabel || 'قبل از اجرا';
-        if (lbAfterLabel) lbAfterLabel.textContent = activeProject.beforeAfter.afterLabel || 'بعد از اجرا';
+        if (lbBeforeLabel) lbBeforeLabel.textContent = baPair.beforeLabel || 'قبل از اجرا';
+        if (lbAfterLabel) lbAfterLabel.textContent = baPair.afterLabel || 'بعد از اجرا';
         initBeforeAfterSlider(lightboxBaStage);
         lightboxBaStage.setSliderPosition?.(50);
         if (lightboxCaption) lightboxCaption.textContent = 'مقایسه قبل و بعد از اجرا (دستگیره را بکشید)';
@@ -866,12 +1031,15 @@
 
     function stepSlide(delta) {
       if (!activeProject || activeProject.images.length <= 1) return;
-      const total = activeProject.images.length;
-      activeSlideIndex = (activeSlideIndex + delta + total) % total;
+      const visibleIndices = getVisibleSlideIndices(activeProject, activeSectionFilter);
+      if (visibleIndices.length <= 1) return;
+      const currentPos = Math.max(0, visibleIndices.indexOf(activeSlideIndex));
+      const nextPos = (currentPos + delta + visibleIndices.length) % visibleIndices.length;
+      activeSlideIndex = visibleIndices[nextPos];
       renderModalSlide();
     }
 
-    function openProjectModal(projectId, initialSlide = 0) {
+    function openProjectModal(projectId, initialSlide = 0, spaceFilter = '') {
       const project = PORTFOLIO_PROJECTS.find((p) => p.id === projectId);
       if (!project || !modalBackdrop) return;
 
@@ -879,26 +1047,100 @@
       activeProject = project;
       activeSlideIndex = initialSlide >= 0 && initialSlide < project.images.length ? initialSlide : 0;
 
-      document.getElementById('modal-tag').textContent = `${project.spaceLabel} · ${project.dimensions}`;
-      document.getElementById('modal-title').textContent = project.title;
-      document.getElementById('modal-summary').textContent = project.summary;
+      if (spaceFilter && project.images.some((im) => im.space === spaceFilter)) {
+        const matchingLabels = new Set(
+          project.images.filter((im) => im.space === spaceFilter && im.spaceLabel).map((im) => im.spaceLabel)
+        );
+        if (matchingLabels.size === 1) {
+          activeSectionFilter = Array.from(matchingLabels)[0];
+        } else {
+          activeSectionFilter = `space:${spaceFilter}`;
+        }
+      } else {
+        activeSectionFilter = '__ALL__';
+      }
+
+      syncModalMetaForView(project, activeSectionFilter);
       document.getElementById('modal-core').textContent = project.core;
-      document.getElementById('modal-finish').textContent = project.finish;
       document.getElementById('modal-edge').textContent = project.edgeBand;
       document.getElementById('modal-hardware').textContent = project.hardware;
       document.getElementById('modal-lighting').textContent = project.lighting;
 
+      const sectionChipsEl = document.getElementById('modal-section-chips');
+      if (sectionChipsEl) {
+        const sections = [];
+        const seenLabels = new Set();
+        project.images.forEach((img, idx) => {
+          if (img.spaceLabel && !seenLabels.has(img.spaceLabel)) {
+            seenLabels.add(img.spaceLabel);
+            sections.push({ label: img.spaceLabel, firstIdx: idx });
+          }
+        });
+
+        if (sections.length >= 2) {
+          sectionChipsEl.hidden = false;
+          const allChipHtml = `
+            <button
+              type="button"
+              class="modal-section-chip ${activeSectionFilter === '__ALL__' ? 'is-active' : ''}"
+              data-section-idx="0"
+              data-section-label="__ALL__"
+            >
+              کل پروژه (${toPersianDigits(project.images.length)})
+            </button>
+          `;
+          sectionChipsEl.innerHTML =
+            allChipHtml +
+            sections
+              .map(
+                (sec) => `
+                <button
+                  type="button"
+                  class="modal-section-chip ${activeSectionFilter === sec.label ? 'is-active' : ''}"
+                  data-section-idx="${sec.firstIdx}"
+                  data-section-label="${sec.label}"
+                >
+                  ${sec.label}
+                </button>
+              `
+              )
+              .join('');
+
+          sectionChipsEl.querySelectorAll('.modal-section-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+              const targetLabel = chip.dataset.sectionLabel || '__ALL__';
+              activeSectionFilter = targetLabel;
+              activeSlideIndex = Number(chip.dataset.sectionIdx) || 0;
+              syncModalMetaForView(project, activeSectionFilter);
+              if (thumbsEl) {
+                thumbsEl.querySelectorAll('.modal-thumb-btn').forEach((tBtn, idx) => {
+                  const slideLabel = project.images[idx]?.spaceLabel;
+                  tBtn.hidden = targetLabel !== '__ALL__' && slideLabel !== targetLabel;
+                });
+              }
+              renderModalSlide();
+            });
+          });
+        } else {
+          sectionChipsEl.hidden = true;
+          sectionChipsEl.innerHTML = '';
+        }
+      }
+
       const thumbsEl = document.getElementById('modal-thumbs');
       if (thumbsEl) {
+        const visibleSet = new Set(getVisibleSlideIndices(project, activeSectionFilter));
         thumbsEl.innerHTML = project.images
           .map((img, idx) => {
             const isVideo = img.type === 'video';
             const thumbSrc = isVideo ? img.poster || project.images[0]?.src : img.src;
+            const isHiddenBySection = !visibleSet.has(idx);
             return `
             <button
               type="button"
-              class="modal-thumb-btn ${idx === 0 ? 'is-active' : ''}"
+              class="modal-thumb-btn ${idx === activeSlideIndex ? 'is-active' : ''}"
               data-slide-idx="${idx}"
+              ${isHiddenBySection ? 'hidden' : ''}
               aria-label="${isVideo ? `ویدیو ${toPersianDigits(idx + 1)}` : `تصویر ${toPersianDigits(idx + 1)}`}"
             >
               <img src="${thumbSrc}" alt="${img.caption || project.title}" />
@@ -916,22 +1158,7 @@
         });
       }
 
-      const modeBar = document.getElementById('modal-mode-bar');
-      const baStage = document.getElementById('modal-ba-stage');
-      const baAfterImg = document.getElementById('modal-ba-after');
-      const baBeforeImg = document.getElementById('modal-ba-before');
-      if (project.beforeAfter && modeBar && baStage) {
-        modeBar.hidden = false;
-        if (baAfterImg) baAfterImg.src = project.beforeAfter.after;
-        if (baBeforeImg) baBeforeImg.src = project.beforeAfter.before;
-        const modalBeforeLabel = baStage.querySelector('.ba-label--before');
-        const modalAfterLabel = baStage.querySelector('.ba-label--after');
-        if (modalBeforeLabel) modalBeforeLabel.textContent = project.beforeAfter.beforeLabel || 'قبل از اجرا';
-        if (modalAfterLabel) modalAfterLabel.textContent = project.beforeAfter.afterLabel || 'بعد از اجرا';
-      } else {
-        if (modeBar) modeBar.hidden = true;
-        if (baStage) baStage.hidden = true;
-      }
+      syncModalBeforeAfterBar(getActiveBeforeAfter(project, activeSlideIndex, activeSectionFilter));
 
       setModalBeforeAfterMode(false);
 
@@ -1150,7 +1377,7 @@
 
         const idx = Number(thumbBtn.dataset.thumbIdx) || 0;
         if (thumbBtn.dataset.openModal === 'true') {
-          openProjectModal(project.id, idx);
+          openProjectModal(project.id, idx, row.dataset.spaceFilter || '');
           return;
         }
 
@@ -1179,14 +1406,20 @@
         const row = editorialTrigger.closest('.editorial-project-row');
         if (row) {
           const currentSlide = Number(row.dataset.activeSlide) || 0;
-          openProjectModal(row.dataset.projectId, currentSlide);
+          openProjectModal(row.dataset.projectId, currentSlide, row.dataset.spaceFilter || '');
         }
         return;
       }
 
-      // ۳. کلیک روی کارت‌های صفحه اصلی (#featured-portfolio)
+      // ۳. کلیک روی کارت‌های صفحه اصلی یا نمای فشرده موبایل
       const card = e.target.closest('.project-card');
-      if (card) openProjectModal(card.dataset.projectId, 0);
+      if (card) {
+        openProjectModal(
+          card.dataset.projectId,
+          Number(card.dataset.leadSlide) || 0,
+          card.dataset.spaceFilter || ''
+        );
+      }
     });
 
     grid.addEventListener('keydown', (e) => {
@@ -1196,14 +1429,22 @@
           e.preventDefault();
           const row = mainMedia.closest('.editorial-project-row');
           if (row) {
-            openProjectModal(row.dataset.projectId, Number(row.dataset.activeSlide) || 0);
+            openProjectModal(
+              row.dataset.projectId,
+              Number(row.dataset.activeSlide) || 0,
+              row.dataset.spaceFilter || ''
+            );
           }
           return;
         }
         const card = e.target.closest('.project-card');
         if (card) {
           e.preventDefault();
-          openProjectModal(card.dataset.projectId, 0);
+          openProjectModal(
+            card.dataset.projectId,
+            Number(card.dataset.leadSlide) || 0,
+            card.dataset.spaceFilter || ''
+          );
         }
       }
     });

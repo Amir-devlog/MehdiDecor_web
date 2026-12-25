@@ -48,7 +48,7 @@
 
     <link rel="stylesheet" href="css/tokens.css?v=20261224" />
     <link rel="stylesheet" href="css/base.css?v=20261222" />
-    <link rel="stylesheet" href="css/components.css?v=20261224" />
+    <link rel="stylesheet" href="css/components.css?v=20261225" />
     <script>
       try {
         var t = localStorage.getItem('mehdi-theme');
@@ -213,6 +213,7 @@
 
           <div id="mobile-quick-chips" class="mobile-quick-chips" role="group" aria-label="فیلتر سریع فضا">
             <button type="button" class="mobile-quick-chip is-active" data-quick-space="all">همه</button>
+            <button type="button" class="mobile-quick-chip" data-quick-space="fullUnit">واحد کامل</button>
             <button type="button" class="mobile-quick-chip" data-quick-space="kitchen">آشپزخانه</button>
             <button type="button" class="mobile-quick-chip" data-quick-space="wardrobe">کمد</button>
             <button type="button" class="mobile-quick-chip" data-quick-space="tvwall">تی‌وی وال</button>
@@ -253,6 +254,9 @@
                 </button>
                 <button type="button" class="filter-btn filter-btn--remodel" data-filter-type="space" data-filter="beforeAfter">
                   پروژه‌های قبل و بعد
+                </button>
+                <button type="button" class="filter-btn filter-btn--fullunit" data-filter-type="space" data-filter="fullUnit">
+                  پروژه کامل واحد
                 </button>
               </div>
 
@@ -491,6 +495,7 @@
               </button>
               <div class="modal-stage-overlay">
                 <p id="modal-caption" class="modal-caption"></p>
+                <div id="modal-section-chips" class="modal-section-chips" role="group" aria-label="بخش‌های پروژه" hidden></div>
                 <div id="modal-thumbs" class="modal-thumbs" role="group" aria-label="تصاویر پروژه"></div>
               </div>
             </div>
@@ -617,8 +622,8 @@
       </button>
     </div>
 
-    <script defer src="js/data.js?v=20261222b"></script>
-    <script defer src="js/portfolio.js?v=20261222"></script>
+    <script defer src="js/data.js?v=20261225e"></script>
+    <script defer src="js/portfolio.js?v=20261225d"></script>
     <script defer src="js/main.js?v=20261224"></script>
   </body>
 </html>
