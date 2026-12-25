@@ -48,7 +48,7 @@
 
     <link rel="stylesheet" href="css/tokens.css?v=20261225j" />
     <link rel="stylesheet" href="css/base.css?v=20261225j" />
-    <link rel="stylesheet" href="css/components.css?v=20261225k" />
+    <link rel="stylesheet" href="css/components.css?v=20261225o" />
     <script>
       try {
         var t = localStorage.getItem('mehdi-theme');
@@ -734,7 +734,7 @@
       </section>
 
       <!-- بخش خدمات تخصصی محلی در رشت و گیلان -->
-      <section id="rasht-services" class="section section--compact">
+      <section id="rasht-services" class="section section--rasht">
         <div class="container">
           <div class="section-header section-header--split" data-reveal>
             <div class="section-header-main">
@@ -743,38 +743,83 @@
             </div>
             <div class="section-header-aside">
               <p class="section-desc">
-                از محله‌های گلسار، منظریه، معلم و رشتیان در رشت تا لاهیجان، بندر انزلی و فومن؛ بازدید،
-                اندازه‌گیری دقیق و اجرای تمیز متناسب با رطوبت هوای گیلان.
+                پوشش کامل تمامی محله‌های رشت (از جمله گلسار، منظریه، معلم و رشتیان) تا لاهیجان، بندر
+                انزلی و فومن؛ بازدید، اندازه‌گیری دقیق و اجرای تمیز متناسب با رطوبت هوای گیلان.
               </p>
             </div>
           </div>
 
-          <div class="local-services-grid" data-reveal-group>
-            <article class="local-service-card" data-reveal>
+          <div class="rasht-coverage-bar" data-reveal aria-label="مناطق تحت پوشش در رشت و گیلان">
+            <span class="rasht-coverage-label">
+              <span class="rasht-coverage-dot" aria-hidden="true"></span>
+              مناطق اجرا و بازدید:
+            </span>
+            <div class="rasht-coverage-chips">
+              <span class="rasht-coverage-chip">سراسر رشت</span>
+              <span class="rasht-coverage-chip">گلسار</span>
+              <span class="rasht-coverage-chip">منظریه</span>
+              <span class="rasht-coverage-chip">معلم</span>
+              <span class="rasht-coverage-chip">رشتیان</span>
+              <span class="rasht-coverage-chip">لاهیجان</span>
+              <span class="rasht-coverage-chip">بندر انزلی</span>
+              <span class="rasht-coverage-chip">فومن</span>
+            </div>
+          </div>
+
+          <div class="local-services-bento" data-reveal-group>
+            <article class="local-service-card local-service-card--featured" data-reveal>
+              <div class="local-service-head">
+                <span class="local-service-num">۰۱</span>
+                <span class="local-service-badge">تخصص اصلی کارگاه</span>
+              </div>
               <h3>کابینت‌سازی و طراحی آشپزخانه در رشت</h3>
               <p>
                 اجرای کابینت مدرن، هایگلاس و ممبران با بدنه MDF سبز ضد رطوبت و یونیت سینک PVC فومیزه؛
-                طراحی سه‌بعدی اختصاصی برای آپارتمان‌های گلسار، منظریه، معلم و رشتیان.
+                طراحی سه‌بعدی اختصاصی برای تمامی محله‌های رشت از جمله گلسار، منظریه، معلم و رشتیان.
               </p>
-              <a href="portfolio.html?space=kitchen" class="pillar-link">دیدن پروژه‌های کابینت آشپزخانه ←</a>
+              <a href="portfolio.html?space=kitchen" class="local-service-link">
+                <span class="local-service-link-text">دیدن پروژه‌های کابینت آشپزخانه</span>
+                <svg class="local-service-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12" />
+                  <polyline points="12 19 5 12 12 5" />
+                </svg>
+              </a>
             </article>
 
             <article class="local-service-card" data-reveal>
+              <div class="local-service-head">
+                <span class="local-service-num">۰۲</span>
+              </div>
               <h3>کمد دیواری سفارشی و ریلی در رشت</h3>
               <p>
                 ساخت کمد دیواری تمام‌قد، درب لولایی و ریلی با طبقه‌بندی مهندسی، ریل ساچمه‌ای سه‌تکه یا تاچ
                 و نورپردازی خطی داخلی متناسب با فضای اتاق.
               </p>
-              <a href="portfolio.html?space=wardrobe" class="pillar-link">دیدن نمونه‌کارهای کمد دیواری ←</a>
+              <a href="portfolio.html?space=wardrobe" class="local-service-link">
+                <span class="local-service-link-text">دیدن نمونه‌کارهای کمد دیواری</span>
+                <svg class="local-service-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12" />
+                  <polyline points="12 19 5 12 12 5" />
+                </svg>
+              </a>
             </article>
 
             <article class="local-service-card" data-reveal>
+              <div class="local-service-head">
+                <span class="local-service-num">۰۳</span>
+              </div>
               <h3>تی‌وی وال و دکوراسیون یکپارچه واحد در گیلان</h3>
               <p>
                 اجرای هماهنگ تی‌وی وال، ترمووال، کنسول، جاکفشی و میزهای سفارشی با یک زبان طراحی و متریال
                 واحد برای کل منزل یا واحدهای نوساز گیلان.
               </p>
-              <a href="portfolio.html?space=tvwall" class="pillar-link">دیدن پروژه‌های تی‌وی وال ←</a>
+              <a href="portfolio.html?space=tvwall" class="local-service-link">
+                <span class="local-service-link-text">دیدن پروژه‌های تی‌وی وال</span>
+                <svg class="local-service-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12" />
+                  <polyline points="12 19 5 12 12 5" />
+                </svg>
+              </a>
             </article>
           </div>
         </div>
