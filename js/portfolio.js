@@ -565,12 +565,17 @@
       }
 
       if (isBeforeAfterMode) {
+        const bgEl = document.getElementById('modal-stage-bg');
+        if (bgEl) bgEl.hidden = true;
         if (imgEl) imgEl.hidden = true;
         if (dialogEl) dialogEl.classList.remove('is-portrait');
-        if (fullscreenBtn) fullscreenBtn.hidden = false;
+        if (fullscreenBtn) fullscreenBtn.hidden = true;
         if (prevBtn) prevBtn.hidden = true;
         if (nextBtn) nextBtn.hidden = true;
-        if (counterEl) counterEl.hidden = true;
+        if (counterEl) {
+          counterEl.hidden = false;
+          counterEl.classList.add('is-placeholder');
+        }
         if (overlayEl) overlayEl.hidden = true;
         if (baStage) {
           baStage.hidden = false;
@@ -581,7 +586,10 @@
         if (baStage) baStage.hidden = true;
         if (prevBtn) prevBtn.hidden = false;
         if (nextBtn) nextBtn.hidden = false;
-        if (counterEl) counterEl.hidden = false;
+        if (counterEl) {
+          counterEl.hidden = false;
+          counterEl.classList.remove('is-placeholder');
+        }
         if (overlayEl) overlayEl.hidden = false;
         renderModalSlide();
       }

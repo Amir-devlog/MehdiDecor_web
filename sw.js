@@ -1,11 +1,11 @@
-const CACHE_NAME = 'mehdi-decor-v22';
-const IMAGE_CACHE_NAME = 'mehdi-decor-images-v22';
+const CACHE_NAME = 'mehdi-decor-v29';
+const IMAGE_CACHE_NAME = 'mehdi-decor-images-v29';
 const MAX_IMAGE_ENTRIES = 80;
 
 const CORE_SHELL = [
-  '/css/tokens.css?v=20261225j',
-  '/css/base.css?v=20261225j',
-  '/js/shared.js?v=20261225j',
+  '/css/tokens.css?v=20261228f',
+  '/css/base.css?v=20261228f',
+  '/js/shared.js?v=20261228f',
 ];
 
 async function trimImageCache() {
