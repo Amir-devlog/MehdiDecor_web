@@ -1,6 +1,9 @@
 # Disable directory listing
 Options -Indexes
 
+# Custom 404 page (returns real HTTP 404 status without Soft-404 redirect)
+ErrorDocument 404 /404.html
+
 # Force HTTPS & block hidden files/directories (except .well-known)
 <IfModule mod_rewrite.c>
   RewriteEngine On
