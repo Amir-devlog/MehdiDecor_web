@@ -150,7 +150,8 @@
   function initHomePortfolioFilter() {
     const countEl = document.getElementById('home-archive-count');
     if (countEl && Array.isArray(PORTFOLIO_PROJECTS)) {
-      countEl.textContent = PORTFOLIO_PROJECTS.length
+      const totalCount = window.MehdiApp.data?.TOTAL_COUNT || PORTFOLIO_PROJECTS.length;
+      countEl.textContent = totalCount
         .toString()
         .replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
     }
@@ -360,7 +361,7 @@
         badge: 'براق آینه‌ای · لایه UV',
         title: 'هایگلاس براق',
         image: 'assets/images/materials/cutaway-highgloss.webp',
-        imageAlt: 'برش عرضی ورق هایگلاس با لایه براق UV ضدخش',
+        imageAlt: 'برش عرضی ورق هایگلاس با لایه براق UV',
         summary:
           'روکش براق آینه‌ای روی مغزی MDF ۱۶ میل که نور طبیعی را در آشپزخانه بازتاب می‌دهد و شست‌وشوی بسیار سریعی دارد.',
         moisture: 'خوب (همراه با یونیت سینک PVC)',

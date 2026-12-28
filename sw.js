@@ -1,11 +1,12 @@
-const CACHE_NAME = 'mehdi-decor-v43';
-const IMAGE_CACHE_NAME = 'mehdi-decor-images-v43';
-const MAX_IMAGE_ENTRIES = 80;
+const CACHE_NAME = 'mehdi-decor-v44';
+const IMAGE_CACHE_NAME = 'mehdi-decor-images-v44';
+const MAX_IMAGE_ENTRIES = 180;
 
 const CORE_SHELL = [
-  '/css/tokens.css?v=20261229e',
-  '/css/base.css?v=20261229e',
-  '/js/shared.js?v=20261229e',
+  '/css/tokens.css?v=20261229f',
+  '/css/base.css?v=20261229f',
+  '/css/components.css?v=20261229f',
+  '/js/shared.js?v=20261229f',
   '/kitchen-rasht.html',
   '/wardrobe-rasht.html',
   '/tvwall-rasht.html',
