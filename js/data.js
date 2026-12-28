@@ -498,7 +498,7 @@ const PORTFOLIO_PROJECTS = [
     sortDate: '2026-12-28',
     title: 'کمد دیواری ریلی سفید تمام‌عرض (قبل و بعد)',
     beforeAfter: {
-      before: 'assets/portfolio/wardrobe-sliding-white-before/before.webp',
+      before: 'assets/portfolio/wardrobe-sliding-white-before/before-raw.webp',
       after: 'assets/portfolio/wardrobe-sliding-white-before/01.webp',
       beforeLabel: 'قبل از اجرا (دیوار خام)',
       afterLabel: 'اجرای نهایی کمد ریلی سفید',
@@ -510,7 +510,7 @@ const PORTFOLIO_PROJECTS = [
         orientation: 'landscape',
       },
       {
-        src: 'assets/portfolio/wardrobe-sliding-white-before/02.webp',
+        src: 'assets/portfolio/wardrobe-sliding-white-before/02-open.webp',
         caption: 'نمای داخل کمد ریلی با درب‌های باز، کشوهای طبقه‌بندی‌شده و رگال لباس',
         orientation: 'landscape',
       },
