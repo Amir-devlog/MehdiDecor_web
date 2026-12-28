@@ -3712,11 +3712,13 @@
 }
 
 .modal-nav-btn--prev {
-  inset-inline-start: 0.75rem;
+  left: 0.75rem;
+  right: auto;
 }
 
 .modal-nav-btn--next {
-  inset-inline-end: 0.75rem;
+  right: 0.75rem;
+  left: auto;
 }
 
 .modal-photo-counter {
@@ -3759,6 +3761,7 @@
   align-items: center;
   gap: 0.35rem;
   min-width: 0;
+  direction: ltr;
 }
 
 .modal-thumbs-arrow {
@@ -3790,6 +3793,7 @@
   overflow-x: auto;
   padding-inline: 0.5rem;
   padding-bottom: 0;
+  direction: ltr;
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16px, #000 calc(100% - 16px), transparent 100%);
@@ -4176,11 +4180,13 @@
 }
 
 .lightbox-nav-btn--prev {
-  inset-inline-start: 1.25rem;
+  left: 1.25rem;
+  right: auto;
 }
 
 .lightbox-nav-btn--next {
-  inset-inline-end: 1.25rem;
+  right: 1.25rem;
+  left: auto;
 }
 
 .lightbox-footer {
@@ -4224,11 +4230,13 @@
   }
 
   .lightbox-nav-btn--prev {
-    inset-inline-start: 0.5rem;
+    left: 0.5rem;
+    right: auto;
   }
 
   .lightbox-nav-btn--next {
-    inset-inline-end: 0.5rem;
+    right: 0.5rem;
+    left: auto;
   }
 }
 

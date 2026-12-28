@@ -1006,10 +1006,10 @@
       );
     });
     document.getElementById('modal-thumbs-prev')?.addEventListener('click', () => {
-      modalThumbsEl?.scrollBy({ left: 180, behavior: 'smooth' });
+      modalThumbsEl?.scrollBy({ left: -180, behavior: 'smooth' });
     });
     document.getElementById('modal-thumbs-next')?.addEventListener('click', () => {
-      modalThumbsEl?.scrollBy({ left: -180, behavior: 'smooth' });
+      modalThumbsEl?.scrollBy({ left: 180, behavior: 'smooth' });
     });
     document.getElementById('lightbox-close-btn')?.addEventListener('click', closeLightbox);
     document.getElementById('lightbox-prev-btn')?.addEventListener('click', () => stepSlide(-1));
@@ -1254,9 +1254,9 @@
         if (e.key === 'Escape') {
           closeLightbox();
         } else if (e.key === 'ArrowRight') {
-          stepSlide(-1);
-        } else if (e.key === 'ArrowLeft') {
           stepSlide(1);
+        } else if (e.key === 'ArrowLeft') {
+          stepSlide(-1);
         } else {
           trapFocus(lightboxBackdrop, e);
         }
@@ -1266,9 +1266,9 @@
       if (e.key === 'Escape') {
         closeProjectModal();
       } else if (e.key === 'ArrowRight') {
-        stepSlide(-1);
-      } else if (e.key === 'ArrowLeft') {
         stepSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        stepSlide(-1);
       } else {
         trapFocus(modalBackdrop, e);
       }
