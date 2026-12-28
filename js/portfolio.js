@@ -310,11 +310,24 @@
 
     const isFeaturedOnly = grid.dataset.featured === 'true';
     const urlSpace = new URLSearchParams(window.location.search).get('space');
+    const defaultSpace = grid.dataset.spaceFilter;
     const validSpaces = new Set(['all', 'kitchen', 'wardrobe', 'tvwall', 'table', 'other', 'fullUnit', 'beforeAfter']);
-    let activeSpace = urlSpace && validSpaces.has(urlSpace) ? urlSpace : 'all';
+    let activeSpace =
+      urlSpace && validSpaces.has(urlSpace)
+        ? urlSpace
+        : defaultSpace && validSpaces.has(defaultSpace)
+          ? defaultSpace
+          : 'all';
     let activeMaterial = 'all';
-    let activeView = window.matchMedia('(max-width: 768px)').matches ? 'grid' : 'editorial';
-    let visibleLimit = PROJECTS_PER_PAGE;
+    const forcedView = grid.dataset.viewMode;
+    let activeView =
+      forcedView === 'grid' || forcedView === 'editorial'
+        ? forcedView
+        : window.matchMedia('(max-width: 768px)').matches
+          ? 'grid'
+          : 'editorial';
+    const customLimit = Number(grid.dataset.limit);
+    let visibleLimit = Number.isFinite(customLimit) && customLimit > 0 ? customLimit : PROJECTS_PER_PAGE;
 
     function syncSpaceButtonsUI() {
       spaceButtons.forEach((b) => b.classList.toggle('is-active', (b.dataset.filter || 'all') === activeSpace));
