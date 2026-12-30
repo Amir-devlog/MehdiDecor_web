@@ -1,5 +1,5 @@
-const CACHE_NAME = 'mehdi-decor-v44';
-const IMAGE_CACHE_NAME = 'mehdi-decor-images-v44';
+const CACHE_NAME = 'mehdi-decor-v45';
+const IMAGE_CACHE_NAME = 'mehdi-decor-images-v45';
 const MAX_IMAGE_ENTRIES = 180;
 
 const CORE_SHELL = [
